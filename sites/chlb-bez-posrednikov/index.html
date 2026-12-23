@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Без посредников — круглосуточная доставка цветов в Челябинске</title>
+  <meta name="description" content="Без посредников в Челябинске: Марченко, 27/1, 1 этаж, Тракторозаводский район. Круглосуточно. Розы, пионовидные кустовые розы, букеты из 25, 35, 51 и 101 розы, хризантемы. Демо-концепт по данным 2ГИС.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Уведомление о демо-концепте">
+    <div class="container demo-bar__inner">
+      <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a class="demo-bar__link" href="https://2gis.ru/chelyabinsk/firm/70000001076931103" target="_blank" rel="noopener noreferrer">
+        <span>Карточка в 2ГИС</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Без посредников — в начало">
+        <svg class="brand-mark" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="40" height="40" rx="10" fill="#FDF4F5" stroke="#EBDCDF" stroke-width="1.2"/>
+          <path d="M21 31.5V19" stroke="#1C1819" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M21 19.5C17 19.5 14 16.7 14 13C14 11.4 15.2 10 16.8 10C18.7 10 20.1 11.5 21 13.4C21.9 11.5 23.3 10 25.2 10C26.8 10 28 11.4 28 13C28 16.7 25 19.5 21 19.5Z" fill="#C9384F" fill-opacity="0.14" stroke="#C9384F" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M21 25.5C18.2 25.2 16 23.5 15.5 21C18.2 21.2 20.2 22.8 21 25.5Z" stroke="#1C1819" stroke-width="1.35" stroke-linejoin="round"/>
+          <path d="M21 27.5C23.8 27.2 26 25.5 26.5 23C23.8 23.2 21.8 24.8 21 27.5Z" stroke="#1C1819" stroke-width="1.35" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Без посредников</span>
+          <span class="brand-sub">Доставка цветов · Челябинск</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#praise">Отметки</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79085870111" class="header-phone mono-num">+7 908 587-01-11</a>
+        <button type="button" class="btn btn-primary btn-sm order-trigger" id="headerOrderBtn" aria-controls="orderDrawer" aria-expanded="false">
+          <span>Лист заказа</span>
+          <span class="order-badge mono-num" id="headerOrderCount">0</span>
+        </button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="mobile-nav-drawer__inner">
+      <div class="mobile-nav-drawer__head">
+        <span class="drawer-kicker">Без посредников · Челябинск</span>
+        <button type="button" class="icon-close" id="mobileNavClose" aria-label="Закрыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Мобильная навигация">
+        <a href="#catalog">Каталог цветов (9)</a>
+        <a href="#praise">Отметки покупателей (7)</a>
+        <a href="#reviews">Отзывы из 2ГИС</a>
+        <a href="#contacts">Адрес, оплата и мессенджеры</a>
+      </nav>
+      <div class="mobile-nav-drawer__foot">
+        <div class="hours-pill hours-pill--inline">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Круглосуточно · 24/7</span>
+        </div>
+        <a href="tel:+79085870111" class="mobile-phone mono-num">+7 908 587-01-11</a>
+        <p class="mobile-address">Марченко, 27/1, 1 этаж, Тракторозаводский район, Челябинск, 454085</p>
+        <div class="mobile-drawer-cta">
+          <a href="https://wa.me/79085870111" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Написать в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-status-row">
+            <span class="hours-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Круглосуточно</span>
+            </span>
+            <span class="location-pill">Челябинск · Тракторозаводский район</span>
+          </div>
+
+          <p class="hero-eyebrow">Доставка цветов</p>
+          <h1 class="hero-title">Без посредников</h1>
+
+          <p class="hero-lead">
+            Круглосуточный цветочный маркет на улице Марченко, 27/1 (1 этаж). Розы поштучно, пионовидные кустовые розы, хризантемы и букеты из 25, 35, 51 и 101 розы — соберите позиции в лист заказа и отправьте напрямую в WhatsApp или удобный мессенджер.
+          </p>
+
+          <div class="hero-metrics" aria-label="Ключевые показатели по данным 2ГИС">
+            <div class="metric-chip">
+              <span class="metric-chip__label">Режим работы</span>
+              <span class="metric-chip__val">Круглосуточно</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip__label">Рейтинг 2ГИС</span>
+              <span class="metric-chip__val mono-num">4.8 · 220 оценок</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip__label">Витрина</span>
+              <span class="metric-chip__val mono-num">9 позиций в каталоге</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Выбрать в каталоге</a>
+            <a href="https://wa.me/79085870111" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Написать в WhatsApp</a>
+            <button type="button" class="btn btn-ghost copy-trigger" data-copy="+7 908 587-01-11" data-copy-label="Номер +7 908 587-01-11">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span class="mono-num">+7 908 587-01-11</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-dossier" aria-label="Карточка цветочного магазина по данным 2ГИС">
+          <div class="dossier-head">
+            <div>
+              <span class="dossier-kicker">Паспорт точки · 2ГИС</span>
+              <h2 class="dossier-title">Открыто 24 часа</h2>
+            </div>
+            <div class="rating-stamp" aria-label="Рейтинг 4.8 из 5, 220 оценок">
+              <span class="rating-stamp__score mono-num">4.8</span>
+              <span class="rating-stamp__meta mono-num">220 оценок</span>
+            </div>
+          </div>
+
+          <dl class="dossier-list">
+            <div class="dossier-row">
+              <dt>Адрес</dt>
+              <dd>
+                <span>Марченко, 27/1, 1 этаж, Тракторозаводский район, Челябинск, 454085</span>
+                <button type="button" class="text-action copy-trigger" data-copy="Марченко, 27/1, 1 этаж, Тракторозаводский район, Челябинск, 454085" data-copy-label="Адрес">
+                  Копировать
+                </button>
+              </dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Телефон</dt>
+              <dd>
+                <a href="tel:+79085870111" class="dossier-link mono-num">+7 908 587-01-11</a>
+                <button type="button" class="text-action copy-trigger" data-copy="+7 908 587-01-11" data-copy-label="Телефон">
+                  Копировать
+                </button>
+              </dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Оплата</dt>
+              <dd>Наличный расчёт, Оплата через банк, Перевод с карты</dd>
+            </div>
+          </dl>
+
+          <div class="dossier-channels">
+            <span class="dossier-channels__label">Быстрая связь</span>
+            <div class="channel-pills">
+              <a href="https://wa.me/79085870111" target="_blank" rel="noopener noreferrer" class="channel-pill channel-pill--accent">WhatsApp</a>
+              <a href="https://t.me/bezposrendikov74" target="_blank" rel="noopener noreferrer" class="channel-pill">Telegram-канал</a>
+              <a href="https://t.me/+79085870111" target="_blank" rel="noopener noreferrer" class="channel-pill">Telegram-чат</a>
+              <a href="https://vk.ru/bez_posrednikov74" target="_blank" rel="noopener noreferrer" class="channel-pill">ВКонтакте</a>
+              <a href="https://max.ru/u/f9LHodD0cOKDSCJVrHoE4STaSPdO0VKMCi3f6KXVFuMyukxy_RrAZxPMPY" target="_blank" rel="noopener noreferrer" class="channel-pill">MAX</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--blush" id="praise">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">За что хвалят в 2ГИС</p>
+            <h2 class="section-title">7 отметок покупателей</h2>
+          </div>
+          <p class="section-note">По данным карточки компании в 2ГИС</p>
+        </div>
+
+        <ul class="praise-grid" aria-label="Отметки покупателей">
+          <li class="praise-card">
+            <span class="praise-card__index mono-num">01</span>
+            <span class="praise-card__text">Красивые букеты</span>
+          </li>
+          <li class="praise-card">
+            <span class="praise-card__index mono-num">02</span>
+            <span class="praise-card__text">Свежие цветы</span>
+          </li>
+          <li class="praise-card">
+            <span class="praise-card__index mono-num">03</span>
+            <span class="praise-card__text">Хороший магазин</span>
+          </li>
+          <li class="praise-card">
+            <span class="praise-card__index mono-num">04</span>
+            <span class="praise-card__text">Большой выбор</span>
+          </li>
+          <li class="praise-card">
+            <span class="praise-card__index mono-num">05</span>
+            <span class="praise-card__text">Приятные цены</span>
+          </li>
+          <li class="praise-card">
+            <span class="praise-card__index mono-num">06</span>
+            <span class="praise-card__text">Хорошее обслуживание</span>
+          </li>
+          <li class="praise-card">
+            <span class="praise-card__index mono-num">07</span>
+            <span class="praise-card__text">Профессиональные флористы</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head section-head--catalog">
+          <div>
+            <p class="section-kicker">Прайс-лист · 9 позиций в каталоге</p>
+            <h2 class="section-title">Цветы и букеты</h2>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="filter-bar" role="group" aria-label="Фильтр категорий каталога">
+              <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Все (9)</button>
+              <button type="button" class="filter-btn" data-filter="single" aria-pressed="false">Поштучно</button>
+              <button type="button" class="filter-btn" data-filter="bouquets" aria-pressed="false">Букеты</button>
+            </div>
+
+            <button type="button" class="catalog-summary-btn order-trigger" id="catalogOrderBtn" aria-controls="orderDrawer" aria-expanded="false">
+              <span class="catalog-summary-btn__label">Лист заказа</span>
+              <span class="catalog-summary-btn__total mono-num" id="catalogOrderSummary">0 поз. · 0 ₽</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite">
+          <!-- Позиции рендерятся из app.js строго по данным 2ГИС -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--blush" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Обратная связь · 220 оценок</p>
+            <h2 class="section-title">Отзывы покупателей</h2>
+          </div>
+          <a href="https://2gis.ru/chelyabinsk/firm/70000001076931103" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            <span>Открыть карточку в 2ГИС</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__num mono-num">01</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <h3 class="review-card__topic">Свежесть цветов и работа флористов</h3>
+            <p class="review-card__text">Постоянные покупатели хвалят свежие цветы, возможность заранее заказать французские розы, быструю сборку букетов и приветливых флористов.</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__num mono-num">02</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <h3 class="review-card__topic">Ассортимент, цены и доставка</h3>
+            <p class="review-card__text">Гости отмечают широкий ассортимент, приемлемые цены, совпадение букетов с фотографиями и доставку без задержек.</p>
+          </article>
+
+          <article class="review-card review-card--balanced">
+            <div class="review-card__top">
+              <span class="review-card__num mono-num">03</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <h3 class="review-card__topic">Замечания покупателей</h3>
+            <p class="review-card__text">Среди отзывов также встречаются замечания о ночной работе, нестойкости роз у одного из покупателей и спорной ситуации с количеством роз в крупном букете.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Адрес, оплата и связь</p>
+            <h2 class="section-title">Контакты магазина</h2>
+          </div>
+          <span class="hours-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Круглосуточно</span>
+          </span>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-panel">
+            <div class="contact-block">
+              <span class="contact-label">Адрес в Челябинске</span>
+              <p class="contact-value">Марченко, 27/1, 1 этаж, Тракторозаводский район, Челябинск, 454085</p>
+              <button type="button" class="btn btn-outline btn-sm copy-trigger" data-copy="Марченко, 27/1, 1 этаж, Тракторозаводский район, Челябинск, 454085" data-copy-label="Адрес">
+                Копировать адрес
+              </button>
+            </div>
+
+            <div class="contact-split">
+              <div class="contact-block">
+                <span class="contact-label">Телефон</span>
+                <a href="tel:+79085870111" class="contact-phone mono-num">+7 908 587-01-11</a>
+                <button type="button" class="text-action copy-trigger" data-copy="+7 908 587-01-11" data-copy-label="Номер телефона">
+                  Копировать номер
+                </button>
+              </div>
+
+              <div class="contact-block">
+                <span class="contact-label">Режим работы</span>
+                <p class="contact-value contact-value--strong">Круглосуточно</p>
+                <p class="contact-sub">Без перерывов и выходных</p>
+              </div>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-label">Способы оплаты</span>
+              <ul class="payment-list">
+                <li>Наличный расчёт</li>
+                <li>Оплата через банк</li>
+                <li>Перевод с карты</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="channels-panel">
+            <div class="channels-panel__head">
+              <span class="contact-label">Мессенджеры и соцсети</span>
+              <h3 class="channels-panel__title">Напишите напрямую</h3>
+              <p class="channels-panel__sub">Уточнить наличие сортов, оттенков роз и оформить доставку можно в любом из каналов магазина.</p>
+            </div>
+
+            <div class="channels-list">
+              <a href="https://wa.me/79085870111" target="_blank" rel="noopener noreferrer" class="channel-card channel-card--primary">
+                <div>
+                  <span class="channel-card__name">WhatsApp</span>
+                  <span class="channel-card__meta mono-num">+7 908 587-01-11</span>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <a href="https://t.me/bezposrendikov74" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div>
+                  <span class="channel-card__name">Telegram · канал</span>
+                  <span class="channel-card__meta mono-num">@bezposrendikov74</span>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <a href="https://t.me/+79085870111" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div>
+                  <span class="channel-card__name">Telegram · личный чат</span>
+                  <span class="channel-card__meta mono-num">+7 908 587-01-11</span>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <a href="https://vk.ru/bez_posrednikov74" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div>
+                  <span class="channel-card__name">ВКонтакте</span>
+                  <span class="channel-card__meta mono-num">vk.ru/bez_posrednikov74</span>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <a href="https://max.ru/u/f9LHodD0cOKDSCJVrHoE4STaSPdO0VKMCi3f6KXVFuMyukxy_RrAZxPMPY" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div>
+                  <span class="channel-card__name">MAX</span>
+                  <span class="channel-card__meta">Профиль магазина в MAX</span>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-name">Без посредников</span>
+        <span class="footer-meta">Доставка цветов · Челябинск · Круглосуточно</span>
+      </div>
+      <div class="footer-legal">
+        <p>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+        <a href="https://2gis.ru/chelyabinsk/firm/70000001076931103" target="_blank" rel="noopener noreferrer">Источник данных: 2ГИС</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Плавающая плашка листа заказа на мобильных устройствах -->
+  <div class="floating-order-bar" id="floatingOrderBar" hidden>
+    <button type="button" class="floating-order-btn order-trigger" aria-controls="orderDrawer" aria-expanded="false">
+      <span class="floating-order-btn__left">
+        <span class="floating-order-btn__title">Лист заказа</span>
+        <span class="floating-order-btn__count mono-num" id="floatingOrderCount">0 поз.</span>
+      </span>
+      <span class="floating-order-btn__total mono-num" id="floatingOrderTotal">0 ₽</span>
+    </button>
+  </div>
+
+  <!-- Slide-over Лист заказа -->
+  <div class="drawer-backdrop" id="orderDrawerBackdrop" hidden></div>
+  <aside class="order-drawer" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="orderDrawerTitle" aria-hidden="true">
+    <div class="order-drawer__header">
+      <div>
+        <span class="order-drawer__kicker">Без посредников · +7 908 587-01-11</span>
+        <h2 class="order-drawer__title" id="orderDrawerTitle">Лист заказа</h2>
+      </div>
+      <button type="button" class="icon-close" id="orderDrawerClose" aria-label="Закрыть лист заказа">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="order-drawer__body" id="orderDrawerBody">
+      <div class="order-empty" id="orderEmptyState">
+        <p class="order-empty__title">Лист заказа пока пуст</p>
+        <p class="order-empty__text">Нажмите «+» на нужных позициях в каталоге, чтобы рассчитать предварительную сумму и отправить список в WhatsApp.</p>
+        <button type="button" class="btn btn-outline btn-sm" id="orderEmptyCatalogBtn">Перейти к каталогу</button>
+      </div>
+
+      <ul class="order-items" id="orderItemsList" hidden></ul>
+    </div>
+
+    <div class="order-drawer__footer" id="orderDrawerFooter">
+      <div class="order-total-row">
+        <span class="order-total-label">Предварительный итог</span>
+        <span class="order-total-value mono-num" id="orderTotalValue">0 ₽</span>
+      </div>
+      <p class="order-total-hint" id="orderFromHint" hidden>
+        В списке есть «Розы (за 1 шт.)» (от 209 ₽), поэтому итоговая сумма указана с пометкой «от».
+      </p>
+
+      <div class="order-drawer__actions">
+        <a href="https://wa.me/79085870111" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" id="whatsappOrderLink">
+          Отправить лист в WhatsApp
+        </a>
+        <div class="order-drawer__secondary">
+          <button type="button" class="btn btn-outline btn-sm" id="copyOrderBtn" disabled>Скопировать список</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearOrderBtn" disabled>Очистить</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
