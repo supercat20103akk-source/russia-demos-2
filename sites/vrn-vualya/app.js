@@ -1,225 +1,217 @@
+"use strict";
+
 (() => {
-  document.documentElement.classList.add('has-js');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GARMENTS = {
+    trousers: "Брюки и джинсы",
+    leather: "Кожаные брюки",
+    hoodie: "Толстовка / верх"
+  };
 
-  // rAF-lerped Tailor's Centimeter Tape (0 -> 100 см)
-  const cmFill = document.getElementById('cmFill');
-  const cmRead = document.getElementById('cmRead');
-  let targetP = 0;
-  let curP = 0;
-  let tapeRaf = 0;
-  function updateTapeTarget() {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    targetP = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
-    if (cmRead) cmRead.classList.toggle('is-visible', window.scrollY > 80);
-    if (!tapeRaf) tapeRaf = requestAnimationFrame(stepTape);
-  }
-  function stepTape() {
-    curP += (targetP - curP) * 0.14;
-    if (cmFill) cmFill.style.transform = `scaleX(${curP.toFixed(4)})`;
-    if (cmRead) cmRead.textContent = `${Math.round(curP * 100)} см`;
-    if (Math.abs(targetP - curP) > 0.001) {
-      tapeRaf = requestAnimationFrame(stepTape);
-    } else {
-      tapeRaf = 0;
+  const ZONES = [
+    { id: "hem", name: "Низ штанин / подшив длины" },
+    { id: "waist", name: "Пояс / вставка резинки" },
+    { id: "seams", name: "Посадка по швам / ушив" },
+    { id: "zipper", name: "Замена или вставка молнии" },
+    { id: "cuff", name: "Манжеты и низ изделия" }
+  ];
+
+  const SCENARIOS = {
+    hem: {
+      badge: "ПОСЛЕ · РОВНЫЙ ШОВ",
+      title: "Подшив брюк и джинсов",
+      desc: "Постоянные клиентки отмечают быстрое и аккуратное выполнение работ по подшиву брюк, джинсов и толстовок, а также вставке молний в оговорённый срок."
+    },
+    leather: {
+      badge: "ПОСЛЕ · БЕЗ ВИДИМЫХ СЛЕДОВ",
+      title: "Ушив кожи без следов",
+      desc: "Покупательница рассказала, что в других мастерских ей отказали ушивать кожаные брюки, а здесь мастер аккуратно вставила резинку в пояс и ушила длину без видимых следов."
+    },
+    zipper: {
+      badge: "ПОСЛЕ · В ОГОВОРЁННЫЙ СРОК",
+      title: "Вставка молний в срок",
+      desc: "Посетители хвалят внимательный подход мастеров к посадке одежды, вежливый персонал и доступные цены."
     }
-  }
-  window.addEventListener('scroll', updateTapeTarget, { passive: true });
-  updateTapeTarget();
+  };
 
-  // Animated counters
-  if (!reduced) {
-    document.querySelectorAll('[data-count]').forEach((el) => {
-      const target = parseFloat(el.dataset.count || '0');
-      const dec = Number(el.dataset.decimals || 0);
-      const start = performance.now();
-      const tick = (now) => {
-        const t = Math.min(1, (now - start) / 900);
-        const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = (target * eased).toFixed(dec).replace('.', ',');
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }
+  const BASE_WA = "https://wa.me/79030256353?text=";
 
-  // Interactive Canvas 2D "Живая строчка" (cursor sewing thread)
-  const canvas = document.getElementById('stitchCanvas');
-  const hero = document.getElementById('hero');
-  const toggleStitch = document.getElementById('toggleStitch');
-  const clearStitch = document.getElementById('clearStitch');
-  if (canvas && hero) {
-    const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    let w = 0;
-    let h = 0;
-    let stitchOn = !reduced;
-    let active = true;
-    const stitches = [];
-    let last = null;
-
-    function resize() {
-      const r = hero.getBoundingClientRect();
-      w = r.width;
-      h = r.height;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    function addPoint(x, y) {
-      if (!stitchOn) return;
-      if (!last) { last = { x, y }; return; }
-      const d = Math.hypot(x - last.x, y - last.y);
-      if (d >= 16) {
-        stitches.push({ x1: last.x, y1: last.y, x2: x, y2: y, life: 1 });
-        last = { x, y };
-        if (stitches.length > 90) stitches.shift();
-      }
-    }
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      addPoint(e.clientX - r.left, e.clientY - r.top);
-    });
-    hero.addEventListener('pointerleave', () => { last = null; });
-
-    if (toggleStitch) {
-      toggleStitch.classList.toggle('is-active', stitchOn);
-      toggleStitch.textContent = stitchOn ? 'Строчка за курсором: вкл' : 'Строчка за курсором: выкл';
-      toggleStitch.addEventListener('click', () => {
-        stitchOn = !stitchOn;
-        last = null;
-        toggleStitch.classList.toggle('is-active', stitchOn);
-        toggleStitch.textContent = stitchOn ? 'Строчка за курсором: вкл' : 'Строчка за курсором: выкл';
-      });
-    }
-    if (clearStitch) {
-      clearStitch.addEventListener('click', () => { stitches.length = 0; last = null; ctx.clearRect(0, 0, w, h); });
-    }
-
-    function drawStitches() {
-      if (!active) return;
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = 'round';
-      for (let i = stitches.length - 1; i >= 0; i--) {
-        const s = stitches[i];
-        s.life -= 0.0045;
-        if (s.life <= 0) { stitches.splice(i, 1); continue; }
-        ctx.strokeStyle = `rgba(42, 71, 214, ${(s.life * 0.65).toFixed(3)})`;
-        ctx.setLineDash([8, 6]);
-        ctx.beginPath();
-        ctx.moveTo(s.x1, s.y1);
-        ctx.lineTo(s.x2, s.y2);
-        ctx.stroke();
-      }
-      ctx.setLineDash([]);
-      requestAnimationFrame(drawStitches);
-    }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        const was = active;
-        active = entry.isIntersecting;
-        if (active && !was) requestAnimationFrame(drawStitches);
-      }).observe(hero);
-    }
-    requestAnimationFrame(drawStitches);
-  }
-
-  // Draggable Tailor's Scissors Comparator (rAF lerp)
-  const lab = document.getElementById('scissorLab');
-  const handle = document.getElementById('scissorHandle');
-  if (lab && handle) {
-    let dragging = false;
-    let targetPct = 52;
-    let curPct = 52;
-    let splitRaf = 0;
-
-    function stepSplit() {
-      curPct += (targetPct - curPct) * 0.22;
-      lab.style.setProperty('--split', `${curPct.toFixed(2)}%`);
-      handle.setAttribute('aria-valuenow', String(Math.round(curPct)));
-      if (Math.abs(targetPct - curPct) > 0.1) {
-        splitRaf = requestAnimationFrame(stepSplit);
-      } else {
-        splitRaf = 0;
-      }
-    }
-    function setSplitFromX(clientX) {
-      const r = lab.getBoundingClientRect();
-      targetPct = Math.max(8, Math.min(92, ((clientX - r.left) / r.width) * 100));
-      if (!splitRaf) splitRaf = requestAnimationFrame(stepSplit);
-    }
-    lab.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      lab.setPointerCapture?.(e.pointerId);
-      setSplitFromX(e.clientX);
-    });
-    lab.addEventListener('pointermove', (e) => { if (dragging) setSplitFromX(e.clientX); });
-    window.addEventListener('pointerup', () => { dragging = false; });
-    handle.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { targetPct = Math.max(8, targetPct - 5); if (!splitRaf) splitRaf = requestAnimationFrame(stepSplit); }
-      if (e.key === 'ArrowRight') { targetPct = Math.min(92, targetPct + 5); if (!splitRaf) splitRaf = requestAnimationFrame(stepSplit); }
-    });
-  }
-
-  // Fabric Swatches + Live WhatsApp Message Studio
-  const chips = [...document.querySelectorAll('.wa-chip')];
-  const fabricLayers = [...document.querySelectorAll('.fabric-layer')];
-  const fabricCaption = document.getElementById('fabricCaption');
-  const garmentInput = document.getElementById('garmentInput');
-  const chatBubble = document.getElementById('chatBubble');
-  const waSendBtn = document.getElementById('waSendBtn');
-  const copyMsgBtn = document.getElementById('copyMsgBtn');
-  const BASE_WA = 'https://wa.me/79030256353?text=';
-
-  let currentTopic = 'подшив джинсов или брюк';
-  function updateWA() {
-    const note = (garmentInput?.value || '').trim();
-    const text = note
-      ? `Здравствуйте! Подскажите, пожалуйста, стоимость и срок: ${currentTopic} (${note}).`
-      : `Здравствуйте! Подскажите, пожалуйста, стоимость и срок: ${currentTopic}.`;
-    if (chatBubble) chatBubble.textContent = text;
-    if (waSendBtn) waSendBtn.href = `${BASE_WA}${encodeURIComponent(text)}`;
-    return text;
-  }
-  updateWA();
-
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
-      const f = chip.dataset.fabric;
-      fabricLayers.forEach((l) => l.classList.toggle('is-on', l.dataset.f === f));
-      if (fabricCaption) fabricCaption.textContent = `Образец фактуры: ${chip.textContent.toLowerCase()}`;
-      currentTopic = chip.dataset.msg || currentTopic;
-      updateWA();
-    });
-  });
-  if (garmentInput) garmentInput.addEventListener('input', updateWA);
-
-  // Toast helper
-  const toast = document.getElementById('toast');
+  // Toast
+  const toastEl = document.getElementById("toast");
   let toastTimer;
   const showToast = (msg) => {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('show');
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
   };
-  if (copyMsgBtn) {
-    copyMsgBtn.addEventListener('click', async () => {
-      const text = updateWA();
-      try { await navigator.clipboard.writeText(text); showToast('Текст сообщения скопирован'); }
-      catch { showToast('Не удалось скопировать'); }
+
+  // Mobile drawer
+  const burgerBtn = document.getElementById("burgerBtn");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  const drawerClose = document.getElementById("drawerClose");
+  const setDrawer = (open) => {
+    if (!mobileDrawer || !burgerBtn) return;
+    mobileDrawer.classList.toggle("is-open", open);
+    mobileDrawer.setAttribute("aria-hidden", String(!open));
+    burgerBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burgerBtn?.addEventListener("click", () => setDrawer(true));
+  drawerClose?.addEventListener("click", () => setDrawer(false));
+  mobileDrawer?.addEventListener("click", (e) => { if (e.target === mobileDrawer) setDrawer(false); });
+  mobileDrawer?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+
+  // 2D SVG Garment Configurator
+  let activeGarment = "trousers";
+  const selectedZones = new Set(["hem"]);
+  const zoneChips = document.getElementById("zoneChips");
+  const summaryItems = document.getElementById("summaryItems");
+  const blueprintLabel = document.getElementById("blueprintLabel");
+  const garmentBadge = document.getElementById("garmentBadge");
+  const orderComment = document.getElementById("orderComment");
+  const waOrderBtn = document.getElementById("waOrderBtn");
+  const copyRequestBtn = document.getElementById("copyRequestBtn");
+
+  function buildMessage() {
+    const gName = GARMENTS[activeGarment];
+    const zNames = ZONES.filter((z) => selectedZones.has(z.id)).map((z) => z.name.toLowerCase());
+    const comment = (orderComment?.value || "").trim();
+    const parts = [`Здравствуйте! Хочу уточнить стоимость и срок в ателье «Вуаля!» (${gName})`];
+    if (zNames.length) parts.push(`Зоны: ${zNames.join(", ")}`);
+    if (comment) parts.push(`Комментарий: ${comment}`);
+    return parts.join(". ") + ".";
+  }
+
+  function renderConfigurator() {
+    const gName = GARMENTS[activeGarment];
+    if (blueprintLabel) blueprintLabel.textContent = `ЧЕРТЁЖ · ${gName.toUpperCase()}`;
+    if (garmentBadge) garmentBadge.textContent = gName;
+
+    document.querySelectorAll(".g-zone").forEach((el) => {
+      const ok = selectedZones.has(el.dataset.zone);
+      el.classList.toggle("is-selected", ok);
+      el.setAttribute("aria-pressed", String(ok));
+    });
+    zoneChips?.querySelectorAll(".zone-chip").forEach((chip) => {
+      const ok = selectedZones.has(chip.dataset.zone);
+      chip.classList.toggle("is-selected", ok);
+      chip.setAttribute("aria-pressed", String(ok));
+    });
+
+    if (summaryItems) {
+      const chosen = ZONES.filter((z) => selectedZones.has(z.id));
+      if (chosen.length === 0) {
+        summaryItems.innerHTML = '<p class="summary-empty">Отметьте нужные зоны на схеме или в списке ниже.</p>';
+      } else {
+        summaryItems.innerHTML = chosen
+          .map((z) => `<div class="summary-item"><span>${z.name}</span><span>По запросу</span></div>`)
+          .join("");
+      }
+    }
+
+    if (waOrderBtn) {
+      waOrderBtn.href = `${BASE_WA}${encodeURIComponent(buildMessage())}`;
+    }
+  }
+
+  function toggleZone(id) {
+    if (selectedZones.has(id)) selectedZones.delete(id);
+    else selectedZones.add(id);
+    renderConfigurator();
+  }
+
+  if (zoneChips) {
+    ZONES.forEach((z) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "zone-chip";
+      chip.dataset.zone = z.id;
+      chip.textContent = z.name;
+      chip.addEventListener("click", () => toggleZone(z.id));
+      zoneChips.appendChild(chip);
     });
   }
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const val = btn.dataset.copy || '';
-      const label = btn.dataset.label || 'Скопировано';
+  document.querySelectorAll(".g-zone").forEach((el) => {
+    el.addEventListener("click", () => toggleZone(el.dataset.zone));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleZone(el.dataset.zone); }
+    });
+  });
+  document.querySelectorAll("#garmentGroup .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeGarment = btn.dataset.garment;
+      document.querySelectorAll("#garmentGroup .seg-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderConfigurator();
+    });
+  });
+  orderComment?.addEventListener("input", renderConfigurator);
+  copyRequestBtn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(buildMessage());
+      showToast("Описание запроса скопировано");
+    } catch {
+      showToast("Не удалось скопировать");
+    }
+  });
+  renderConfigurator();
+
+  // 1:1 Instant Pointer-Captured Before/After Slider
+  const baStage = document.getElementById("baStage");
+  const baDivider = document.getElementById("baDivider");
+  const baAfterBadge = document.getElementById("baAfterBadge");
+  const scTitle = document.getElementById("scTitle");
+  const scDesc = document.getElementById("scDesc");
+
+  let splitPct = 50;
+  let dragging = false;
+  const applySplit = (pct) => {
+    splitPct = Math.max(5, Math.min(95, pct));
+    baStage?.style.setProperty("--split", `${splitPct}%`);
+    baDivider?.setAttribute("aria-valuenow", String(Math.round(splitPct)));
+  };
+  const fromClientX = (x) => {
+    if (!baStage) return;
+    const r = baStage.getBoundingClientRect();
+    if (r.width) applySplit(((x - r.left) / r.width) * 100);
+  };
+  if (baStage && baDivider) {
+    applySplit(splitPct);
+    baStage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      baStage.setPointerCapture?.(e.pointerId);
+      fromClientX(e.clientX);
+    });
+    baStage.addEventListener("pointermove", (e) => { if (dragging) fromClientX(e.clientX); });
+    const stop = () => { dragging = false; };
+    baStage.addEventListener("pointerup", stop);
+    baStage.addEventListener("pointercancel", stop);
+    baDivider.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") applySplit(splitPct - 4);
+      if (e.key === "ArrowRight") applySplit(splitPct + 4);
+    });
+  }
+
+  document.querySelectorAll(".ba-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const sc = SCENARIOS[tab.dataset.scenario];
+      if (!sc) return;
+      document.querySelectorAll(".ba-tab").forEach((t) => {
+        const ok = t === tab;
+        t.classList.toggle("is-active", ok);
+        t.setAttribute("aria-selected", String(ok));
+      });
+      if (baAfterBadge) baAfterBadge.textContent = sc.badge;
+      if (scTitle) scTitle.textContent = sc.title;
+      if (scDesc) scDesc.textContent = sc.desc;
+    });
+  });
+
+  // Copy contact buttons
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const val = btn.dataset.copy || "";
+      const label = btn.dataset.label || "Скопировано";
       try { await navigator.clipboard.writeText(val); showToast(`${label}: ${val}`); }
       catch { showToast(val); }
     });

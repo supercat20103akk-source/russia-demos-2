@@ -8,329 +8,385 @@
   <meta name="description" content="Ателье «Вуаля!» в Воронеже: улица 20-летия Октября, 90, 3 этаж (ТЦ Солнечный Рай). Ежедневно с 10:00 до 21:00. Демо-концепт по данным 2ГИС.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <!-- Smooth rAF-lerped Tailor's Centimeter Tape -->
-  <div class="cm-tape" aria-hidden="true">
-    <div class="cm-tape__fill" id="cmFill"></div>
-    <span class="cm-tape__read tabular" id="cmRead">0 см</span>
-  </div>
+  <div class="paper-grain" aria-hidden="true"></div>
 
   <div class="demo-bar" role="region" aria-label="Уведомление о демо-концепте">
-    <div class="wrap demo-bar__inner">
+    <div class="container demo-bar__inner">
       <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
       <a class="demo-bar__link" href="https://2gis.ru/voronezh/firm/70000001020994190" target="_blank" rel="noopener noreferrer">
-        Источник: 2ГИС
-        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <span>Источник: 2ГИС</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
     </div>
   </div>
 
-  <header class="topbar" id="top">
-    <div class="wrap topbar__inner">
-      <a class="brand" href="#top">Вуаля!</a>
-      <nav class="nav" aria-label="Основная навигация">
-        <a href="#compare">До / После</a>
-        <a href="#whatsapp">WhatsApp-студия</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Вуаля! — наверх">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="4" stroke="#17212B" stroke-width="1.3"/>
+          <path d="M12 10l8 20 8-20" stroke="#17212B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="10" y1="33" x2="30" y2="33" stroke="#A66A38" stroke-width="1.5" stroke-dasharray="3 2"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Вуаля!</span>
+          <span class="brand-sub">Ателье · Воронеж</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#configurator">Схема изделия</a>
+        <a href="#before-after">До / После</a>
         <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <a class="topbar__phone tabular" href="tel:+79030256353">+7 (903) 025-63-53</a>
+
+      <div class="header-actions">
+        <a href="tel:+79030256353" class="header-phone tabular">+7 (903) 025-63-53</a>
+        <a href="https://wa.me/79030256353" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-head">
+        <span class="mono-label">ВУАЛЯ! · ТЦ СОЛНЕЧНЫЙ РАЙ</span>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Закрыть меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6L18 18M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#configurator">2D-схема изделия</a>
+        <a href="#before-after">До / После (по отзывам)</a>
+        <a href="#reviews">Отзывы 2ГИС</a>
+        <a href="#contacts">Контакты и оплата</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="tel:+79030256353" class="mobile-phone tabular">+7 (903) 025-63-53</a>
+        <p class="mobile-address">ул. 20-летия Октября, 90, 3 этаж · Ежедневно 10:00–21:00</p>
+        <a href="https://wa.me/79030256353" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Написать в WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
   <main>
-    <!-- HERO WITH INTERACTIVE CANVAS SEWING STITCH -->
-    <section class="cover-hero" id="hero">
-      <canvas class="stitch-canvas" id="stitchCanvas" aria-hidden="true"></canvas>
+    <!-- HERO -->
+    <section class="hero section-alabaster">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>ВОРОНЕЖ · ТЦ СОЛНЕЧНЫЙ РАЙ, 3 ЭТАЖ</span>
+          </div>
+          <h1 class="hero-title">
+            Точная посадка, <em>подшив</em> и бережная работа с кожей
+          </h1>
+          <p class="hero-lead">
+            Ателье на улице 20-летия Октября, 90 в 100 метрах от остановки «Кирова». Аккуратный ремонт одежды, вставка молний и ушив изделий в оговорённый срок.
+          </p>
 
-      <div class="wrap cover-hero__inner">
-        <div class="stitch-controls">
-          <button type="button" class="mini-pill is-active" id="toggleStitch">Строчка за курсором: вкл</button>
-          <button type="button" class="mini-pill" id="clearStitch">Очистить стежки</button>
+          <div class="hero-specs" role="list" aria-label="Сведения из 2ГИС">
+            <div class="spec-item" role="listitem">
+              <span class="spec-value tabular">4.6 / 5</span>
+              <span class="spec-label">35 отзывов в 2ГИС</span>
+            </div>
+            <div class="spec-item" role="listitem">
+              <span class="spec-value tabular">10:00–21:00</span>
+              <span class="spec-label">Ежедневно</span>
+            </div>
+            <div class="spec-item" role="listitem">
+              <span class="spec-value tabular">5 способов</span>
+              <span class="spec-label">Карта, QR, перевод, наличные</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#configurator" class="btn btn-primary">Отметить зоны на схеме</a>
+            <a href="https://wa.me/79030256353" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Написать в WhatsApp</a>
+          </div>
         </div>
 
-        <div class="cover-tags">
-          <span class="sticker sticker--cobalt">ТЦ Солнечный Рай, 3 этаж</span>
-          <span class="sticker sticker--blush">Быстро и качественно</span>
-          <span class="sticker sticker--ink">Работа с кожей</span>
-        </div>
-
-        <h1 class="cover-title">
-          <span class="clip-line"><span class="clip-inner">Вуаля!</span></span>
-        </h1>
-
-        <p class="cover-sub">
-          Ателье в Воронеже на улице 20-летия Октября, 90. Подшив, вставка молний и бережная работа с кожей. Поводите курсором по экрану — остаётся кобальтовая строчка.
-        </p>
-
-        <div class="cover-actions">
-          <a class="btn btn--cobalt" href="https://wa.me/79030256353" target="_blank" rel="noopener noreferrer">
-            Написать в WhatsApp
-            <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M5 13L13 5M13 5H7M13 5V11" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <a class="btn btn--ink-line" href="tel:+79030256353">Позвонить</a>
-        </div>
-      </div>
-
-      <div class="cover-strip">
-        <div class="wrap cover-strip__grid">
-          <div class="strip-cell">
-            <span class="strip-cell__val tabular" data-count="4.6" data-decimals="1">4,6</span>
-            <span class="strip-cell__label">Рейтинг 2ГИС</span>
-          </div>
-          <div class="strip-cell">
-            <span class="strip-cell__val tabular" data-count="35" data-decimals="0">35</span>
-            <span class="strip-cell__label">Отзывов гостей</span>
-          </div>
-          <div class="strip-cell">
-            <span class="strip-cell__val tabular">10:00–21:00</span>
-            <span class="strip-cell__label">Ежедневно без выходных</span>
-          </div>
-          <div class="strip-cell">
-            <span class="strip-cell__val">100 м</span>
-            <span class="strip-cell__label">Остановка Кирова</span>
-          </div>
+        <div class="hero-visual">
+          <figure class="editorial-frame">
+            <img src="./assets/hero-atelier.jpg" alt="Латунные портновские ножницы, сантиметровая лента и шов на дениме" width="960" height="720">
+            <figcaption class="frame-caption">
+              <span class="mono-label">АТЕЛЬЕ · ВУАЛЯ!</span>
+              <span class="mono-label">Иллюстративный визуал демо-концепта</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- DRAGGABLE TAILOR'S SCISSORS BEFORE/AFTER SCHEMATIC -->
-    <section class="section" id="compare">
-      <div class="wrap">
-        <div class="section-intro">
-          <h2>До / После посадки</h2>
-          <p>Потяните ножницы влево или вправо: схематичное сравнение длины с запасом и аккуратного подшива (по темам отзывов о джинсах, брюках, толстовках и коже). Прайс в 2ГИС не опубликован — цену уточняйте у мастера.</p>
+    <!-- 01 / INTERACTIVE 2D SVG GARMENT BLUEPRINT -->
+    <section class="section-linen section-pad" id="configurator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">01 / СХЕМА ИЗДЕЛИЯ ДЛЯ МАСТЕРА</span>
+            <h2 class="section-title">2D-схема работы с одеждой</h2>
+          </div>
+          <p class="section-note">
+            Выберите тип вещи (из реальных отзывов 2ГИС) и отметьте нужные зоны на чертеже. Сформируем аккуратное сообщение для оценки стоимости и срока у мастера в WhatsApp.
+          </p>
         </div>
 
-        <div class="scissor-lab" id="scissorLab" style="--split: 52%;">
-          <!-- BEFORE: Untailored hem blueprint -->
-          <div class="hem-layer hem-layer--before">
-            <span class="hem-badge">До подшива: длина с запасом</span>
-            <svg class="hem-svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <rect x="0" y="0" width="800" height="320" fill="#EAE2D6"/>
-              <g stroke="#8E7F6B" stroke-width="1" opacity="0.4">
-                <path d="M0 64H800M0 128H800M0 192H800M0 256H800"/>
-                <path d="M160 0V320M320 0V320M480 0V320M640 0V320"/>
-              </g>
-              <!-- Two trouser legs slightly bunched -->
-              <path d="M210 20 L365 20 L380 235 Q395 270 365 292 L205 292 Q185 270 200 235 Z" fill="#D5C8B5" stroke="#141A29" stroke-width="2.5"/>
-              <path d="M435 20 L590 20 L600 235 Q615 270 595 292 L435 292 Q405 270 420 235 Z" fill="#D5C8B5" stroke="#141A29" stroke-width="2.5"/>
-              <!-- Bunching creases -->
-              <path d="M210 232 Q285 250 370 230 M205 258 Q285 274 372 256" stroke="#141A29" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
-              <path d="M428 232 Q510 250 592 230 M426 258 Q510 274 596 256" stroke="#141A29" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
-              <!-- Chalk mark line -->
-              <line x1="160" y1="210" x2="640" y2="210" stroke="#2A47D6" stroke-width="2.5" stroke-dasharray="10 8"/>
-              <text x="646" y="215" fill="#2A47D6" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">линия подгиба</text>
-            </svg>
+        <div class="cfg-toolbar">
+          <div class="cfg-group">
+            <span class="cfg-group-label">Тип изделия</span>
+            <div class="segmented" role="group" aria-label="Тип изделия" id="garmentGroup">
+              <button type="button" class="seg-btn is-active" data-garment="trousers">Брюки и джинсы</button>
+              <button type="button" class="seg-btn" data-garment="leather">Кожаные брюки</button>
+              <button type="button" class="seg-btn" data-garment="hoodie">Толстовка / верх</button>
+            </div>
           </div>
+        </div>
 
-          <!-- AFTER: Clean tailored seam blueprint -->
-          <div class="hem-layer hem-layer--after" id="hemAfter">
-            <span class="hem-badge hem-badge--cobalt">После: аккуратная посадка</span>
-            <svg class="hem-svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <rect x="0" y="0" width="800" height="320" fill="#141A29"/>
-              <g stroke="rgba(147,167,255,0.16)" stroke-width="1">
-                <path d="M0 64H800M0 128H800M0 192H800M0 256H800"/>
-                <path d="M160 0V320M320 0V320M480 0V320M640 0V320"/>
-              </g>
-              <!-- Crisp tailored legs -->
-              <path d="M210 20 L365 20 L372 210 L205 210 Z" fill="#24304C" stroke="#F7F3EC" stroke-width="2.5"/>
-              <path d="M435 20 L590 20 L595 210 L428 210 Z" fill="#24304C" stroke="#F7F3EC" stroke-width="2.5"/>
-              <!-- Clean double stitch hem -->
-              <line x1="208" y1="196" x2="369" y2="196" stroke="#93A7FF" stroke-width="2.2" stroke-dasharray="7 5"/>
-              <line x1="431" y1="196" x2="592" y2="196" stroke="#93A7FF" stroke-width="2.2" stroke-dasharray="7 5"/>
-              <!-- Clean ruler tick -->
-              <line x1="160" y1="210" x2="640" y2="210" stroke="#93A7FF" stroke-width="2"/>
-              <text x="646" y="215" fill="#93A7FF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">ровный край</text>
-            </svg>
-          </div>
+        <div class="cfg-grid">
+          <div class="cfg-blueprint-card">
+            <div class="blueprint-top">
+              <span class="mono-label" id="blueprintLabel">ЧЕРТЁЖ · БРЮКИ И ДЖИНСЫ</span>
+              <span class="mono-label">НАЖМИТЕ НА ЗОНУ</span>
+            </div>
 
-          <!-- Draggable Scissors Divider -->
-          <div class="scissor-handle" id="scissorHandle" role="slider" tabindex="0" aria-label="Сравнение до и после подшива" aria-valuemin="8" aria-valuemax="92" aria-valuenow="52">
-            <span class="scissor-line" aria-hidden="true"></span>
-            <span class="scissor-knob" aria-hidden="true">
-              <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="8" cy="8" r="3.5"/>
-                <circle cx="8" cy="20" r="3.5"/>
-                <path d="M11 10l13 10M11 18L24 8" stroke-linecap="round"/>
+            <div class="svg-stage">
+              <svg id="garmentSvg" class="garment-svg" viewBox="0 0 600 340" role="img" aria-label="Интерактивная схема зон ремонта одежды">
+                <defs>
+                  <pattern id="tailorGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(23,33,43,0.07)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="600" height="340" fill="url(#tailorGrid)" rx="8"/>
+                <line x1="300" y1="22" x2="300" y2="318" stroke="rgba(23,33,43,0.14)" stroke-dasharray="5 5" stroke-width="1"/>
+
+                <!-- Trousers silhouette base -->
+                <path d="M195 36 L405 36 L432 296 L332 296 L300 134 L268 296 L168 296 Z" fill="#EAE4D7" stroke="#17212B" stroke-width="1.5"/>
+
+                <!-- ZONE: WAIST -->
+                <path class="g-zone" data-zone="waist" tabindex="0" role="button" aria-pressed="false" aria-label="Пояс / вставка резинки"
+                  d="M195 36 L405 36 L409 70 L191 70 Z"/>
+
+                <!-- ZONE: ZIPPER -->
+                <rect class="g-zone" data-zone="zipper" tabindex="0" role="button" aria-pressed="false" aria-label="Замена или вставка молнии"
+                  x="286" y="70" width="28" height="72" rx="4"/>
+
+                <!-- ZONE: SIDE SEAMS -->
+                <g class="g-zone" data-zone="seams" tabindex="0" role="button" aria-pressed="false" aria-label="Посадка по швам / ушив">
+                  <path d="M191 72 L222 72 L202 252 L172 252 Z"/>
+                  <path d="M378 72 L409 72 L428 252 L398 252 Z"/>
+                </g>
+
+                <!-- ZONE: HEM -->
+                <g class="g-zone" data-zone="hem" tabindex="0" role="button" aria-pressed="false" aria-label="Низ штанин / подшив длины">
+                  <path d="M172 252 L276 252 L268 296 L168 296 Z"/>
+                  <path d="M324 252 L428 252 L432 296 L332 296 Z"/>
+                </g>
+
+                <!-- ZONE: CUFF / TRIM -->
+                <rect class="g-zone" data-zone="cuff" tabindex="0" role="button" aria-pressed="false" aria-label="Манжеты и низ изделия"
+                  x="230" y="156" width="140" height="28" rx="4" opacity="0.9"/>
+
+                <text x="300" y="57" class="svg-label" text-anchor="middle">ПОЯС</text>
+                <text x="300" y="174" class="svg-label" text-anchor="middle">ОБЛАСТЬ ПОСАДКИ / МАНЖЕТ</text>
+                <text x="220" y="279" class="svg-label" text-anchor="middle">НИЗ</text>
+                <text x="380" y="279" class="svg-label" text-anchor="middle">НИЗ</text>
               </svg>
-            </span>
+            </div>
+
+            <div class="zone-chips" id="zoneChips" aria-label="Быстрый выбор зон"></div>
           </div>
+
+          <aside class="cfg-summary">
+            <div class="summary-head">
+              <span class="mono-label">СПЕЦИФИКАЦИЯ ЗАПРОСА</span>
+              <span class="summary-badge" id="garmentBadge">Брюки и джинсы</span>
+            </div>
+
+            <div class="summary-items" id="summaryItems"></div>
+
+            <p class="price-honest">
+              Официальный прайс в 2ГИС не опубликован — мастер назовёт точную стоимость и срок по вашему описанию или при осмотре.
+            </p>
+
+            <label class="comment-field" for="orderComment">
+              <span>Комментарий (необязательно)</span>
+              <input type="text" id="orderComment" maxlength="100" placeholder="Например: укоротить на 4 см, цвет нити...">
+            </label>
+
+            <div class="summary-actions">
+              <a href="https://wa.me/79030256353" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" id="waOrderBtn">
+                Отправить запрос в WhatsApp
+              </a>
+              <button type="button" class="btn btn-outline btn-block" id="copyRequestBtn">
+                Скопировать описание
+              </button>
+            </div>
+          </aside>
         </div>
-        <p class="lab-disclaimer">Схематичная иллюстрация работы мастера (без фото). Точную стоимость и срок уточняйте по телефону или в WhatsApp.</p>
       </div>
     </section>
 
-    <!-- DARK NAVY FABRIC SWATCH + LIVE WHATSAPP STUDIO -->
-    <section class="navy-band" id="whatsapp">
-      <div class="wrap wa-studio">
-        <div class="wa-studio__left">
-          <h2>Ткань и сообщение в WhatsApp</h2>
-          <p class="wa-studio__lead">Выберите задачу из реальных отзывов — сменится фактура образца справа, а сообщение для мастера соберётся автоматически.</p>
-
-          <div class="chip-grid" role="group" aria-label="Выбор ткани или задачи">
-            <button type="button" class="wa-chip is-active" data-fabric="denim" data-msg="подшив джинсов или брюк">Джинса и брюки</button>
-            <button type="button" class="wa-chip" data-fabric="leather" data-msg="работу с изделием из кожи">Кожа</button>
-            <button type="button" class="wa-chip" data-fabric="fleece" data-msg="подшив или ремонт толстовки">Толстовка / трикотаж</button>
-            <button type="button" class="wa-chip" data-fabric="zipper" data-msg="вставку молнии">Вставка молнии</button>
+    <!-- 02 / 1:1 DRAGGABLE BEFORE/AFTER CURTAIN -->
+    <section class="section-alabaster section-pad" id="before-after">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">02 / ФАКТУРА И ШОВ</span>
+            <h2 class="section-title">Шторка «До / После» по темам отзывов</h2>
           </div>
-
-          <label class="field">
-            <span class="field__label">Уточнение для мастера (необязательно)</span>
-            <input type="text" id="garmentInput" maxlength="90" placeholder="Например: ушить по длине, заменить молнию...">
-          </label>
+          <p class="section-note">
+            Перетяните разделитель или используйте клавиши стрелок. Сценарии собраны строго по реальным отзывам клиентов в 2ГИС.
+          </p>
         </div>
 
-        <div class="swatch-chat">
-          <!-- Stacked opacity-crossfaded fabric swatches -->
-          <div class="fabric-box" id="fabricBox" aria-hidden="true">
-            <div class="fabric-layer fabric-layer--denim is-on" data-f="denim"></div>
-            <div class="fabric-layer fabric-layer--leather" data-f="leather"></div>
-            <div class="fabric-layer fabric-layer--fleece" data-f="fleece"></div>
-            <div class="fabric-layer fabric-layer--zipper" data-f="zipper"></div>
-            <span class="fabric-caption" id="fabricCaption">Образец фактуры: джинса и брюки</span>
-          </div>
+        <div class="ba-controls" role="tablist" aria-label="Сценарии работы">
+          <button type="button" class="ba-tab is-active" role="tab" aria-selected="true" data-scenario="hem">Подшив брюк и джинсов</button>
+          <button type="button" class="ba-tab" role="tab" aria-selected="false" data-scenario="leather">Ушив кожи без следов</button>
+          <button type="button" class="ba-tab" role="tab" aria-selected="false" data-scenario="zipper">Вставка молний в срок</button>
+        </div>
 
-          <div class="chat-preview">
-            <div class="chat-preview__head">
-              <div class="chat-preview__avatar" aria-hidden="true">В</div>
-              <div>
-                <strong>Вуаля!</strong>
-                <span class="tabular">+7 (903) 025-63-53</span>
+        <div class="ba-layout">
+          <div class="ba-stage" id="baStage">
+            <div class="ba-layer ba-after">
+              <img src="./assets/leather-craft.jpg" alt="Аккуратная строчка на коже и катушки ниток" class="ba-img ba-img-after">
+              <span class="ba-badge ba-badge-after" id="baAfterBadge">ПОСЛЕ · РОВНЫЙ ШОВ</span>
+            </div>
+
+            <div class="ba-layer ba-before" id="baBeforeLayer">
+              <img src="./assets/leather-craft.jpg" alt="Исходная фактура до обработки" class="ba-img ba-img-before">
+              <div class="ba-veil" aria-hidden="true"></div>
+              <span class="ba-badge ba-badge-before">ДО · ТРЕБУЕТ ПОДГОНКИ</span>
+            </div>
+
+            <div class="ba-divider" id="baDivider" role="slider" tabindex="0" aria-label="Сравнение До и После" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+              <div class="ba-line"></div>
+              <div class="ba-knob" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7L4 12L9 17M15 7L20 12L15 17"/></svg>
               </div>
             </div>
-            <div class="chat-preview__body">
-              <div class="chat-bubble" id="chatBubble">
-                Здравствуйте! Подскажите, пожалуйста, стоимость и срок: подшив джинсов или брюк.
+          </div>
+
+          <aside class="ba-telemetry" aria-live="polite">
+            <div class="telemetry-card">
+              <span class="mono-label">ПО ОТЗЫВАМ 2ГИС</span>
+              <h3 class="telemetry-title" id="scTitle">Подшив брюк и джинсов</h3>
+              <p class="telemetry-desc" id="scDesc">
+                Постоянные клиентки отмечают быстрое и аккуратное выполнение работ по подшиву брюк, джинсов и толстовок, а также вставке молний в оговорённый срок.
+              </p>
+              <div class="telemetry-foot">
+                <span>Иллюстративный визуал демо-концепта</span>
               </div>
             </div>
-            <div class="chat-preview__foot">
-              <a class="btn btn--cobalt" id="waSendBtn" href="https://wa.me/79030256353" target="_blank" rel="noopener noreferrer">Отправить в WhatsApp</a>
-              <button type="button" class="btn btn--light-ghost" id="copyMsgBtn">Копировать</button>
+            <div class="telemetry-spec-list">
+              <div class="t-spec"><span>Прайс в 2ГИС</span><strong>Уточняется у мастера</strong></div>
+              <div class="t-spec"><span>Срок</span><strong>В оговорённый срок</strong></div>
+              <div class="t-spec"><span>Оценка в 2ГИС</span><strong class="tabular">4.6 (35 отзывов)</strong></div>
             </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / DARK SLATE-NAVY REVIEWS BAND -->
+    <section class="section-slate section-pad" id="reviews">
+      <div class="container">
+        <div class="section-head section-head-light">
+          <div>
+            <span class="mono-label mono-brass">03 / ОТЗЫВЫ И РЕПУТАЦИЯ</span>
+            <h2 class="section-title text-light">Что отмечают посетители в 2ГИС</h2>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DUAL-ROW PRAISE MARQUEE -->
-    <section class="praise-marquee" aria-label="Частые отметки клиентов в 2ГИС">
-      <div class="pm-row pm-row--left">
-        <div class="pm-track">
-          <span>Быстро и качественно</span><i></i>
-          <span>Отличное ателье</span><i></i>
-          <span>Сделали качественно</span><i></i>
-          <span>Сделали быстро</span><i></i>
-          <span>Быстро и качественно</span><i></i>
-          <span>Отличное ателье</span><i></i>
-          <span>Сделали качественно</span><i></i>
-          <span>Сделали быстро</span><i></i>
-        </div>
-      </div>
-      <div class="pm-row pm-row--right">
-        <div class="pm-track">
-          <span>Сделали быстро</span><i></i>
-          <span>Сделали качественно</span><i></i>
-          <span>Отличное ателье</span><i></i>
-          <span>Быстро и качественно</span><i></i>
-          <span>Сделали быстро</span><i></i>
-          <span>Сделали качественно</span><i></i>
-          <span>Отличное ателье</span><i></i>
-          <span>Быстро и качественно</span><i></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS -->
-    <section class="section" id="reviews">
-      <div class="wrap">
-        <div class="section-intro">
-          <h2>Отзывы из 2ГИС</h2>
-          <p>Пересказ реальных отзывов без выдуманных имён авторов.</p>
+          <p class="section-note text-light-muted">
+            Пересказ реальных отзывов без выдуманных имён авторов.
+          </p>
         </div>
 
-        <div class="mag-grid">
-          <article class="mag-card mag-card--ivory">
-            <span class="mag-card__kicker">Подшив и мелкий ремонт</span>
+        <div class="praise-pills">
+          <span>Быстро и качественно</span>
+          <span>Отличное ателье</span>
+          <span>Сделали качественно</span>
+          <span>Сделали быстро</span>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <span class="review-topic">Подшив и мелкий ремонт</span>
             <p>Постоянные клиентки отмечают быстрое и аккуратное выполнение работ по подшиву брюк, джинсов и толстовок, а также вставке молний в оговорённый срок.</p>
           </article>
 
-          <article class="mag-card mag-card--cobalt">
-            <span class="mag-card__kicker">Работа с кожей</span>
+          <article class="review-card">
+            <span class="review-topic">Работа с кожей</span>
             <p>Покупательница рассказала, что в других мастерских ей отказали ушивать кожаные брюки, а здесь мастер аккуратно вставила резинку в пояс и ушила длину без видимых следов.</p>
           </article>
 
-          <article class="mag-card mag-card--blush">
-            <span class="mag-card__kicker">Отношение к клиентам</span>
+          <article class="review-card">
+            <span class="review-topic">Отношение к клиентам</span>
             <p>Посетители хвалят внимательный подход мастеров к посадке одежды, вежливый персонал и доступные цены.</p>
           </article>
         </div>
 
         <p class="source-note">
-          Первоисточник отзывов:
-          <a href="https://2gis.ru/voronezh/firm/70000001020994190" target="_blank" rel="noopener noreferrer">карточка ателье в 2ГИС</a>.
+          Первоисточник:
+          <a href="https://2gis.ru/voronezh/firm/70000001020994190" target="_blank" rel="noopener noreferrer">карточка ателье «Вуаля!» в 2ГИС</a>.
         </p>
       </div>
     </section>
 
     <!-- CONTACTS -->
-    <section class="section section--contacts" id="contacts">
-      <div class="wrap contacts-grid">
-        <div class="contacts-left">
-          <h2>Как найти</h2>
-          <dl class="info-dl">
-            <div class="info-dl__row">
-              <dt>Адрес</dt>
-              <dd>Улица 20-летия Октября, 90, 3 этаж</dd>
-            </div>
-            <div class="info-dl__row">
-              <dt>Ориентир</dt>
-              <dd>ТЦ Солнечный Рай; остановка Кирова (100 м)</dd>
-            </div>
-            <div class="info-dl__row">
-              <dt>Режим работы</dt>
-              <dd class="tabular">Ежедневно с 10:00 до 21:00</dd>
-            </div>
-            <div class="info-dl__row">
-              <dt>Оплата</dt>
-              <dd>Оплата картой, наличный расчёт, оплата через банк, перевод с карты, оплата по QR-коду</dd>
-            </div>
+    <section class="section-alabaster section-pad" id="contacts">
+      <div class="container contacts-grid">
+        <div>
+          <span class="mono-label">04 / АДРЕС И СВЯЗЬ</span>
+          <h2 class="section-title">ТЦ Солнечный Рай, 3 этаж</h2>
+
+          <dl class="contacts-dl">
+            <div><dt>Адрес</dt><dd>Улица 20-летия Октября, 90, 3 этаж</dd></div>
+            <div><dt>Ориентир</dt><dd>ТЦ Солнечный Рай; остановка Кирова (100 м)</dd></div>
+            <div><dt>Режим работы</dt><dd class="tabular">Ежедневно с 10:00 до 21:00</dd></div>
+            <div><dt>Оплата</dt><dd>Оплата картой, наличный расчёт, оплата через банк, перевод с карты, оплата по QR-коду</dd></div>
           </dl>
         </div>
 
         <div class="contact-card">
-          <span class="contact-card__label">Прямая связь</span>
-          <a class="contact-card__phone tabular" href="tel:+79030256353">+7 (903) 025-63-53</a>
-          <div class="contact-card__btns">
-            <a class="btn btn--cobalt" href="https://wa.me/79030256353" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <button type="button" class="btn btn--ink-line" data-copy="+7 (903) 025-63-53" data-label="Телефон скопирован">Коп. телефон</button>
-            <button type="button" class="btn btn--ink-line" data-copy="Улица 20-летия Октября, 90, 3 этаж, Воронеж" data-label="Адрес скопирован">Коп. адрес</button>
+          <span class="mono-label">ПРЯМАЯ СВЯЗЬ С АТЕЛЬЕ</span>
+          <a href="tel:+79030256353" class="contact-phone tabular">+7 (903) 025-63-53</a>
+          <div class="contact-actions">
+            <a href="https://wa.me/79030256353" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Написать в WhatsApp</a>
+            <div class="contact-copy-row">
+              <button type="button" class="btn btn-outline btn-sm" data-copy="+7 (903) 025-63-53" data-label="Телефон скопирован">Коп. телефон</button>
+              <button type="button" class="btn btn-outline btn-sm" data-copy="Улица 20-летия Октября, 90, 3 этаж, Воронеж" data-label="Адрес скопирован">Коп. адрес</button>
+            </div>
+            <a href="https://2gis.ru/voronezh/firm/70000001020994190" target="_blank" rel="noopener noreferrer" class="text-link">Открыть карточку в 2ГИС</a>
           </div>
-          <a class="contact-card__src" href="https://2gis.ru/voronezh/firm/70000001020994190" target="_blank" rel="noopener noreferrer">Карточка в 2ГИС</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <div class="footer__brand">Вуаля!</div>
-      <div class="footer__meta">
-        <span>Воронеж, улица 20-летия Октября, 90, 3 этаж</span>
-        <span>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">Вуаля!</span>
+        <p class="footer-meta">Воронеж, улица 20-летия Октября, 90, 3 этаж</p>
+      </div>
+      <div class="footer-right">
+        <p>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
         <a href="https://2gis.ru/voronezh/firm/70000001020994190" target="_blank" rel="noopener noreferrer">Источник: 2ГИС</a>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

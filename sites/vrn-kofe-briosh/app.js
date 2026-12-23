@@ -1,305 +1,438 @@
+"use strict";
+
 (() => {
-  document.documentElement.classList.add('has-js');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MENU = [
+    { id: "espresso", name: "Эспрессо", price: 220, category: "coffee", categoryLabel: "Кофе и матча" },
+    { id: "americano", name: "Американо", price: 220, category: "coffee", categoryLabel: "Кофе и матча" },
+    { id: "cappuccino", name: "Капучино", price: 250, category: "coffee", categoryLabel: "Кофе и матча" },
+    { id: "flatwhite", name: "Флэт уайт", price: 290, category: "coffee", categoryLabel: "Кофе и матча" },
+    { id: "latte", name: "Латте", price: 320, category: "coffee", categoryLabel: "Кофе и матча" },
+    { id: "raf", name: "Раф", price: 310, category: "coffee", categoryLabel: "Кофе и матча" },
+    { id: "matcha", name: "Матча латте", price: 260, category: "coffee", categoryLabel: "Кофе и матча" },
+    { id: "brioche-apple", name: "Бриошь яблоко - карамель", price: 300, category: "bakery", categoryLabel: "Выпечка" },
+    { id: "brioche-pumpkin", name: "Бриошь пряная тыква", price: 310, category: "bakery", categoryLabel: "Выпечка" },
+    { id: "cinnabon", name: "Синнабон карамель", price: 360, category: "bakery", categoryLabel: "Выпечка" },
+    { id: "big-breakfast", name: "Большой завтрак", price: 650, category: "breakfast", categoryLabel: "Завтраки" },
+    { id: "syrniki", name: "Сырники в ванильном соусе с ягодами", price: 490, category: "breakfast", categoryLabel: "Завтраки" }
+  ];
 
-  // Honest Day-Timeline (07:50 - 21:00)
-  const dayFill = document.getElementById('dayFill');
-  const dayStatus = document.getElementById('dayStatusText');
-  const liveDot = document.getElementById('liveDot');
-  const now = new Date();
-  const mins = now.getHours() * 60 + now.getMinutes();
-  const openM = 7 * 60 + 50;
-  const closeM = 21 * 60;
-  if (dayFill) {
-    const pct = Math.max(0, Math.min(1, (mins - openM) / (closeM - openM)));
-    dayFill.style.transform = `scaleX(${pct > 0 ? Math.max(0.06, pct) : 0.04})`;
-  }
-  if (mins >= openM && mins < closeM) {
-    if (dayStatus) dayStatus.textContent = 'Сейчас открыто (до 21:00)';
-    if (liveDot) liveDot.classList.remove('is-closed');
-  } else {
-    if (dayStatus) dayStatus.textContent = 'Откроется в 07:50';
-    if (liveDot) liveDot.classList.add('is-closed');
-  }
-
-  // Single rAF loop for hero parallax + floating nav shadow
-  const floatNav = document.getElementById('floatNav');
-  const heroParallax = document.getElementById('heroParallax');
-  let targetScroll = window.scrollY;
-  let curScroll = window.scrollY;
-  let rafId = 0;
-
-  function stepScroll() {
-    curScroll += (targetScroll - curScroll) * 0.14;
-    if (floatNav) floatNav.classList.toggle('is-scrolled', curScroll > 32);
-    if (heroParallax && !reduced) {
-      heroParallax.style.transform = `translate3d(0, ${Math.min(curScroll, 500) * 0.07}px, 0)`;
+  const SENSORY_PROFILES = {
+    black: {
+      price: "220 ₽",
+      items: "Эспрессо, Американо",
+      color: "#1F140E",
+      labels: ["Бодрость", "Сладость", "Сливочность", "Сытность"],
+      values: [92, 26, 12, 18]
+    },
+    milk: {
+      price: "250–320 ₽",
+      items: "Капучино, Флэт уайт, Латте, Раф",
+      color: "#C84B24",
+      labels: ["Бодрость", "Сладость", "Сливочность", "Сытность"],
+      values: [64, 58, 86, 36]
+    },
+    matcha: {
+      price: "260 ₽",
+      items: "Матча латте",
+      color: "#4A5D3F",
+      labels: ["Бодрость", "Сладость", "Сливочность", "Сытность"],
+      values: [56, 52, 74, 34]
+    },
+    bakery: {
+      price: "300–650 ₽",
+      items: "Бриоши, синнабон, сырники, завтрак",
+      color: "#D88B3A",
+      labels: ["Бодрость", "Сладость", "Сливочность", "Сытность"],
+      values: [24, 72, 62, 92]
     }
-    if (Math.abs(targetScroll - curScroll) > 0.4) {
-      rafId = requestAnimationFrame(stepScroll);
-    } else {
-      rafId = 0;
-    }
-  }
-  window.addEventListener('scroll', () => {
-    targetScroll = window.scrollY;
-    if (!rafId) rafId = requestAnimationFrame(stepScroll);
-  }, { passive: true });
-  stepScroll();
+  };
 
-  // Canvas 2D Aroma Steam Field (pauses when offscreen)
-  const canvas = document.getElementById('steamCanvas');
-  const hero = document.getElementById('hero');
-  if (canvas && hero && !reduced) {
-    const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    let w = 0;
-    let h = 0;
-    let active = true;
-    const pointer = { x: -999, y: -999, tx: -999, ty: -999 };
-    const particles = Array.from({ length: 28 }, (_, i) => ({
-      x: (i / 28) * 1.1,
-      y: Math.random(),
-      r: 18 + Math.random() * 44,
-      vy: 0.0007 + Math.random() * 0.0011,
-      vx: (Math.random() - 0.5) * 0.0004,
-      phase: Math.random() * Math.PI * 2,
-      alpha: 0.05 + Math.random() * 0.09,
-      warm: i % 3 === 0,
+  const MATCH_RULES = {
+    "bright|classic": { ids: ["americano", "brioche-apple"], desc: "Чистый чёрный кофе и мягкая яблочно-карамельная бриошь для спокойного утра." },
+    "bright|caramel": { ids: ["espresso", "brioche-pumpkin"], desc: "Плотный шот эспрессо уравновешивает пряную сладость тыквенной бриоши." },
+    "bright|berry": { ids: ["americano", "syrniki"], desc: "Лёгкий американо хорошо сочетается со сладким ванильным соусом и ягодами." },
+    "creamy|classic": { ids: ["flatwhite", "brioche-apple"], desc: "Шелковистый флэт уайт и бриошь с яблоком и карамелью." },
+    "creamy|caramel": { ids: ["raf", "cinnabon"], desc: "Сливочный раф и тёплый карамельный синнабон — десертная пара." },
+    "creamy|berry": { ids: ["cappuccino", "syrniki"], desc: "Классический капучино и сырники в ванильном соусе с ягодами." },
+    "pastry|classic": { ids: ["cappuccino", "brioche-apple"], desc: "Бриошь яблоко - карамель с классическим капучино." },
+    "pastry|caramel": { ids: ["latte", "brioche-pumpkin"], desc: "Нежный латте и бриошь пряная тыква из меню 2ГИС." },
+    "pastry|berry": { ids: ["matcha", "cinnabon"], desc: "Мягкий матча латте в паре с карамельным синнабоном." },
+    "breakfast|classic": { ids: ["big-breakfast", "cappuccino"], desc: "Большой завтрак и капучино — плотный вариант на утро." },
+    "breakfast|caramel": { ids: ["big-breakfast", "raf"], desc: "Большой завтрак и сливочный раф." },
+    "breakfast|berry": { ids: ["syrniki", "matcha"], desc: "Сырники с ягодами и ванильным соусом в паре с матча латте." }
+  };
+
+  const fmt = (n) => `${n.toLocaleString("ru-RU")} ₽`;
+  const byId = new Map(MENU.map((m) => [m.id, m]));
+
+  // Toast helper
+  const toastEl = document.getElementById("toast");
+  let toastTimer;
+  const showToast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  };
+
+  // Mobile nav
+  const mobileBtn = document.getElementById("mobileMenuBtn");
+  const mobileNav = document.getElementById("mobileNav");
+  if (mobileBtn && mobileNav) {
+    mobileBtn.addEventListener("click", () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      mobileBtn.setAttribute("aria-expanded", String(open));
+    });
+    mobileNav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        mobileNav.hidden = true;
+        mobileBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Sensory 2D Canvas Curve (pauses when offscreen, crisp hover crosshair)
+  const canvas = document.getElementById("sensoryCurve");
+  const readoutPrice = document.getElementById("readoutPrice");
+  const readoutItems = document.getElementById("readoutItems");
+  let activeProfileKey = "black";
+  let currentVals = [...SENSORY_PROFILES.black.values];
+  let targetVals = [...SENSORY_PROFILES.black.values];
+  let hoverIdx = -1;
+  let canvasRaf = 0;
+
+  function drawCurve() {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const profile = SENSORY_PROFILES[activeProfileKey];
+    const w = canvas.width;
+    const h = canvas.height;
+    const padL = 44;
+    const padR = 44;
+    const padT = 26;
+    const padB = 38;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    let moving = false;
+    for (let i = 0; i < 4; i++) {
+      const diff = targetVals[i] - currentVals[i];
+      if (Math.abs(diff) > 0.25) {
+        currentVals[i] += diff * 0.16;
+        moving = true;
+      } else {
+        currentVals[i] = targetVals[i];
+      }
+    }
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle horizontal grid
+    ctx.strokeStyle = "rgba(31, 20, 14, 0.08)";
+    ctx.lineWidth = 1;
+    [0.25, 0.5, 0.75, 1].forEach((step) => {
+      const y = padT + plotH * (1 - step);
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(w - padR, y);
+      ctx.stroke();
+    });
+
+    const pts = currentVals.map((v, i) => ({
+      x: padL + (plotW / 3) * i,
+      y: padT + plotH * (1 - v / 100),
+      v: Math.round(v),
+      label: profile.labels[i]
     }));
 
-    function resize() {
-      const rect = hero.getBoundingClientRect();
-      w = rect.width;
-      h = rect.height;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Fill area
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, padT + plotH);
+    ctx.lineTo(pts[0].x, pts[0].y);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const cx = (pts[i].x + pts[i + 1].x) / 2;
+      ctx.bezierCurveTo(cx, pts[i].y, cx, pts[i + 1].y, pts[i + 1].x, pts[i + 1].y);
     }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      pointer.tx = e.clientX - r.left;
-      pointer.ty = e.clientY - r.top;
-    });
-    hero.addEventListener('pointerleave', () => { pointer.tx = -999; pointer.ty = -999; });
+    ctx.lineTo(pts[pts.length - 1].x, padT + plotH);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(200, 75, 36, 0.1)";
+    ctx.fill();
 
-    let t = 0;
-    function drawSteam() {
-      if (!active) return;
-      t += 0.016;
-      pointer.x += (pointer.tx - pointer.x) * 0.08;
-      pointer.y += (pointer.ty - pointer.y) * 0.08;
-      ctx.clearRect(0, 0, w, h);
+    // Stroke curve
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const cx = (pts[i].x + pts[i + 1].x) / 2;
+      ctx.bezierCurveTo(cx, pts[i].y, cx, pts[i + 1].y, pts[i + 1].x, pts[i + 1].y);
+    }
+    ctx.strokeStyle = profile.color;
+    ctx.lineWidth = 3;
+    ctx.stroke();
 
-      for (const p of particles) {
-        p.y -= p.vy;
-        p.x += p.vx + Math.sin(t + p.phase) * 0.00035;
-        if (p.y < -0.18) { p.y = 1.14; p.x = Math.random(); }
-        let px = p.x * w;
-        let py = p.y * h;
-        const dx = px - pointer.x;
-        const dy = py - pointer.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 180 && dist > 1) {
-          const push = (1 - dist / 180) * 26;
-          px += (dx / dist) * push;
-          py += (dy / dist) * push;
-        }
-        const g = ctx.createRadialGradient(px, py, 2, px, py, p.r);
-        if (p.warm) {
-          g.addColorStop(0, `rgba(217, 148, 59, ${p.alpha})`);
-        } else {
-          g.addColorStop(0, `rgba(169, 44, 56, ${p.alpha * 0.7})`);
-        }
-        g.addColorStop(1, 'rgba(251, 242, 225, 0)');
-        ctx.fillStyle = g;
+    // Points & labels
+    pts.forEach((p, i) => {
+      const isHover = i === hoverIdx;
+      if (isHover) {
+        ctx.strokeStyle = "rgba(31, 20, 14, 0.28)";
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(px, py, p.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(p.x, padT);
+        ctx.lineTo(p.x, padT + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
-      requestAnimationFrame(drawSteam);
-    }
+      ctx.fillStyle = "#FFFDF8";
+      ctx.strokeStyle = profile.color;
+      ctx.lineWidth = isHover ? 3.5 : 2.5;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, isHover ? 7 : 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
 
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        const was = active;
-        active = entry.isIntersecting;
-        if (active && !was) requestAnimationFrame(drawSteam);
-      }).observe(hero);
-    }
-    requestAnimationFrame(drawSteam);
-  }
+      ctx.fillStyle = "#1F140E";
+      ctx.font = "500 12px Onest, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(p.label, p.x, h - 14);
 
-  // Sliding segmented tabs
-  const tabsWrap = document.getElementById('menuTabs');
-  const tabs = [...document.querySelectorAll('.seg-tab')];
-  const slider = document.getElementById('tabSlider');
-  const dishes = [...document.querySelectorAll('.dish')];
-
-  function moveSlider(btn) {
-    if (!slider || !btn || !tabsWrap) return;
-    const r = btn.getBoundingClientRect();
-    const w = tabsWrap.getBoundingClientRect();
-    slider.style.width = `${r.width}px`;
-    slider.style.transform = `translate3d(${r.left - w.left - 5 + tabsWrap.scrollLeft}px, 0, 0)`;
-  }
-  requestAnimationFrame(() => moveSlider(tabs.find((t) => t.classList.contains('is-active'))));
-  window.addEventListener('resize', () => moveSlider(tabs.find((t) => t.classList.contains('is-active'))), { passive: true });
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const f = tab.dataset.filter;
-      tabs.forEach((t) => {
-        const ok = t === tab;
-        t.classList.toggle('is-active', ok);
-        t.setAttribute('aria-selected', String(ok));
-      });
-      moveSlider(tab);
-      dishes.forEach((d) => d.classList.toggle('is-hidden', f !== 'all' && d.dataset.category !== f));
+      if (isHover) {
+        ctx.font = "600 12px 'JetBrains Mono', monospace";
+        ctx.fillStyle = profile.color;
+        ctx.fillText(`${p.v}%`, p.x, Math.max(16, p.y - 12));
+      }
     });
-  });
 
-  // Live Layered Cup & Plate Previewer
-  const RECIPES = {
-    espresso:   { cls: '', base: 0.24, mid: 0.24, top: 0.28, legend: ['Крепкий эспрессо', 'Крема'] },
-    americano:  { cls: 'is-americano', base: 0.28, mid: 0.72, top: 0.78, legend: ['Эспрессо', 'Горячая вода'] },
-    cappuccino: { cls: '', base: 0.28, mid: 0.66, top: 0.88, legend: ['Эспрессо', 'Молоко', 'Плотная пена'] },
-    flatwhite:  { cls: '', base: 0.38, mid: 0.74, top: 0.82, legend: ['Двойной эспрессо', 'Шелковистое молоко'] },
-    latte:      { cls: '', base: 0.22, mid: 0.78, top: 0.90, legend: ['Эспрессо', 'Много молока', 'Лёгкая пена'] },
-    raf:        { cls: 'is-raf', base: 0.26, mid: 0.78, top: 0.90, legend: ['Эспрессо', 'Сливки', 'Нежная пенка'] },
-    matcha:     { cls: 'is-matcha', base: 0.32, mid: 0.78, top: 0.88, legend: ['Матча', 'Молоко', 'Пена'] },
-  };
-  const glassCup = document.querySelector('.glass-cup');
-  const layerBase = document.getElementById('layerBase');
-  const layerMid = document.getElementById('layerMid');
-  const layerTop = document.getElementById('layerTop');
-  const stageName = document.getElementById('stageName');
-  const stagePrice = document.getElementById('stagePrice');
-  const layerLegend = document.getElementById('layerLegend');
-  const plateBadge = document.getElementById('plateBadge');
-  const plateCaption = document.getElementById('plateCaption');
-
-  function showPreview(card) {
-    dishes.forEach((d) => d.classList.toggle('is-preview', d === card));
-    const name = card.dataset.name || '';
-    const price = card.dataset.price || '';
-    if (stageName) stageName.textContent = name;
-    if (stagePrice) stagePrice.textContent = `${price} ₽`;
-
-    const drinkKey = card.dataset.drink;
-    if (drinkKey && RECIPES[drinkKey]) {
-      const r = RECIPES[drinkKey];
-      if (glassCup) glassCup.className = `glass-cup ${r.cls}`;
-      if (layerBase) layerBase.style.transform = `scaleY(${r.base})`;
-      if (layerMid) layerMid.style.transform = `scaleY(${r.mid})`;
-      if (layerTop) layerTop.style.transform = `scaleY(${r.top})`;
-      if (layerLegend) layerLegend.innerHTML = r.legend.map((l) => `<span>${l}</span>`).join('');
-      if (plateBadge) plateBadge.hidden = true;
+    if (moving) {
+      canvasRaf = requestAnimationFrame(drawCurve);
     } else {
-      if (plateBadge) {
-        plateBadge.hidden = false;
-        if (plateCaption) plateCaption.textContent = card.dataset.category === 'breakfast' ? 'Завтрак' : 'Выпечка';
-      }
-      if (layerLegend) layerLegend.innerHTML = '<span>Позиция из витрины</span><span>Прайс 2ГИС</span>';
+      canvasRaf = 0;
     }
   }
 
-  // Thermal Receipt Printer
-  const order = new Map();
-  const receipt = document.getElementById('receipt');
-  const receiptLines = document.getElementById('receiptLines');
-  const receiptTotal = document.getElementById('receiptTotal');
-  const tearBtn = document.getElementById('tearBtn');
-  const fmt = (n) => `${n.toLocaleString('ru-RU')} ₽`;
+  function triggerCurve() {
+    if (!canvasRaf) canvasRaf = requestAnimationFrame(drawCurve);
+  }
 
-  function renderReceipt() {
-    let total = 0;
+  if (canvas) {
+    drawCurve();
+    canvas.addEventListener("pointermove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      const relX = (e.clientX - r.left) / r.width;
+      const next = Math.max(0, Math.min(3, Math.round(relX * 3)));
+      if (next !== hoverIdx) { hoverIdx = next; triggerCurve(); }
+    });
+    canvas.addEventListener("pointerleave", () => { hoverIdx = -1; triggerCurve(); });
+  }
+
+  document.querySelectorAll(".s-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.dataset.profile;
+      const profile = SENSORY_PROFILES[key];
+      if (!profile) return;
+      activeProfileKey = key;
+      targetVals = [...profile.values];
+      document.querySelectorAll(".s-tab").forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      if (readoutPrice) readoutPrice.textContent = profile.price;
+      if (readoutItems) readoutItems.textContent = profile.items;
+      triggerCurve();
+    });
+  });
+
+  // Order / Cart State + Slide-Over Drawer
+  const cart = new Map();
+  const catalogGrid = document.getElementById("catalogGrid");
+  const headerCartCount = document.getElementById("headerCartCount");
+  const cartItemsEl = document.getElementById("cartItems");
+  const cartTotalEl = document.getElementById("cartTotal");
+  const clearCartBtn = document.getElementById("clearCartBtn");
+  const copyOrderBtn = document.getElementById("copyOrderBtn");
+  const cartDrawer = document.getElementById("cartDrawer");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
+  const openCartBtn = document.getElementById("openCartBtn");
+  const closeCartBtn = document.getElementById("closeCartBtn");
+
+  let activeFilter = "all";
+  let searchQuery = "";
+
+  function setDrawerOpen(open) {
+    if (!cartDrawer || !drawerBackdrop) return;
+    cartDrawer.classList.toggle("is-open", open);
+    cartDrawer.setAttribute("aria-hidden", String(!open));
+    drawerBackdrop.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  openCartBtn?.addEventListener("click", () => setDrawerOpen(true));
+  closeCartBtn?.addEventListener("click", () => setDrawerOpen(false));
+  drawerBackdrop?.addEventListener("click", () => setDrawerOpen(false));
+
+  function updateCartUI() {
+    let totalCount = 0;
+    let totalSum = 0;
     const rows = [];
-    dishes.forEach((card) => {
-      const name = card.dataset.name;
-      const price = Number(card.dataset.price || 0);
-      const qty = order.get(name) || 0;
-      const valEl = card.querySelector('[data-qty]');
-      if (valEl) valEl.textContent = String(qty);
-      card.classList.toggle('is-selected', qty > 0);
-      if (qty > 0) {
-        const sum = qty * price;
-        total += sum;
-        rows.push(`<li><span>${name} ×${qty}</span><strong class="tabular">${fmt(sum)}</strong></li>`);
+    for (const item of MENU) {
+      const q = cart.get(item.id) || 0;
+      if (q > 0) {
+        totalCount += q;
+        totalSum += q * item.price;
+        rows.push({ item, q, sum: q * item.price });
       }
-    });
-    if (receiptLines) {
-      receiptLines.innerHTML = rows.length
-        ? rows.join('')
-        : '<li class="receipt__empty">Нажмите «+» в меню, чтобы напечатать строку в чеке</li>';
     }
-    if (receiptTotal) receiptTotal.textContent = fmt(total);
+    if (headerCartCount) headerCartCount.textContent = String(totalCount);
+    if (cartTotalEl) cartTotalEl.textContent = fmt(totalSum);
+    if (clearCartBtn) clearCartBtn.hidden = totalCount === 0;
+    if (copyOrderBtn) copyOrderBtn.disabled = totalCount === 0;
+
+    if (cartItemsEl) {
+      if (rows.length === 0) {
+        cartItemsEl.innerHTML = '<p class="cart-empty">Нажмите «+» напротив нужных позиций в меню, чтобы прикинуть сумму визита по прайсу 2ГИС.</p>';
+      } else {
+        cartItemsEl.innerHTML = rows
+          .map((r) => `<div class="cart-row"><span>${r.item.name} × ${r.q}</span><strong class="tabular">${fmt(r.sum)}</strong></div>`)
+          .join("");
+      }
+    }
+    renderMenu();
   }
 
-  dishes.forEach((card) => {
-    const pBtn = card.querySelector('[data-preview]');
-    if (pBtn) pBtn.addEventListener('click', () => showPreview(card));
-    card.querySelectorAll('[data-step]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        showPreview(card);
-        const name = card.dataset.name;
-        const delta = Number(btn.dataset.step || 0);
-        order.set(name, Math.max(0, (order.get(name) || 0) + delta));
-        renderReceipt();
+  function renderMenu() {
+    if (!catalogGrid) return;
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = MENU.filter((item) => {
+      const okCat = activeFilter === "all" || item.category === activeFilter;
+      const okSearch = !q || item.name.toLowerCase().includes(q) || item.categoryLabel.toLowerCase().includes(q);
+      return okCat && okSearch;
+    });
+    catalogGrid.innerHTML = filtered
+      .map((item) => {
+        const qty = cart.get(item.id) || 0;
+        return `<article class="menu-card ${qty > 0 ? "has-qty" : ""}">
+          <div>
+            <div class="menu-card__top">
+              <span class="menu-card__cat">${item.categoryLabel}</span>
+              <span class="menu-card__price tabular">${fmt(item.price)}</span>
+            </div>
+            <h3 class="menu-card__title">${item.name}</h3>
+          </div>
+          <div class="menu-card__foot">
+            <span class="menu-card__hint">Прайс 2ГИС</span>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" data-id="${item.id}" data-step="-1" aria-label="Убрать ${item.name}">−</button>
+              <span class="qty-num tabular">${qty}</span>
+              <button type="button" class="qty-btn qty-btn--plus" data-id="${item.id}" data-step="1" aria-label="Добавить ${item.name}">+</button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    catalogGrid.querySelectorAll(".qty-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const step = Number(btn.dataset.step || 0);
+        const next = Math.max(0, (cart.get(id) || 0) + step);
+        cart.set(id, next);
+        updateCartUI();
       });
+    });
+  }
+
+  document.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      activeFilter = pill.dataset.filter || "all";
+      document.querySelectorAll(".filter-pill").forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-selected", String(active));
+      });
+      renderMenu();
     });
   });
 
-  if (tearBtn && receipt) {
-    tearBtn.addEventListener('click', () => {
-      if (order.size === 0 || [...order.values()].every((v) => v === 0)) return;
-      receipt.classList.add('is-tearing');
-      setTimeout(() => {
-        order.clear();
-        renderReceipt();
-        receipt.classList.remove('is-tearing');
-      }, 360);
-    });
-  }
-
-  // Smooth 3D tilt (no competing reveal transition!)
-  if (!reduced) {
-    document.querySelectorAll('[data-tilt]').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translate3d(0, -4px, 0)`;
-      });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-  }
-
-  // 3D Flip Postcard Reviews
-  document.querySelectorAll('.flip-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      const next = !card.classList.contains('is-flipped');
-      card.classList.toggle('is-flipped', next);
-      card.setAttribute('aria-pressed', String(next));
-    });
+  document.getElementById("menuSearch")?.addEventListener("input", (e) => {
+    searchQuery = e.target.value || "";
+    renderMenu();
   });
 
-  // Copy toast
-  const toast = document.getElementById('toast');
-  let timer;
-  const showToast = (msg) => {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove('show'), 2200);
-  };
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const val = btn.dataset.copy || '';
-      const label = btn.dataset.label || 'Скопировано';
+  clearCartBtn?.addEventListener("click", () => {
+    cart.clear();
+    updateCartUI();
+    showToast("Список очищен");
+  });
+
+  copyOrderBtn?.addEventListener("click", async () => {
+    const lines = [];
+    let sum = 0;
+    for (const item of MENU) {
+      const q = cart.get(item.id) || 0;
+      if (q > 0) {
+        lines.push(`${item.name} × ${q} — ${fmt(q * item.price)}`);
+        sum += q * item.price;
+      }
+    }
+    const text = `Кофе.Бриошь (Воронеж, Кирова, 9):\n${lines.join("\n")}\nИтого (прайс 2ГИС): ${fmt(sum)}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Список заказа скопирован");
+    } catch {
+      showToast("Не удалось скопировать");
+    }
+  });
+
+  // 2-Step Pairing Matcher
+  let selectedMood = "bright";
+  let selectedTaste = "classic";
+  const matchTitle = document.getElementById("matchTitle");
+  const matchDesc = document.getElementById("matchDesc");
+  const matchTotal = document.getElementById("matchTotal");
+  const matchList = document.getElementById("matchList");
+  const addMatchBtn = document.getElementById("addMatchBtn");
+
+  function renderMatch() {
+    const rule = MATCH_RULES[`${selectedMood}|${selectedTaste}`] || MATCH_RULES["bright|classic"];
+    const items = rule.ids.map((id) => byId.get(id)).filter(Boolean);
+    const total = items.reduce((acc, i) => acc + i.price, 0);
+    if (matchTitle) matchTitle.textContent = items.map((i) => i.name).join(" + ");
+    if (matchDesc) matchDesc.textContent = rule.desc;
+    if (matchTotal) matchTotal.textContent = fmt(total);
+    if (matchList) {
+      matchList.innerHTML = items.map((i) => `<li><span>${i.name}</span><strong class="tabular">${fmt(i.price)}</strong></li>`).join("");
+    }
+    return items;
+  }
+
+  document.querySelectorAll("[data-mood]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedMood = btn.dataset.mood;
+      document.querySelectorAll("[data-mood]").forEach((b) => b.classList.toggle("is-selected", b === btn));
+      renderMatch();
+    });
+  });
+  document.querySelectorAll("[data-taste]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedTaste = btn.dataset.taste;
+      document.querySelectorAll("[data-taste]").forEach((b) => b.classList.toggle("is-selected", b === btn));
+      renderMatch();
+    });
+  });
+  addMatchBtn?.addEventListener("click", () => {
+    const items = renderMatch();
+    items.forEach((i) => cart.set(i.id, (cart.get(i.id) || 0) + 1));
+    updateCartUI();
+    showToast("Пара добавлена в лист визита");
+    setDrawerOpen(true);
+  });
+
+  // Copy contact buttons
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const val = btn.dataset.copy || "";
+      const label = btn.dataset.label || "Скопировано";
       try {
         await navigator.clipboard.writeText(val);
         showToast(`${label}: ${val}`);
@@ -308,4 +441,7 @@
       }
     });
   });
+
+  renderMatch();
+  renderMenu();
 })();
