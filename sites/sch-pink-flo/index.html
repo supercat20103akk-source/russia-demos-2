@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pink_flo — цветочный магазин в Сочи на Улице Роз</title>
+  <meta name="description" content="Цветочный магазин Pink_flo в Сочи: Улица Роз, 48, 1 этаж, ориентир Рынок (4 мин, 400 м). Ежедневно с 09:00 до 20:00. Рейтинг 5.0 по 70 оценкам в 2ГИС. Демо-концепт.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Уведомление о демо-концепте">
+    <div class="container demo-bar__inner">
+      <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a class="demo-bar__link" href="https://2gis.ru/sochi/firm/70000001049977392" target="_blank" rel="noopener noreferrer">
+        <span>Карточка в 2ГИС</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Pink_flo — наверх">
+        <svg class="brand-mark" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="19" fill="#FFFFFF" stroke="#EBD8DE" stroke-width="1.4"/>
+          <path d="M20 9C17.1 13.1 17.1 18.2 20 22.3C22.9 18.2 22.9 13.1 20 9Z" fill="#D64B70" fill-opacity="0.14" stroke="#D64B70" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M20 22.3C14.7 21.4 11.2 17.6 11.4 12.8C15.8 13.6 18.9 17.1 20 22.3Z" stroke="#1E1B1C" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M20 22.3C25.3 21.4 28.8 17.6 28.6 12.8C24.2 13.6 21.1 17.1 20 22.3Z" stroke="#1E1B1C" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M20 22.3V31" stroke="#1E1B1C" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M20 27.2C17.7 27.2 16 25.9 15.2 24.3" stroke="#D64B70" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Pink_flo</span>
+          <span class="brand-sub">Цветочный магазин · Сочи</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#praise">За что хвалят</a>
+        <a href="#composer">Запрос по фото</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://t.me/cvety_pink_flo" class="btn btn-rose btn-sm header-cta" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 4L3 11.2L9.6 13.8L18 7.5L11.8 15.2L17.8 19.8L21 4Z" stroke-linejoin="round"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+        <a href="https://wa.me/79881450589" class="btn btn-outline btn-sm header-wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#praise">За что хвалят в 2ГИС</a>
+        <a href="#composer">Запрос на букет по фото</a>
+        <a href="#reviews">Отзывы покупателей</a>
+        <a href="#contacts">Адрес, режим работы и оплата</a>
+        <div class="mobile-nav-ctas">
+          <a href="https://t.me/cvety_pink_flo" class="btn btn-rose btn-full" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+          <a href="https://wa.me/79881450589" class="btn btn-outline btn-full" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="live-pill" id="liveStatusPill" aria-live="polite">
+            <span class="live-dot" id="liveStatusDot" aria-hidden="true"></span>
+            <span id="liveStatusText" class="tabular">Сочи · Ежедневно с 09:00 до 20:00</span>
+          </div>
+
+          <h1 class="hero-title">
+            Pink_flo — авторская флористика <em>на Улице Роз</em> в Сочи
+          </h1>
+
+          <p class="hero-lead">
+            Свежие ароматные цветы, сборка букетов по вашему референсу и точная доставка по Сочи ко времени. Магазин расположен на Улице Роз, 48, 1 этаж — в 4 минутах от ориентира Рынок.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://t.me/cvety_pink_flo" class="btn btn-rose" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 4L3 11.2L9.6 13.8L18 7.5L11.8 15.2L17.8 19.8L21 4Z" stroke-linejoin="round"/>
+              </svg>
+              <span>Написать в Telegram</span>
+            </a>
+            <a href="https://wa.me/79881450589" class="btn btn-charcoal" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3C7.03 3 3 7.03 3 12C3 13.68 3.46 15.25 4.26 16.6L3.2 20.8L7.55 19.77C8.88 20.55 10.39 21 12 21Z" stroke-linejoin="round"/>
+              </svg>
+              <span>Написать в WhatsApp</span>
+            </a>
+            <a href="#composer" class="btn btn-outline">Запрос на букет по фото</a>
+          </div>
+
+          <div class="hero-channels">
+            <span class="hero-channels__label">Дополнительный Telegram:</span>
+            <a href="https://t.me/pink_flo_sochi" target="_blank" rel="noopener noreferrer" class="channel-link">@pink_flo_sochi</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Сводка карточки Pink_flo">
+          <div class="hero-card__art" aria-hidden="true">
+            <svg viewBox="0 0 360 156" fill="none" class="peony-lineart">
+              <rect x="0.5" y="0.5" width="359" height="155" rx="14" fill="#FDF5F7" stroke="#EBD8DE"/>
+              <path d="M24 132C86 118 142 126 196 108C250 90 296 96 336 74" stroke="#EBD8DE" stroke-width="1.2"/>
+              <g transform="translate(216 20)">
+                <path d="M62 24C52 38 52 57 62 71C72 57 72 38 62 24Z" fill="#D64B70" fill-opacity="0.16" stroke="#D64B70" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M62 71C44 68 32 54 32 36C48 39 58 52 62 71Z" fill="#FFFFFF" stroke="#1E1B1C" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M62 71C80 68 92 54 92 36C76 39 66 52 62 71Z" fill="#FFFFFF" stroke="#1E1B1C" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M62 71C41 79 25 69 21 51C39 50 54 58 62 71Z" stroke="#D64B70" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M62 71C83 79 99 69 103 51C85 50 70 58 62 71Z" stroke="#D64B70" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M62 71V114" stroke="#1E1B1C" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M62 96C51 96 42 90 38 82" stroke="#1E1B1C" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M62 90C73 90 81 84 85 77" stroke="#D64B70" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+              <text x="24" y="42" fill="#D64B70" font-family="Onest, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">ЦЕНТРАЛЬНЫЙ РАЙОН · СОЧИ</text>
+              <text x="24" y="72" fill="#1E1B1C" font-family="Playfair Display, Georgia, serif" font-size="25" font-weight="600">Pink_flo</text>
+              <text x="24" y="96" fill="#5D5155" font-family="Onest, sans-serif" font-size="13">Улица Роз, 48 · 1 этаж</text>
+            </svg>
+          </div>
+
+          <div class="hero-card__stats">
+            <div class="stat-box stat-box--rating">
+              <span class="stat-label">Рейтинг в 2ГИС</span>
+              <strong class="stat-value tabular">5.0 · 70 оценок</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Часы работы</span>
+              <strong class="stat-value tabular">Ежедневно с 09:00 до 20:00</strong>
+            </div>
+            <div class="stat-box stat-box--full">
+              <span class="stat-label">Ориентир</span>
+              <strong class="stat-value tabular">Рынок (4 мин, 400 м)</strong>
+            </div>
+          </div>
+
+          <div class="hero-card__footer">
+            <button type="button" class="copy-inline-btn" data-copy="Улица Роз, 48, 1 этаж, Центральный м-н, Центральный район, Сочи, Краснодарский край, 354000" data-copy-label="Адрес скопирован">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="9" y="9" width="12" height="12" rx="2"/>
+                <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5"/>
+              </svg>
+              <span>Скопировать точный адрес</span>
+            </button>
+            <a href="https://2gis.ru/sochi/firm/70000001049977392" class="source-chip" target="_blank" rel="noopener noreferrer">2ГИС</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PRAISE TAGS -->
+    <section class="section section--white" id="praise">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Репутация в 2ГИС</span>
+            <h2 class="section-title">За что клиенты выбирают Pink_flo</h2>
+          </div>
+          <p class="section-note tabular">10 отмеченных преимуществ по итогам 70 оценок с рейтингом 5.0</p>
+        </div>
+
+        <ul class="praise-grid" aria-label="Отметки клиентов из 2ГИС">
+          <li class="praise-pill praise-pill--accent">
+            <span class="praise-index tabular">01</span>
+            <span>Красивые букеты</span>
+          </li>
+          <li class="praise-pill praise-pill--accent">
+            <span class="praise-index tabular">02</span>
+            <span>Свежие цветы</span>
+          </li>
+          <li class="praise-pill">
+            <span class="praise-index tabular">03</span>
+            <span>Хороший магазин</span>
+          </li>
+          <li class="praise-pill">
+            <span class="praise-index tabular">04</span>
+            <span>Отличное место</span>
+          </li>
+          <li class="praise-pill">
+            <span class="praise-index tabular">05</span>
+            <span>Цветочный магазин</span>
+          </li>
+          <li class="praise-pill">
+            <span class="praise-index tabular">06</span>
+            <span>Хорошее обслуживание</span>
+          </li>
+          <li class="praise-pill">
+            <span class="praise-index tabular">07</span>
+            <span>Сделали быстро</span>
+          </li>
+          <li class="praise-pill praise-pill--accent">
+            <span class="praise-index tabular">08</span>
+            <span>Профессиональные флористы</span>
+          </li>
+          <li class="praise-pill">
+            <span class="praise-index tabular">09</span>
+            <span>Вежливый персонал</span>
+          </li>
+          <li class="praise-pill">
+            <span class="praise-index tabular">10</span>
+            <span>Большой выбор</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COMPOSER -->
+    <section class="section" id="composer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Быстрая заявка в мессенджер</span>
+            <h2 class="section-title">Запрос на букет по фото</h2>
+          </div>
+          <p class="section-note">Сформируйте текст обращения под вашу задачу и отправьте флористам в Telegram или WhatsApp — без звонков и лишних шагов.</p>
+        </div>
+
+        <div class="composer-shell">
+          <div class="composer-controls">
+            <div class="control-block">
+              <span class="control-label">1. Выберите тему обращения</span>
+              <div class="topic-tabs" role="tablist" aria-label="Темы обращения">
+                <button type="button" class="topic-tab is-active" role="tab" aria-selected="true" data-topic="Сборка букета по фото">
+                  Сборка букета по фото
+                </button>
+                <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic="Доставка по Сочи ко времени">
+                  Доставка по Сочи ко времени
+                </button>
+                <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic="Мастер-классы по флористике">
+                  Мастер-классы по флористике
+                </button>
+              </div>
+              <p class="topic-hint" id="topicHint">
+                Приложите референс или опишите желаемую гамму — флористы подскажут наличие и сезонные замены.
+              </p>
+            </div>
+
+            <div class="control-grid">
+              <div class="control-block">
+                <span class="control-label">2. Получение заказа</span>
+                <div class="choice-pills" role="group" aria-label="Способ получения">
+                  <button type="button" class="choice-pill is-active" data-delivery="Доставка по Сочи ко времени">Доставка по Сочи</button>
+                  <button type="button" class="choice-pill" data-delivery="Самовывоз: Улица Роз, 48">Самовывоз (Ул. Роз, 48)</button>
+                  <button type="button" class="choice-pill" data-delivery="Уточнить формат на месте">Без привязки</button>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <label class="control-label" for="composerDateInput">3. Желаемая дата и время</label>
+                <input id="composerDateInput" type="text" class="composer-input" maxlength="80" placeholder="Например: сегодня к 18:00 или завтра утром">
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label class="control-label" for="composerNotesInput">4. Пожелания по цветам, открытке или формату</label>
+              <textarea id="composerNotesInput" class="composer-textarea" rows="3" maxlength="320" placeholder="Например: нежная пастельная гамма, пионовидные оттенки, нужна открытка с пожеланием"></textarea>
+            </div>
+          </div>
+
+          <div class="composer-preview-card">
+            <div class="preview-header">
+              <span class="preview-kicker">Готовый текст сообщения</span>
+              <button type="button" class="copy-chip" id="copyComposerBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2"/>
+                  <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5"/>
+                </svg>
+                <span>Копировать текст</span>
+              </button>
+            </div>
+
+            <pre class="composer-preview-text" id="composerPreview"></pre>
+
+            <p class="preview-note">
+              Стоимость букета, наличие сезонных цветов и детали уточняются напрямую у флористов в переписке.
+            </p>
+
+            <div class="preview-actions">
+              <a id="composerWaLink" href="https://wa.me/79881450589" class="btn btn-rose btn-full" target="_blank" rel="noopener noreferrer">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3C7.03 3 3 7.03 3 12C3 13.68 3.46 15.25 4.26 16.6L3.2 20.8L7.55 19.77C8.88 20.55 10.39 21 12 21Z" stroke-linejoin="round"/>
+                </svg>
+                <span>Открыть в WhatsApp с текстом</span>
+              </a>
+              <a id="composerTgLink" href="https://t.me/cvety_pink_flo" class="btn btn-charcoal btn-full" target="_blank" rel="noopener noreferrer">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M21 4L3 11.2L9.6 13.8L18 7.5L11.8 15.2L17.8 19.8L21 4Z" stroke-linejoin="round"/>
+                </svg>
+                <span>Открыть Telegram (@cvety_pink_flo)</span>
+              </a>
+              <a href="https://t.me/pink_flo_sochi" class="btn btn-outline btn-full" target="_blank" rel="noopener noreferrer">
+                Второй контакт Telegram (@pink_flo_sochi)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section section--white" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Мнения покупателей</span>
+            <h2 class="section-title">Отзывы о магазине в 2ГИС</h2>
+          </div>
+          <a href="https://2gis.ru/sochi/firm/70000001049977392" class="section-link" target="_blank" rel="noopener noreferrer">
+            <span>Все отзывы в 2ГИС (5.0 · 70 оценок)</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-badge">2ГИС</span>
+              <span class="review-num tabular">01</span>
+            </div>
+            <h3 class="review-title">Свежесть цветов и сборка по фото</h3>
+            <p class="review-text">Отмечают свежие ароматные цветы, аккуратную сборку букетов по референсу и полезные рекомендации флористов по сезонным заменам.</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-badge">2ГИС</span>
+              <span class="review-num tabular">02</span>
+            </div>
+            <h3 class="review-title">Доставка и пунктуальность</h3>
+            <p class="review-text">Хвалят точную доставку по Сочи ко времени, вежливых курьеров, открытки с пожеланиями и стильное оформление мероприятий.</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-badge">2ГИС</span>
+              <span class="review-num tabular">03</span>
+            </div>
+            <h3 class="review-title">Мастер-классы и сервис</h3>
+            <p class="review-text">Постоянные клиенты отмечают быстрый приём заказов за несколько минут, приятные цены и возможность посетить мастер-классы по флористике.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS & PAYMENT -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contacts-grid">
+          <div class="contacts-card">
+            <span class="eyebrow">Адрес и график</span>
+            <h2 class="section-title">Как найти Pink_flo в Сочи</h2>
+
+            <dl class="info-list">
+              <div class="info-row">
+                <dt>Адрес</dt>
+                <dd>
+                  <span>Улица Роз, 48, 1 этаж, Центральный м-н, Центральный район, Сочи, Краснодарский край, 354000</span>
+                  <button type="button" class="copy-inline-btn" data-copy="Улица Роз, 48, 1 этаж, Центральный м-н, Центральный район, Сочи, Краснодарский край, 354000" data-copy-label="Адрес скопирован">
+                    Копировать адрес
+                  </button>
+                </dd>
+              </div>
+              <div class="info-row">
+                <dt>Ориентир</dt>
+                <dd class="tabular">Рынок (4 мин, 400 м)</dd>
+              </div>
+              <div class="info-row">
+                <dt>Режим работы</dt>
+                <dd>
+                  <span class="tabular">Ежедневно с 09:00 до 20:00</span>
+                  <span class="live-subline tabular" id="contactsStatusLine">Время работы: 09:00–20:00 (Сочи)</span>
+                </dd>
+              </div>
+              <div class="info-row">
+                <dt>Оплата</dt>
+                <dd>Оплата картой, Наличный расчёт, Оплата по QR-коду</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="contacts-dark-card">
+            <span class="eyebrow eyebrow--light">Мессенджеры для заказа</span>
+            <h2 class="dark-card-title">Свяжитесь с флористами напрямую</h2>
+            <p class="dark-card-lead">
+              Отправьте референс букета, уточните наличие свежих цветов или договоритесь о доставке по Сочи через удобный мессенджер.
+            </p>
+
+            <div class="messenger-list">
+              <div class="messenger-item">
+                <div>
+                  <span class="messenger-label">Telegram (основной)</span>
+                  <a href="https://t.me/cvety_pink_flo" target="_blank" rel="noopener noreferrer" class="messenger-handle">@cvety_pink_flo</a>
+                </div>
+                <button type="button" class="copy-dark-btn" data-copy="@cvety_pink_flo" data-copy-label="Telegram @cvety_pink_flo скопирован">Копировать</button>
+              </div>
+
+              <div class="messenger-item">
+                <div>
+                  <span class="messenger-label">Telegram (канал / контакт)</span>
+                  <a href="https://t.me/pink_flo_sochi" target="_blank" rel="noopener noreferrer" class="messenger-handle">@pink_flo_sochi</a>
+                </div>
+                <button type="button" class="copy-dark-btn" data-copy="@pink_flo_sochi" data-copy-label="Telegram @pink_flo_sochi скопирован">Копировать</button>
+              </div>
+
+              <div class="messenger-item">
+                <div>
+                  <span class="messenger-label">WhatsApp</span>
+                  <a href="https://wa.me/79881450589" target="_blank" rel="noopener noreferrer" class="messenger-handle">Открыть чат в WhatsApp</a>
+                </div>
+                <a href="https://wa.me/79881450589" target="_blank" rel="noopener noreferrer" class="copy-dark-btn">Написать</a>
+              </div>
+            </div>
+
+            <div class="dark-card-actions">
+              <a href="https://2gis.ru/sochi/firm/70000001049977392" class="btn btn-rose btn-full" target="_blank" rel="noopener noreferrer">
+                Открыть карточку в 2ГИС
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Pink_flo</strong>
+        <span>Цветочный магазин · Улица Роз, 48, 1 этаж · Сочи</span>
+      </div>
+      <div class="footer-meta">
+        <span>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</span>
+        <a href="https://2gis.ru/sochi/firm/70000001049977392" target="_blank" rel="noopener noreferrer">Источник данных: 2ГИС</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite" hidden>
+    <span class="copy-toast__dot" aria-hidden="true"></span>
+    <span id="copyToastText">Скопировано</span>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
