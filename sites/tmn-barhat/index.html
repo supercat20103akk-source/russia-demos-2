@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Бархат — Цветочный магазин в Тюмени</title>
+  <meta name="description" content="Цветочный магазин «Бархат» в Тюмени: Улица Газовиков, 40 (Европейский м-н, Центральный округ). Ежедневно с 09:00 до 21:00. Телефон +7 922 484-14-54. Демо-концепт по данным 2ГИС.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-bar" role="note" aria-label="Уведомление о демо-концепте">
+    <div class="container demo-bar__inner">
+      <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a class="demo-bar__link" href="https://2gis.ru/tyumen/firm/70000001091601246" target="_blank" rel="noopener noreferrer">
+        <span>Карточка в 2ГИС</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Бархат — наверх">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="38" height="38" rx="12" fill="#4A1D2C"/>
+            <rect x="3.5" y="3.5" width="33" height="33" rx="9.5" stroke="#D8B88C" stroke-opacity="0.45" stroke-width="0.9"/>
+            <path d="M20 9.5C16.8 14.2 16.8 19.6 20 24.4C23.2 19.6 23.2 14.2 20 9.5Z" stroke="#FAF6F2" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 24.4C14.7 23.3 11.4 19.3 11.2 14.2C15.5 15.1 18.6 18.5 20 24.4Z" stroke="#D8B88C" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 24.4C25.3 23.3 28.6 19.3 28.8 14.2C24.5 15.1 21.4 18.5 20 24.4Z" stroke="#D8B88C" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M20 24.4V30.5" stroke="#FAF6F2" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Бархат</span>
+          <span class="brand__meta">Цветочный магазин · Тюмень</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навигация по странице">
+        <a href="#composer">Запрос на букет</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone tabular" href="tel:+79224841454">+7 922 484-14-54</a>
+        <a class="btn btn--primary btn--sm header-cta" href="#composer">Запрос на букет</a>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__head">
+        <span class="mobile-drawer__kicker">БАРХАТ · ТЮМЕНЬ</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Закрыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer__nav" aria-label="Мобильная навигация">
+        <a href="#composer">Запрос на букет</a>
+        <a href="#reviews">Отзывы из 2ГИС</a>
+        <a href="#contacts">Адрес, часы и оплата</a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <div class="status-pill status-pill--inline" data-live-status>
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span class="status-pill__label">Ежедневно с 09:00 до 21:00</span>
+        </div>
+        <a class="mobile-drawer__phone tabular" href="tel:+79224841454">+7 922 484-14-54</a>
+        <div class="messenger-links">
+          <a class="messenger-chip" href="https://wa.me/79224841454" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="messenger-chip" href="https://t.me/tmnbarhat" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="messenger-chip" href="https://vk.ru/tmnbarhat" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+          <a class="messenger-chip" href="https://max.ru/u/f9LHodD0cOJIG1p4pmWm1KcW7jSeP11dtT8SNPxdMQTdIpVDUKoFW3IDX34" target="_blank" rel="noopener noreferrer">MAX</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__intro">
+          <div class="hero__eyebrow">
+            <span class="eyebrow-tag">Европейский м-н · Центральный округ</span>
+            <span class="status-pill" id="live-status" data-live-status aria-live="polite">
+              <span class="status-pill__dot" aria-hidden="true"></span>
+              <span class="status-pill__label">Ежедневно с 09:00 до 21:00</span>
+            </span>
+          </div>
+
+          <h1 class="hero__title">Бархат</h1>
+          <p class="hero__subtitle">Цветочный магазин на Газовиков, 40 в Тюмени</p>
+
+          <p class="hero__lead">
+            Свежие и ароматные цветы, нежные и эффектные букеты, стильные композиции из трендовых и редких сортов с аккуратной упаковкой и внимательным подходом флористов.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#composer">
+              <span>Собрать запрос на букет</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn--outline" href="tel:+79224841454">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="tabular">+7 922 484-14-54</span>
+            </a>
+          </div>
+
+          <div class="praise-block" aria-label="За что хвалят покупатели">
+            <span class="praise-block__label">Отметки гостей в 2ГИС</span>
+            <ul class="praise-list">
+              <li class="praise-tag">Красивые букеты</li>
+              <li class="praise-tag">Свежие цветы</li>
+              <li class="praise-tag">Отличное место</li>
+              <li class="praise-tag">Оригинальные букеты</li>
+              <li class="praise-tag">Внимательное обслуживание</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="velvet-card" aria-label="Визитка цветочного магазина Бархат">
+          <div class="velvet-card__ornament" aria-hidden="true">
+            <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M136 22C118 56 118 96 136 130C154 96 154 56 136 22Z" stroke="#D8B88C" stroke-width="1"/>
+              <path d="M136 130C98 122 74 94 72 56C104 63 126 87 136 130Z" stroke="#D8B88C" stroke-width="1"/>
+              <path d="M136 130C174 122 198 94 200 56C168 63 146 87 136 130Z" stroke="#D8B88C" stroke-width="1"/>
+              <path d="M136 130V198" stroke="#D8B88C" stroke-width="1" stroke-linecap="round"/>
+              <circle cx="136" cy="76" r="54" stroke="#D8B88C" stroke-opacity="0.35" stroke-dasharray="3 4"/>
+            </svg>
+          </div>
+
+          <div class="velvet-card__inner">
+            <div class="velvet-card__head">
+              <span class="velvet-card__kicker">БАРХАТ · ПРОФИЛЬ В 2ГИС</span>
+              <a class="velvet-card__source" href="https://2gis.ru/tyumen/firm/70000001091601246" target="_blank" rel="noopener noreferrer">
+                <span>2ГИС</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H9M17 7V15" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="velvet-card__rating">
+              <div class="rating-score tabular">5.0</div>
+              <div class="rating-meta">
+                <div class="rating-stars" aria-label="Оценка 5 из 5">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                </div>
+                <span class="rating-count tabular">5.0 · 36 оценок</span>
+              </div>
+            </div>
+
+            <dl class="velvet-facts">
+              <div class="velvet-fact">
+                <dt>Режим работы</dt>
+                <dd class="tabular">Ежедневно с 09:00 до 21:00</dd>
+              </div>
+              <div class="velvet-fact">
+                <dt>Адрес в Тюмени</dt>
+                <dd>
+                  <span class="velvet-fact__main">Улица Газовиков, 40</span>
+                  <span class="velvet-fact__sub">Тихий проезд (3 мин, 250 м), Европейский м-н, Центральный округ</span>
+                </dd>
+              </div>
+              <div class="velvet-fact">
+                <dt>Телефон</dt>
+                <dd class="velvet-fact__phone-row">
+                  <a href="tel:+79224841454" class="velvet-phone tabular">+7 922 484-14-54</a>
+                  <button type="button" class="copy-inline-btn" data-copy="+7 922 484-14-54" data-toast="Номер телефона скопирован">
+                    Копировать
+                  </button>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="velvet-card__messengers">
+              <span class="velvet-card__messengers-label">Быстрая связь с флористами</span>
+              <div class="velvet-messenger-grid">
+                <a class="velvet-msg-btn" href="https://wa.me/79224841454" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="velvet-msg-btn" href="https://t.me/tmnbarhat" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a class="velvet-msg-btn" href="https://vk.ru/tmnbarhat" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a class="velvet-msg-btn" href="https://max.ru/u/f9LHodD0cOJIG1p4pmWm1KcW7jSeP11dtT8SNPxdMQTdIpVDUKoFW3IDX34" target="_blank" rel="noopener noreferrer">MAX</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section composer-section" id="composer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Подбор с флористом</span>
+            <h2 class="section-title">Запрос на букет</h2>
+          </div>
+          <p class="section-note">
+            Актуальное наличие свежих цветов и стоимость сборки флористы уточняют напрямую — выберите тему запроса и отправьте готовое сообщение в удобный мессенджер.
+          </p>
+        </div>
+
+        <div class="composer-grid">
+          <div class="composer-controls">
+            <div class="control-block">
+              <span class="control-label">1. Выберите тему обращения</span>
+              <div class="topic-list" role="radiogroup" aria-label="Тема запроса на букет">
+                <button type="button" class="topic-btn is-active" data-topic="Букет на сегодня" aria-pressed="true">
+                  <span class="topic-btn__title">Букет на сегодня</span>
+                  <span class="topic-btn__desc">Узнать, какие свежие букеты готовы или можно собрать сегодня</span>
+                </button>
+                <button type="button" class="topic-btn" data-topic="Композиция из трендовых цветов" aria-pressed="false">
+                  <span class="topic-btn__title">Композиция из трендовых цветов</span>
+                  <span class="topic-btn__desc">Подобрать стильную композицию из трендовых и редких цветов</span>
+                </button>
+                <button type="button" class="topic-btn" data-topic="Уточнить скидку при крупной покупке" aria-pressed="false">
+                  <span class="topic-btn__title">Уточнить скидку при крупной покупке</span>
+                  <span class="topic-btn__desc">Узнать условия и размер скидки при объёмном заказе</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label class="control-label" for="composer-note">2. Пожелания для флориста (по желанию)</label>
+                <button type="button" class="text-reset-btn" id="clear-note-btn">Очистить</button>
+              </div>
+              <textarea
+                id="composer-note"
+                class="composer-textarea"
+                rows="3"
+                maxlength="280"
+                placeholder="Например: предпочитаемые оттенки, повод или ориентировочное время визита на ул. Газовиков, 40"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="composer-preview">
+            <div class="preview-header">
+              <span class="preview-kicker">Готовый текст сообщения</span>
+              <button type="button" class="preview-copy-btn" id="copy-request-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Копировать текст</span>
+              </button>
+            </div>
+
+            <div class="preview-box" id="request-preview" aria-live="polite"></div>
+
+            <p class="preview-hint">
+              Для WhatsApp текст подставится автоматически. Для Telegram, ВКонтакте и MAX при переходе текст также копируется в буфер обмена — достаточно вставить его в чат.
+            </p>
+
+            <div class="preview-actions">
+              <a class="send-btn send-btn--primary" id="send-wa" href="https://wa.me/79224841454" target="_blank" rel="noopener noreferrer">
+                <span>Отправить в WhatsApp</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H9M17 7V15" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a class="send-btn" id="send-tg" data-copy-on-open href="https://t.me/tmnbarhat" target="_blank" rel="noopener noreferrer">
+                <span>Написать в Telegram</span>
+              </a>
+              <a class="send-btn" id="send-vk" data-copy-on-open href="https://vk.ru/tmnbarhat" target="_blank" rel="noopener noreferrer">
+                <span>Открыть ВКонтакте</span>
+              </a>
+              <a class="send-btn" id="send-max" data-copy-on-open href="https://max.ru/u/f9LHodD0cOJIG1p4pmWm1KcW7jSeP11dtT8SNPxdMQTdIpVDUKoFW3IDX34" target="_blank" rel="noopener noreferrer">
+                <span>Открыть MAX</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Мнения покупателей · 5.0 / 36 оценок</span>
+            <h2 class="section-title">Отзывы из 2ГИС</h2>
+          </div>
+          <a class="btn btn--outline btn--sm" href="https://2gis.ru/tyumen/firm/70000001091601246" target="_blank" rel="noopener noreferrer">
+            <span>Открыть карточку в 2ГИС</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H9M17 7V15" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-topic">Свежесть и оформление букетов</span>
+              <span class="review-stars" aria-label="Оценка 5 из 5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+              </span>
+            </div>
+            <blockquote class="review-quote">
+              «Цветы свежие, ароматные и необычные, букеты собирают нежными и эффектными.»
+            </blockquote>
+            <div class="review-card__foot">
+              <a class="review-source" href="https://2gis.ru/tyumen/firm/70000001091601246" target="_blank" rel="noopener noreferrer">Источник: 2ГИС</a>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-topic">Ассортимент и обслуживание</span>
+              <span class="review-stars" aria-label="Оценка 5 из 5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+              </span>
+            </div>
+            <blockquote class="review-quote">
+              «Большой выбор цветов, внимательные флористы, аккуратная упаковка и скидки при крупной покупке.»
+            </blockquote>
+            <div class="review-card__foot">
+              <a class="review-source" href="https://2gis.ru/tyumen/firm/70000001091601246" target="_blank" rel="noopener noreferrer">Источник: 2ГИС</a>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-topic">Трендовые композиции</span>
+              <span class="review-stars" aria-label="Оценка 5 из 5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+              </span>
+            </div>
+            <blockquote class="review-quote">
+              «Покупатели отмечают стильные композиции из трендовых и редких цветов.»
+            </blockquote>
+            <div class="review-card__foot">
+              <a class="review-source" href="https://2gis.ru/tyumen/firm/70000001091601246" target="_blank" rel="noopener noreferrer">Источник: 2ГИС</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts-section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Адрес, режим работы и оплата</span>
+            <h2 class="section-title">Контакты салона «Бархат»</h2>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <span class="contact-card__kicker">Как найти</span>
+            <h3 class="contact-card__title">Тюмень, Улица Газовиков, 40</h3>
+            <p class="contact-card__desc">
+              Тихий проезд (3 мин, 250 м), Европейский м-н, Центральный округ.
+            </p>
+            <div class="contact-card__actions">
+              <button type="button" class="btn btn--outline btn--sm" data-copy="Тюмень, Улица Газовиков, 40" data-toast="Адрес скопирован">
+                Скопировать адрес
+              </button>
+              <a class="btn btn--outline btn--sm" href="https://2gis.ru/tyumen/firm/70000001091601246" target="_blank" rel="noopener noreferrer">
+                Открыть в 2ГИС
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__kicker">График и телефон</span>
+            <h3 class="contact-card__title tabular">Ежедневно с 09:00 до 21:00</h3>
+            <div class="contact-status-wrap">
+              <span class="status-pill status-pill--inline" data-live-status>
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                <span class="status-pill__label">Ежедневно с 09:00 до 21:00</span>
+              </span>
+            </div>
+            <div class="contact-phone-row">
+              <a class="contact-phone tabular" href="tel:+79224841454">+7 922 484-14-54</a>
+              <button type="button" class="btn btn--outline btn--sm" data-copy="+7 922 484-14-54" data-toast="Номер телефона скопирован">
+                Копировать
+              </button>
+            </div>
+            <div class="messenger-links">
+              <a class="messenger-chip" href="https://wa.me/79224841454" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="messenger-chip" href="https://t.me/tmnbarhat" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a class="messenger-chip" href="https://vk.ru/tmnbarhat" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+              <a class="messenger-chip" href="https://max.ru/u/f9LHodD0cOJIG1p4pmWm1KcW7jSeP11dtT8SNPxdMQTdIpVDUKoFW3IDX34" target="_blank" rel="noopener noreferrer">MAX</a>
+            </div>
+          </div>
+
+          <div class="contact-card contact-card--velvet">
+            <span class="contact-card__kicker contact-card__kicker--light">Способы оплаты</span>
+            <h3 class="contact-card__title contact-card__title--light">Удобный расчёт в салоне</h3>
+            <ul class="payment-list">
+              <li>Оплата картой</li>
+              <li>Наличный расчёт</li>
+              <li>Перевод с карты</li>
+              <li>Оплата по QR-коду</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <strong>Бархат</strong> — Цветочный магазин · Тюмень, Улица Газовиков, 40
+      </div>
+      <div class="site-footer__meta">
+        <span>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</span>
+        <a href="https://2gis.ru/tyumen/firm/70000001091601246" target="_blank" rel="noopener noreferrer">Источник: 2ГИС</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
