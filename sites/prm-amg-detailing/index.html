@@ -34,8 +34,8 @@
       </a>
       <nav class="hud-nav" aria-label="Основная навигация">
         <a href="#lab">Стенд плёнки</a>
-        <a href="#services">Услуги</a>
-        <a href="#reviews">Зона ожидания</a>
+        <a href="#floors">1 и 2 этаж</a>
+        <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
       <a class="hud-call tabular" href="tel:+79068890078">+7 906 889-00-78</a>
@@ -47,7 +47,6 @@
     <section class="showroom-hero" id="hero">
       <div class="showroom-bg" aria-hidden="true">
         <div class="carbon-grid"></div>
-        <div class="light-sweep"></div>
         <div class="hero-spot" id="heroSpot"></div>
       </div>
 
@@ -67,22 +66,17 @@
             </h1>
 
             <p class="hero-lead">
-              Студия по оклейке плёнками и детейлингу в Свердловском районе Перми. Бережный уход за автомобилем и второй этаж ожидания с кофе и приставкой.
+              Студия по оклейке плёнками и детейлингу в Свердловском районе Перми. Бережный уход за автомобилем и второй этаж ожидания с диваном, кофе, чаем и приставкой.
             </p>
 
             <div class="hero-cta">
-              <a class="btn btn--red" href="tel:+79068890078">
-                Позвонить
-                <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M3.6 2.8h2.6l1.3 3.1-1.6 1.2a10.2 10.2 0 0 0 5 5l1.2-1.6 3.1 1.3v2.6a1.4 1.4 0 0 1-1.5 1.4A13.1 13.1 0 0 1 2.2 4.3a1.4 1.4 0 0 1 1.4-1.5Z" stroke-linejoin="round"/>
-                </svg>
-              </a>
+              <a class="btn btn--red" href="tel:+79068890078">Позвонить</a>
               <a class="btn btn--chrome" href="https://t.me/+79504574858" target="_blank" rel="noopener noreferrer">Telegram</a>
               <a class="btn btn--chrome" href="https://wa.me/79504574858" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </div>
 
-          <!-- Animated SVG Telemetry Gauge -->
+          <!-- Smooth SVG Telemetry Gauge -->
           <div class="gauge-wrap" aria-label="Рейтинг 5 из 5 на основании 79 отзывов в 2ГИС">
             <svg class="gauge" viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
               <circle cx="110" cy="110" r="96" class="gauge__track"/>
@@ -97,7 +91,6 @@
           </div>
         </div>
 
-        <!-- Bottom HUD bar -->
         <div class="hero-hud">
           <div class="hud-stat">
             <span class="hud-stat__k">Комплексная мойка</span>
@@ -119,104 +112,178 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE PPF FILM FINISH PREVIEWER -->
+    <!-- INTERACTIVE PPF HYDROPHOBIC LAB + SQUEEGEE BEFORE/AFTER -->
     <section class="section section--lab" id="lab">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <h2>Стенд оттенков плёнки</h2>
-          <p>В отзывах 2ГИС хвалят оклейку полиуретановой плёнкой с большим выбором расцветок. Переключайте варианты и водите курсором по панели — это визуальный предпросмотр эффекта, наличие и стоимость уточняйте по телефону.</p>
+        <div class="sec-head">
+          <h2>Тест плёнки и гидрофоб</h2>
+          <p>Потяните ракель, чтобы сравнить матовый запылённый лак и глянцевую полиуретановую плёнку. Нажмите «Плеснуть водой» или кликните по правой части панели — капли стекают с физикой.</p>
         </div>
 
-        <div class="lab-grid reveal">
-          <div class="hood-stage" id="hoodStage" style="--swatch-a:#1a1c22; --swatch-b:#08090c; --swatch-shine:rgba(255,255,255,0.28); --swatch-edge:#3a3f4a;">
-            <div class="hood-beam" id="hoodBeam" aria-hidden="true"></div>
-            <div class="hood-lines" aria-hidden="true"></div>
-            <div class="hood-meta">
-              <span class="hood-tag" id="finishKind">Глянец</span>
-              <strong id="finishName">Обсидиан</strong>
+        <div class="lab-grid">
+          <div class="hood-wrap">
+            <div class="hood-stage" id="hoodStage" style="--split: 40%;">
+              <!-- BEFORE: dull dusty paint -->
+              <div class="hood-before">
+                <span class="hood-pill hood-pill--left">До оклейки</span>
+                <div class="hood-swirls" aria-hidden="true"></div>
+              </div>
+
+              <!-- AFTER: 6 opacity-crossfaded PPF finish layers -->
+              <div class="hood-after" id="hoodAfter">
+                <div class="finish-layer finish-layer--obsidian is-on" data-f="obsidian"></div>
+                <div class="finish-layer finish-layer--graphite" data-f="graphite"></div>
+                <div class="finish-layer finish-layer--titanium" data-f="titanium"></div>
+                <div class="finish-layer finish-layer--carmine" data-f="carmine"></div>
+                <div class="finish-layer finish-layer--emerald" data-f="emerald"></div>
+                <div class="finish-layer finish-layer--cobalt" data-f="cobalt"></div>
+                <div class="led-tubes" aria-hidden="true"></div>
+                <span class="hood-pill hood-pill--right">PPF защита и глянец</span>
+              </div>
+
+              <!-- Canvas 2D Hydrophobic Water Droplets -->
+              <canvas class="water-canvas" id="waterCanvas" aria-hidden="true"></canvas>
+
+              <!-- Draggable Laser-Red Squeegee Handle -->
+              <div class="squeegee" id="squeegee" role="slider" tabindex="0" aria-label="Сравнение до и после оклейки плёнкой" aria-valuemin="8" aria-valuemax="92" aria-valuenow="40">
+                <span class="squeegee__bar" aria-hidden="true"></span>
+                <span class="squeegee__knob" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="hood-meta">
+                <span class="hood-tag" id="finishKind">Глянец</span>
+                <strong id="finishName">Обсидиан</strong>
+              </div>
             </div>
-            <span class="hood-note">Визуальный предпросмотр оттенка (не каталог склада)</span>
+
+            <div class="lab-bar">
+              <button type="button" class="btn btn--red" id="splashBtn">Плеснуть водой (гидрофоб)</button>
+              <button type="button" class="btn btn--chrome" id="wipeDropsBtn">Сдуть капли</button>
+              <span class="lab-hint">Визуальный стенд эффекта плёнки — наличие расцветок и цену уточняйте по телефону</span>
+            </div>
           </div>
 
           <div class="swatch-panel">
-            <p class="swatch-panel__title">Выберите покрытие</p>
-            <div class="swatch-list" role="group" aria-label="Оттенки для визуального предпросмотра">
-              <button type="button" class="swatch is-active" data-name="Обсидиан" data-kind="Глянец" data-a="#1a1c22" data-b="#08090c" data-shine="rgba(255,255,255,0.32)" data-edge="#464b57">
-                <span class="swatch__dot" style="background:linear-gradient(135deg,#2a2e38,#090a0d)"></span>
-                Обсидиан глянец
+            <p class="swatch-panel__title">Оттенок покрытия</p>
+            <div class="swatch-list" role="group" aria-label="Выбор оттенка">
+              <button type="button" class="swatch is-active" data-f="obsidian" data-name="Обсидиан" data-kind="Глянец">
+                <span class="swatch__dot swatch__dot--obsidian"></span>Обсидиан глянец
               </button>
-              <button type="button" class="swatch" data-name="Графит" data-kind="Сатин" data-a="#3e434d" data-b="#1b1e24" data-shine="rgba(220,228,240,0.2)" data-edge="#626975">
-                <span class="swatch__dot" style="background:linear-gradient(135deg,#4f5561,#1f232b)"></span>
-                Графит сатин
+              <button type="button" class="swatch" data-f="graphite" data-name="Графит" data-kind="Сатин">
+                <span class="swatch__dot swatch__dot--graphite"></span>Графит сатин
               </button>
-              <button type="button" class="swatch" data-name="Титан" data-kind="Металлик" data-a="#9ea7b4" data-b="#3d4450" data-shine="rgba(255,255,255,0.42)" data-edge="#cfd6e2">
-                <span class="swatch__dot" style="background:linear-gradient(135deg,#bcc5d3,#4a5260)"></span>
-                Титан металлик
+              <button type="button" class="swatch" data-f="titanium" data-name="Титан" data-kind="Металлик">
+                <span class="swatch__dot swatch__dot--titanium"></span>Титан металлик
               </button>
-              <button type="button" class="swatch" data-name="Кармин" data-kind="Глянец" data-a="#b81822" data-b="#40060a" data-shine="rgba(255,190,190,0.36)" data-edge="#ff3d47">
-                <span class="swatch__dot" style="background:linear-gradient(135deg,#e0202d,#4a070b)"></span>
-                Кармин глянец
+              <button type="button" class="swatch" data-f="carmine" data-name="Кармин" data-kind="Глянец">
+                <span class="swatch__dot swatch__dot--carmine"></span>Кармин глянец
               </button>
-              <button type="button" class="swatch" data-name="Изумруд" data-kind="Сатин" data-a="#195240" data-b="#081f18" data-shine="rgba(160,255,220,0.24)" data-edge="#2d876a">
-                <span class="swatch__dot" style="background:linear-gradient(135deg,#1f6952,#09241b)"></span>
-                Изумруд сатин
+              <button type="button" class="swatch" data-f="emerald" data-name="Изумруд" data-kind="Сатин">
+                <span class="swatch__dot swatch__dot--emerald"></span>Изумруд сатин
               </button>
-              <button type="button" class="swatch" data-name="Кобальт" data-kind="Металлик" data-a="#1d45a8" data-b="#091840" data-shine="rgba(180,210,255,0.34)" data-edge="#3b72f5">
-                <span class="swatch__dot" style="background:linear-gradient(135deg,#2557d6,#0b1d4f)"></span>
-                Кобальт металлик
+              <button type="button" class="swatch" data-f="cobalt" data-name="Кобальт" data-kind="Металлик">
+                <span class="swatch__dot swatch__dot--cobalt"></span>Кобальт металлик
               </button>
             </div>
-            <a class="btn btn--red btn--full" href="tel:+79068890078">Уточнить наличие и цену</a>
+            <a class="btn btn--chrome btn--full" href="tel:+79068890078">Уточнить цену по телефону</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SPOTLIGHT-BORDER SERVICES -->
-    <section class="section" id="services">
+    <!-- 1ST / 2ND FLOOR ARCHITECTURAL SWITCHER -->
+    <section class="section section--floors" id="floors">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <h2>Услуги и прайс 2ГИС</h2>
-          <p>В карточке 2ГИС опубликована цена на комплексную мойку. Остальные направления приведены по специализации и отзывам — цену уточняйте по телефону.</p>
+        <div class="floors-head">
+          <div class="sec-head" style="margin-bottom:0">
+            <h2>1 и 2 этаж студии</h2>
+            <p>Переключайте этажи: на первом идёт мойка и детейлинг, на втором — уютная зона ожидания с обзором процесса (по отзывам 2ГИС).</p>
+          </div>
+
+          <div class="floor-switch" role="tablist" aria-label="Выбор этажа">
+            <span class="floor-switch__slider" id="floorSlider" aria-hidden="true"></span>
+            <button type="button" class="floor-btn is-active" role="tab" aria-selected="true" data-floor="1">1 этаж · Бокс</button>
+            <button type="button" class="floor-btn" role="tab" aria-selected="false" data-floor="2">2 этаж · Лаунж</button>
+          </div>
         </div>
 
-        <div class="spot-grid">
-          <article class="spot-card spot-card--featured reveal" data-spot>
-            <div class="spot-card__top">
-              <span class="chip chip--red">Прайс 2ГИС</span>
-              <span class="spot-card__price tabular">от 2800 ₽</span>
-            </div>
-            <h3>Комплексная мойка</h3>
-            <p>Официальная позиция и стартовая стоимость из раздела услуг студии в 2ГИС.</p>
-          </article>
+        <div class="floor-viewport">
+          <div class="floor-track" id="floorTrack">
+            <!-- FLOOR 1: SERVICES -->
+            <div class="floor-pane">
+              <div class="spot-grid">
+                <article class="spot-card spot-card--featured" data-spot>
+                  <div class="spot-card__top">
+                    <span class="chip chip--red">Прайс 2ГИС</span>
+                    <span class="spot-card__price tabular">от 2800 ₽</span>
+                  </div>
+                  <h3>Комплексная мойка</h3>
+                  <p>Официальная позиция и стартовая стоимость из раздела услуг студии в 2ГИС.</p>
+                </article>
 
-          <article class="spot-card reveal" data-spot>
-            <div class="spot-card__top">
-              <span class="chip">По отзывам</span>
-              <span class="spot-card__ask">Уточняйте по телефону</span>
-            </div>
-            <h3>Оклейка полиуретановой плёнкой</h3>
-            <p>Клиенты хвалят большой выбор расцветок плёнки и соблюдение сроков выполнения работ.</p>
-          </article>
+                <article class="spot-card" data-spot>
+                  <div class="spot-card__top">
+                    <span class="chip">По отзывам</span>
+                    <span class="spot-card__ask">Уточняйте по телефону</span>
+                  </div>
+                  <h3>Оклейка полиуретановой плёнкой</h3>
+                  <p>Клиенты хвалят большой выбор расцветок плёнки и соблюдение сроков выполнения работ.</p>
+                </article>
 
-          <article class="spot-card reveal" data-spot>
-            <div class="spot-card__top">
-              <span class="chip">По отзывам</span>
-              <span class="spot-card__ask">Уточняйте по телефону</span>
+                <article class="spot-card" data-spot>
+                  <div class="spot-card__top">
+                    <span class="chip">По отзывам</span>
+                    <span class="spot-card__ask">Уточняйте по телефону</span>
+                  </div>
+                  <h3>Химчистка салона и детейлинг</h3>
+                  <p>Автовладельцы отмечают бережное отношение к машинам и чистоту автомобиля как после автосалона.</p>
+                </article>
+              </div>
             </div>
-            <h3>Химчистка салона и детейлинг</h3>
-            <p>Автовладельцы отмечают бережное отношение к машинам и чистоту автомобиля как после автосалона.</p>
-          </article>
+
+            <!-- FLOOR 2: WAITING LOUNGE (STRICTLY FROM 2GIS REVIEW) -->
+            <div class="floor-pane">
+              <div class="lounge-grid">
+                <div class="lounge-card lounge-card--main">
+                  <span class="chip">2 этаж по отзывам 2ГИС</span>
+                  <h3>Уютная зона ожидания с обзором бокса</h3>
+                  <p>Посетителям нравится уютный второй этаж ожидания с диваном, кофе, чаем и игровой приставкой, откуда удобно наблюдать за процессом.</p>
+                </div>
+                <div class="lounge-features">
+                  <div class="lf-item">
+                    <strong>Диван</strong>
+                    <span>Спокойно дождаться готовности авто</span>
+                  </div>
+                  <div class="lf-item">
+                    <strong>Кофе и чай</strong>
+                    <span>Напитки во время ожидания</span>
+                  </div>
+                  <div class="lf-item">
+                    <strong>Игровая приставка</strong>
+                    <span>Время проходит незаметно</span>
+                  </div>
+                  <div class="lf-item">
+                    <strong>Обзор процесса</strong>
+                    <span>Видно, как работают с машиной</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- LOUNGE & REVIEWS -->
+    <!-- REVIEWS -->
     <section class="section section--deep" id="reviews">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <h2>Зона ожидания и отзывы</h2>
-          <p>Пересказ реальных отзывов из 2ГИС без имён авторов.</p>
+        <div class="sec-head">
+          <h2>Отзывы из 2ГИС</h2>
+          <p>Пересказ реальных отзывов без имён авторов.</p>
         </div>
 
         <div class="rev-tabs" role="tablist" aria-label="Темы отзывов">
@@ -227,17 +294,17 @@
         </div>
 
         <div class="rev-grid" id="revGrid">
-          <article class="rev-box reveal" data-topic="wash">
+          <article class="rev-box" data-topic="wash">
             <span class="rev-box__topic">Мойка и химчистка</span>
             <p>Автовладельцы отмечают бережное отношение к машинам, качественную химчистку салона и чистоту автомобиля как после автосалона.</p>
           </article>
 
-          <article class="rev-box rev-box--highlight reveal" data-topic="lounge">
+          <article class="rev-box rev-box--highlight" data-topic="lounge">
             <span class="rev-box__topic">Зона ожидания</span>
             <p>Посетителям нравится уютный второй этаж ожидания с диваном, кофе, чаем и игровой приставкой, откуда удобно наблюдать за процессом.</p>
           </article>
 
-          <article class="rev-box reveal" data-topic="film">
+          <article class="rev-box" data-topic="film">
             <span class="rev-box__topic">Оклейка плёнкой</span>
             <p>Клиенты хвалят оклейку полиуретановой плёнкой с большим выбором расцветок и соблюдение сроков выполнения работ.</p>
           </article>
@@ -283,7 +350,7 @@
     <!-- SPLIT CONTACTS BAY -->
     <section class="section" id="contacts">
       <div class="wrap contacts-bay">
-        <div class="reveal">
+        <div>
           <div class="sec-head">
             <h2>Контакты и каналы</h2>
             <p>Телефон студии и мессенджеры указаны отдельно — точно как в карточке 2ГИС.</p>
@@ -309,7 +376,7 @@
           </dl>
         </div>
 
-        <div class="channels-card reveal" data-spot>
+        <div class="channels-card" data-spot>
           <span class="channels-card__label">Связаться со студией</span>
           <a class="channels-card__phone tabular" href="tel:+79068890078">+7 906 889-00-78</a>
 
