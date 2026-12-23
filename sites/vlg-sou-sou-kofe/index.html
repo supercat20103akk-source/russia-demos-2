@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Соу соу кофе — кофейня-кондитерская в Волгограде</title>
+  <meta name="description" content="Кофейня-кондитерская «Соу соу кофе» в Волгограде: Улица Мира, 26, Центральный район. Десерты, кофе, график работы с 07:30 до 22:00. Демо-концепт по данным 2ГИС.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Уведомление о демо-концепте">
+    <div class="container demo-bar__inner">
+      <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a class="demo-bar__link" href="https://2gis.ru/volgograd/firm/70000001029896540" target="_blank" rel="noopener noreferrer">
+        <span>2ГИС</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Соу соу кофе — наверх">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" stroke="#E6D9CB" stroke-width="1.5" fill="#FFFFFF"/>
+          <path d="M11 26.5C11 20.7 15.03 16 20 16C24.97 16 29 20.7 29 26.5H11Z" stroke="#2B1F19" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9 29.5H31" stroke="#C47B3E" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="20" cy="12.5" r="2.5" fill="#8E3B46"/>
+          <path d="M20 10C21.2 8.3 23 7.6 24.8 8" stroke="#C47B3E" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Соу соу кофе</span>
+          <span class="brand-sub">Кофейня-кондитерская · Волгоград</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#praise">Особенности</a>
+        <a href="#desserts">Витрина</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="order-trigger" id="openDrawerBtn" aria-label="Открыть лист заказа" aria-haspopup="dialog" aria-controls="orderDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M6 7H18L19.2 20H4.8L6 7Z" stroke-linejoin="round"/>
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" stroke-linecap="round"/>
+          </svg>
+          <span class="order-trigger__label">Лист заказа</span>
+          <span class="order-trigger__badge tabular" id="headerOrderCount">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#praise">Что отмечают гости</a>
+        <a href="#desserts">Витрина десертов (6)</a>
+        <a href="#reviews">Отзывы из 2ГИС</a>
+        <a href="#contacts">Адрес и контакты</a>
+        <a href="tel:+79275117004" class="btn btn-primary btn-full tabular">+7 927 511-70-04</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="live-pill" id="liveStatusPill" aria-live="polite">
+            <span class="live-dot" id="liveStatusDot" aria-hidden="true"></span>
+            <span id="liveStatusText" class="tabular">Волгоград · Ежедневно с 07:30 до 22:00</span>
+          </div>
+
+          <h1 class="hero-title">
+            Соу соу кофе — <em>авторские десерты</em> и кофе в центре Волгограда
+          </h1>
+
+          <p class="hero-lead">
+            Кофейня-кондитерская на Улице Мира, 26 в Центральном районе. Соберите предзаказ из 6 десертов в витрине или уточните наличие по телефону.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#desserts" class="btn btn-primary">Выбрать десерты</a>
+            <a href="tel:+79275117004" class="btn btn-outline tabular">+7 927 511-70-04</a>
+            <button type="button" class="btn btn-ghost" id="heroOpenDrawerBtn">Лист заказа</button>
+          </div>
+
+          <p class="hero-payment-note">
+            Оплата картой, наличный расчёт, оплата по QR-коду
+          </p>
+        </div>
+
+        <aside class="hero-card" aria-label="Сводка о кофейне">
+          <div class="hero-card__top">
+            <span class="hero-card__kicker">Карточка кофейни · 2ГИС</span>
+            <svg class="hero-card__emblem" width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M10 34C10 25.16 16.27 18 24 18C31.73 18 38 25.16 38 34H10Z" stroke="#C47B3E" stroke-width="1.5"/>
+              <path d="M7 38H41" stroke="#2B1F19" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M16 34C16 28.5 19.58 24 24 24C28.42 24 32 28.5 32 34" stroke="#E6D9CB" stroke-width="1.3"/>
+              <circle cx="24" cy="12.5" r="3.2" fill="#8E3B46"/>
+              <path d="M24 9.3C25.8 7 28.2 6.2 30.6 6.8" stroke="#C47B3E" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="hero-card__facts">
+            <div class="hero-fact">
+              <span class="hero-fact__label">Рейтинг в 2ГИС</span>
+              <strong class="hero-fact__value tabular">4.8 · 167 оценок</strong>
+            </div>
+            <div class="hero-fact">
+              <span class="hero-fact__label">Актуальное меню</span>
+              <strong class="hero-fact__value tabular">6 десертов в витрине</strong>
+            </div>
+            <div class="hero-fact">
+              <span class="hero-fact__label">Часы работы</span>
+              <strong class="hero-fact__value tabular">Ежедневно с 07:30 до 22:00</strong>
+            </div>
+          </div>
+
+          <div class="hero-card__footer">
+            <div class="hero-card__address">
+              <span>Улица Мира, 26, Центральный район, Волгоград</span>
+            </div>
+            <div class="hero-card__links">
+              <a href="https://wa.me/79275117004" target="_blank" rel="noopener noreferrer" class="mini-link">WhatsApp</a>
+              <a href="https://t.me/sosocoffee" target="_blank" rel="noopener noreferrer" class="mini-link">Telegram</a>
+              <a href="https://2gis.ru/volgograd/firm/70000001029896540" target="_blank" rel="noopener noreferrer" class="mini-link">2ГИС</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PRAISE TAGS -->
+    <section class="section section-praise" id="praise">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Мнение посетителей</span>
+            <h2 class="section-title">Что чаще всего отмечают гости</h2>
+          </div>
+          <p class="section-note">8 ключевых тегов из отзывов и карточки в 2ГИС</p>
+        </div>
+
+        <ul class="praise-grid" id="praiseGrid" aria-label="Теги похвалы гостей"></ul>
+      </div>
+    </section>
+
+    <!-- DESSERT CATALOG -->
+    <section class="section section-desserts" id="desserts">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="section-eyebrow">Витрина кондитерской</span>
+            <h2 class="section-title">6 десертов с ценами</h2>
+            <p class="section-sub">Добавьте позиции кнопками «+» и «−», чтобы сформировать лист заказа для WhatsApp, Telegram или копирования.</p>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="sort-group" role="group" aria-label="Сортировка витрины">
+              <button type="button" class="sort-btn is-active" data-sort="default">Все (6)</button>
+              <button type="button" class="sort-btn" data-sort="asc">Сначала доступнее</button>
+              <button type="button" class="sort-btn" data-sort="desc">Сначала дороже</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="desserts-grid" id="dessertsGrid"></div>
+
+        <div class="order-summary-strip" id="orderSummaryStrip">
+          <div class="order-summary-strip__info">
+            <span class="order-summary-strip__title">Ваш лист заказа</span>
+            <span class="order-summary-strip__meta tabular" id="stripSummaryText">Пока пусто — выберите десерты выше</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="stripOpenDrawerBtn">Открыть лист заказа</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section section-reviews" id="reviews">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="section-eyebrow">Живая картина по 2ГИС</span>
+            <h2 class="section-title">Отзывы посетителей</h2>
+            <p class="section-sub">Пересказ реальных отзывов без редактирования — как сильные стороны, так и замечания.</p>
+          </div>
+          <a href="https://2gis.ru/volgograd/firm/70000001029896540" target="_blank" rel="noopener noreferrer" class="btn btn-outline tabular">
+            4.8 · 167 оценок в 2ГИС
+          </a>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section section-contacts" id="contacts">
+      <div class="container">
+        <div class="contacts-shell">
+          <div class="contacts-main">
+            <span class="section-eyebrow">Как найти и связаться</span>
+            <h2 class="section-title">Соу соу кофе в Волгограде</h2>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <span class="contact-row__label">Адрес</span>
+                <div class="contact-row__value-wrap">
+                  <span class="contact-row__value" id="addressValue">Улица Мира, 26, Центральный район, Волгоград, 400066</span>
+                  <button type="button" class="copy-btn" data-copy="Улица Мира, 26, Центральный район, Волгоград, 400066" data-label="Адрес">Скопировать</button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-row__label">Телефон</span>
+                <div class="contact-row__value-wrap">
+                  <a href="tel:+79275117004" class="contact-row__value contact-row__link tabular">+7 927 511-70-04</a>
+                  <button type="button" class="copy-btn" data-copy="+7 927 511-70-04" data-label="Телефон">Скопировать</button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-row__label">График работы</span>
+                <div class="contact-row__value-wrap">
+                  <span class="contact-row__value tabular">Ежедневно с 07:30 до 22:00</span>
+                  <span class="status-tag tabular" id="contactsLiveBadge">Волгоград</span>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-row__label">Способы оплаты</span>
+                <div class="contact-row__value-wrap">
+                  <span class="contact-row__value">Оплата картой, Наличный расчёт, Оплата по QR-коду</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contacts-side">
+            <h3 class="contacts-side__title">Быстрые каналы связи</h3>
+            <p class="contacts-side__desc">Уточните наличие десертов на витрине, забронируйте столик или отправьте собранный лист заказа.</p>
+
+            <div class="contacts-actions">
+              <a href="https://wa.me/79275117004" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Написать в WhatsApp</a>
+              <a href="https://t.me/sosocoffee" target="_blank" rel="noopener noreferrer" class="btn btn-caramel btn-full">Открыть Telegram @sosocoffee</a>
+              <a href="tel:+79275117004" class="btn btn-outline btn-full tabular">Позвонить +7 927 511-70-04</a>
+              <a href="https://2gis.ru/volgograd/firm/70000001029896540" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-full">Открыть карточку в 2ГИС</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Соу соу кофе</strong>
+        <span>Улица Мира, 26, Центральный район, Волгоград, 400066</span>
+      </div>
+      <p class="footer-disclaimer">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a href="https://2gis.ru/volgograd/firm/70000001029896540" target="_blank" rel="noopener noreferrer" class="footer-source">Источник: 2ГИС</a>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER ORDER DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="order-drawer" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-kicker">Соу соу кофе · Волгоград</span>
+        <h2 class="drawer-title" id="drawerTitle">Лист заказа</h2>
+      </div>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Закрыть лист заказа">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+
+    <div class="drawer-footer">
+      <div class="drawer-total-row">
+        <span>Итого по витрине</span>
+        <strong class="drawer-total-value tabular" id="drawerTotalPrice">0 ₽</strong>
+      </div>
+
+      <div class="drawer-actions">
+        <a href="https://wa.me/79275117004" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" id="drawerWhatsappBtn">
+          Отправить в WhatsApp
+        </a>
+        <a href="https://t.me/sosocoffee" target="_blank" rel="noopener noreferrer" class="btn btn-caramel btn-full" id="drawerTelegramBtn">
+          Открыть Telegram
+        </a>
+        <div class="drawer-secondary-row">
+          <button type="button" class="btn btn-outline" id="drawerCopyBtn">Скопировать список</button>
+          <button type="button" class="btn btn-ghost" id="drawerClearBtn">Очистить</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
