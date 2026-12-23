@@ -4,47 +4,2960 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Демо-концепты — russia-demos-2</title>
+  <title>Партия 2 — 50 демо-сайтов — трекер обзвона</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#F4F3EF; --surface:#FFFFFF; --ink:#171717; --muted:#5C5C62; --border:#DFDDD5; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
-    .note { font-size:12px; color:#4E4E55; padding:10px 16px; background:#EAE8E0; border-bottom:1px solid var(--border); text-align:center; }
-    main { max-width:760px; margin:0 auto; padding:48px 20px; }
-    h1 { margin:0 0 8px; font-size:28px; }
-    p.sub { margin:0 0 28px; color:var(--muted); }
-    ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-    a.card { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 20px; background:var(--surface); border:1px solid var(--border); border-radius:12px; text-decoration:none; color:inherit; }
-    a.card:hover { border-color:var(--ink); }
-    .meta { font-size:13px; color:var(--muted); margin-top:2px; }
-    .open { font-size:13px; font-weight:600; white-space:nowrap; }
+    :root {
+      --bg:#F4F3EF; --surface:#FFFFFF; --ink:#171717; --muted:#5C5C62; --border:#DFDDD5;
+      --sent-bg:#FEF9C3; --sent-border:#EAB308; --sent-bar:#CA8A04; --sent-badge:#FEF08A; --sent-ink:#713F12;
+      --rej-bg:#FEE2E2; --rej-border:#EF4444; --rej-bar:#DC2626; --rej-badge:#FECACA; --rej-ink:#7F1D1D;
+      --sold-bg:#DCFCE7; --sold-border:#22C55E; --sold-bar:#16A34A; --sold-badge:#BBF7D0; --sold-ink:#14532D;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+    .wrap{width:min(1360px,calc(100% - 28px));margin:0 auto;padding:24px 0 64px}
+    .top-note{font-size:12px;color:#4E4E55;padding:9px 14px;background:#EAE8E0;border-bottom:1px solid var(--border);text-align:center}
+    header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    h1{margin:0 0 6px;font-size:clamp(24px,3.6vw,36px);line-height:1.12;letter-spacing:-0.02em}
+    .sub{margin:0;color:var(--muted);font-size:14px}
+
+    .stats{display:grid;grid-template-columns:repeat(5,minmax(108px,1fr));gap:10px;width:100%;margin-bottom:14px}
+    @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:first-child{grid-column:span 2}}
+    .stat{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:transform .12s,box-shadow .12s,border-color .12s}
+    .stat:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.05)}
+    .stat.is-active{box-shadow:0 0 0 2px #171717}
+    .stat strong{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+    .stat span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:3px;font-weight:600}
+    .stat-sent{background:var(--sent-bg);border-color:var(--sent-border);color:var(--sent-ink)}
+    .stat-sent span{color:var(--sent-ink)}
+    .stat-rejected{background:var(--rej-bg);border-color:var(--rej-border);color:var(--rej-ink)}
+    .stat-rejected span{color:var(--rej-ink)}
+    .stat-sold{background:var(--sold-bg);border-color:var(--sold-border);color:var(--sold-ink)}
+    .stat-sold span{color:var(--sold-ink)}
+
+    .progress{height:10px;border-radius:999px;background:#E5E3DB;overflow:hidden;display:flex;margin-bottom:16px}
+    .prog-seg{height:100%;transition:width .25s ease}
+    .prog-sold{background:#16A34A}
+    .prog-sent{background:#EAB308}
+    .prog-rejected{background:#DC2626}
+
+    .toolbar{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-bottom:20px;position:sticky;top:8px;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filters input,.filters select{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:#FAF9F6;color:var(--ink)}
+    .filters input{flex:1 1 220px}
+    .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+    .tool-btns{display:flex;gap:6px;flex-wrap:wrap}
+    .tool-btn{font:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer}
+    .tool-btn:hover{background:#F4F3EF}
+    .tool-btn-danger{color:#991B1B;border-color:#FECACA;background:#FFF5F5}
+    .tool-btn-danger:hover{background:#FEE2E2}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+    .card{background:var(--surface);border:1.5px solid var(--border);border-left:6px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .card[data-call-status="sent"]{background:var(--sent-bg);border-color:var(--sent-border);border-left-color:var(--sent-bar)}
+    .card[data-call-status="rejected"]{background:var(--rej-bg);border-color:var(--rej-border);border-left-color:var(--rej-bar)}
+    .card[data-call-status="sold"]{background:var(--sold-bg);border-color:var(--sold-border);border-left-color:var(--sold-bar)}
+
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .card-id-wrap{display:flex;align-items:center;gap:8px}
+    .idx{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--muted)}
+    .city-tag{font-size:12px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.08);padding:2px 8px;border-radius:999px}
+    .call-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#EFECE6;color:var(--muted);white-space:nowrap}
+    .card[data-call-status="sent"] .call-badge{background:var(--sent-badge);color:var(--sent-ink)}
+    .card[data-call-status="rejected"] .call-badge{background:var(--rej-badge);color:var(--rej-ink)}
+    .card[data-call-status="sold"] .call-badge{background:var(--sold-badge);color:var(--sold-ink)}
+
+    .card-head h3{margin:0;font-size:17px;line-height:1.25}
+    .niche{margin:2px 0 0;color:#4E4E55;font-size:13px}
+    .card[data-call-status="sent"] .niche{color:#5C4212}
+    .card[data-call-status="rejected"] .niche{color:#6B2121}
+    .card[data-call-status="sold"] .niche{color:#1B4332}
+
+    .info-list{display:flex;flex-direction:column;gap:5px;padding-top:6px;border-top:1px solid rgba(0,0,0,.08)}
+    .phone-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .phone-link{font-size:15px;font-weight:800;color:var(--ink);text-decoration:none}
+    .phone-link:hover{text-decoration:underline}
+    .mini-btn{font:inherit;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;border:1px solid rgba(0,0,0,.16);background:rgba(255,255,255,.78);color:var(--ink);cursor:pointer}
+    .mini-btn:hover{background:#fff}
+    .pills{display:flex;gap:5px;flex-wrap:wrap}
+    .pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);color:#171717;text-decoration:none}
+    .pill:hover{background:#fff;border-color:#171717}
+    .info-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:600;color:rgba(23,23,23,.82)}
+    .dot-sep{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
+    .info-sub{font-size:12px;color:rgba(23,23,23,.7)}
+
+    .crm-panel{background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
+    .crm-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .call-check{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;cursor:pointer;user-select:none}
+    .call-check input{width:18px;height:18px;accent-color:#171717;cursor:pointer;margin:0}
+    .style-hint{font-size:10px;font-family:'JetBrains Mono',monospace;color:#666;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
+
+    .status-group{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .st-btn{font:inherit;font-size:11.5px;font-weight:700;padding:7px 4px;border-radius:8px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#171717;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .12s;white-space:nowrap}
+    .st-btn:hover{border-color:#171717}
+    .st-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .st-sent .st-dot{background:#EAB308}
+    .st-rejected .st-dot{background:#DC2626}
+    .st-sold .st-dot{background:#16A34A}
+    .card[data-call-status="sent"] .st-sent{background:#EAB308;color:#1F1600;border-color:#CA8A04}
+    .card[data-call-status="sent"] .st-sent .st-dot{background:#1F1600}
+    .card[data-call-status="rejected"] .st-rejected{background:#DC2626;color:#fff;border-color:#B91C1C}
+    .card[data-call-status="rejected"] .st-rejected .st-dot{background:#fff}
+    .card[data-call-status="sold"] .st-sold{background:#16A34A;color:#fff;border-color:#15803D}
+    .card[data-call-status="sold"] .st-sold .st-dot{background:#fff}
+
+    .note-input{width:100%;font:inherit;font-size:12.5px;padding:6px 9px;border:1px solid rgba(0,0,0,.14);border-radius:8px;background:#fff;color:var(--ink)}
+    .note-input::placeholder{color:#888}
+
+    .actions{display:flex;gap:6px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 10px;border-radius:9px;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+    .btn-primary{background:#171717;color:#fff;border:1px solid #171717;flex:1}
+    .btn-primary:hover{background:#2E2E32}
+    .btn-ghost{border:1px solid rgba(0,0,0,.18);color:var(--ink);background:rgba(255,255,255,.82)}
+    .btn-ghost:hover{background:#fff;border-color:#171717}
+    .btn-disabled{background:#F0EEE8;color:#8E8E95;flex:1;cursor:default}
+
+    .tabular{font-variant-numeric:tabular-nums}
+    .hidden{display:none!important}
+    .empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:16px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#171717;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s;z-index:50}
+    .toast.show{opacity:1}
   </style>
 </head>
 <body>
-  <div class="note">Демо-концепты, не официальные сайты. Удалим по первой просьбе.</div>
-  <main>
-    <h1>Демо-концепты (russia-demos-2)</h1>
-    <p class="sub">Опубликованные страницы: 3</p>
-    <ul>
-      <li>
-        <a class="card" href="./sites/vrn-kofe-briosh/">
-          <div><strong>Кофе.Бриошь</strong><div class="meta">Кофейня, Воронеж</div></div>
-          <span class="open">Открыть</span>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="./sites/vrn-vualya/">
-          <div><strong>Вуаля!</strong><div class="meta">Ателье, Воронеж</div></div>
-          <span class="open">Открыть</span>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="./sites/prm-amg-detailing/">
-          <div><strong>Amg_premium_detailing</strong><div class="meta">Студия по оклейке плёнками и детейлингу, Пермь</div></div>
-          <span class="open">Открыть</span>
-        </a>
-      </li>
-    </ul>
+  <div class="top-note">Демо-концепты, не официальные сайты. Удалим по первой просьбе. Все данные взяты из открытых карточек 2ГИС.</div>
+  <main class="wrap">
+    <header>
+      <div>
+        <h1>Партия 2 — 50 демо-сайтов — трекер обзвона</h1>
+        <p class="sub">6 / 50 готовых демо · 10 городов РФ · жёлтый = отправили, красный = не продали, зелёный = продали</p>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Статистика обзвона">
+      <button type="button" class="stat is-active" data-quick-filter="">
+        <strong id="cnt-total">50</strong>
+        <span>Всего бизнесов</span>
+      </button>
+      <button type="button" class="stat" data-quick-filter="none">
+        <strong id="cnt-none">50</strong>
+        <span>Не звонили</span>
+      </button>
+      <button type="button" class="stat stat-sent" data-quick-filter="sent">
+        <strong id="cnt-sent">0</strong>
+        <span><span class="st-dot" style="background:#CA8A04"></span>Отправили</span>
+      </button>
+      <button type="button" class="stat stat-rejected" data-quick-filter="rejected">
+        <strong id="cnt-rejected">0</strong>
+        <span><span class="st-dot" style="background:#DC2626"></span>Не продали</span>
+      </button>
+      <button type="button" class="stat stat-sold" data-quick-filter="sold">
+        <strong id="cnt-sold">0</strong>
+        <span><span class="st-dot" style="background:#16A34A"></span>Продали</span>
+      </button>
+    </section>
+
+    <div class="progress" aria-label="Прогресс обзвона">
+      <div class="prog-seg prog-sold" id="prog-sold" style="width:0%"></div>
+      <div class="prog-seg prog-sent" id="prog-sent" style="width:0%"></div>
+      <div class="prog-seg prog-rejected" id="prog-rejected" style="width:0%"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <input id="q" type="search" placeholder="Поиск: название, ниша, город, телефон, адрес, заметка...">
+        <select id="city" aria-label="Фильтр по городу"><option value="">Все города (10)</option><option value="Ростов-на-Дону">Ростов-на-Дону</option><option value="Воронеж">Воронеж</option><option value="Уфа">Уфа</option><option value="Пермь">Пермь</option><option value="Челябинск">Челябинск</option><option value="Тюмень">Тюмень</option><option value="Красноярск">Красноярск</option><option value="Волгоград">Волгоград</option><option value="Сочи">Сочи</option><option value="Ярославль">Ярославль</option></select>
+        <select id="callFilter" aria-label="Фильтр по статусу звонка">
+          <option value="">Все статусы</option>
+          <option value="none">Не звонили</option>
+          <option value="called">Позвонили (все)</option>
+          <option value="sent">Отправили (жёлтые)</option>
+          <option value="rejected">Не продали (красные)</option>
+          <option value="sold">Продали (зелёные)</option>
+        </select>
+      </div>
+      <div class="tools">
+        <span id="shown-label">Показано: 50 из 50 · Отметки сохраняются в этом браузере (для переноса — Экспорт/Импорт).</span>
+        <div class="tool-btns">
+          <button type="button" class="tool-btn" id="btn-export-csv">Экспорт CSV</button>
+          <button type="button" class="tool-btn" id="btn-export-json">Экспорт JSON</button>
+          <button type="button" class="tool-btn" id="btn-import-json">Импорт JSON</button>
+          <button type="button" class="tool-btn tool-btn-danger" id="btn-reset">Сбросить</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </div>
+
+    <section class="grid" id="grid">
+      <article class="card is-done" data-slug="rnd-bulki-i-torty" data-idx="01" data-name="Булки и торты" data-city="Ростов-на-Дону" data-niche="Пекарня" data-phone="+7 918 583-54-65" data-source="https://2gis.ru/rostov/firm/70000001080277748" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/rnd-bulki-i-torty/index.html" data-call-status="none" data-search="булки и торты пекарня ростов-на-дону переулок островского, 123, 1 этаж, новое поселение м-н, ленинский район, ростов-на-дону, 344011 +7 918 583-54-65 artisanal bakery &amp; order drawer">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">01</span>
+          <span class="city-tag">Ростов-на-Дону</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Булки и торты</h3>
+        <p class="niche">Пекарня</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79185835465">+7 918 583-54-65</a>
+          <button class="mini-btn" type="button" data-copy="+7 918 583-54-65" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://wa.me/79185835465" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.1 (29)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">14 усл. / 14 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 08:00 до 21:00</div>
+        <div class="info-sub">Переулок Островского, 123, 1 этаж, Новое Поселение м-н, Ленинский район, Ростов-на-Дону, 344011</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Булки и торты">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint">Artisanal Bakery &amp; Order Drawer</span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Булки и торты">
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="./sites/rnd-bulki-i-torty/index.html" target="_blank" rel="noopener noreferrer">Открыть демо</a>
+        <button class="btn btn-ghost" type="button" data-copy="https://supercat20103akk-source.github.io/russia-demos-2/sites/rnd-bulki-i-torty/index.html" title="Скопировать ссылку на демо">Ссылка</button>
+        <a class="btn btn-ghost" href="https://2gis.ru/rostov/firm/70000001080277748" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-done" data-slug="rnd-barbershop-artur" data-idx="02" data-name="Барбершоп Artur" data-city="Ростов-на-Дону" data-niche="Барбершоп" data-phone="+7 938 111-87-07" data-source="https://2gis.ru/rostov/firm/70000001081856336" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/rnd-barbershop-artur/index.html" data-call-status="none" data-search="барбершоп artur барбершоп ростов-на-дону улица зорге, 19/162в, западный ж/м, советский район, ростов-на-дону, 344015 +7 938 111-87-07 precision dark barber club">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">02</span>
+          <span class="city-tag">Ростов-на-Дону</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Барбершоп Artur</h3>
+        <p class="niche">Барбершоп</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79381118707">+7 938 111-87-07</a>
+          <button class="mini-btn" type="button" data-copy="+7 938 111-87-07" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://wa.me/79381118707" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://n1470308.yclients.com/" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (18)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">21 усл. / 21 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 21:00</div>
+        <div class="info-sub">Улица Зорге, 19/162в, Западный ж/м, Советский район, Ростов-на-Дону, 344015</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Барбершоп Artur">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint">Precision Dark Barber Club</span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Барбершоп Artur">
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="./sites/rnd-barbershop-artur/index.html" target="_blank" rel="noopener noreferrer">Открыть демо</a>
+        <button class="btn btn-ghost" type="button" data-copy="https://supercat20103akk-source.github.io/russia-demos-2/sites/rnd-barbershop-artur/index.html" title="Скопировать ссылку на демо">Ссылка</button>
+        <a class="btn btn-ghost" href="https://2gis.ru/rostov/firm/70000001081856336" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-done" data-slug="rnd-detailing-perfect-car161" data-idx="03" data-name="Detailing perfect car161" data-city="Ростов-на-Дону" data-niche="Детейлинг" data-phone="+7 918 522-44-11" data-source="https://2gis.ru/rostov/firm/70000001093616559" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/rnd-detailing-perfect-car161/index.html" data-call-status="none" data-search="detailing perfect car161 детейлинг ростов-на-дону турмалиновская улица, 32, ворошиловский район, ростов-на-дону, 344038 +7 918 522-44-11 clean technical paint studio">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">03</span>
+          <span class="city-tag">Ростов-на-Дону</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Detailing perfect car161</h3>
+        <p class="niche">Детейлинг</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79185224411">+7 918 522-44-11</a>
+          <button class="mini-btn" type="button" data-copy="+7 918 522-44-11" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79185224411" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79185224411" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Без рейтинга</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">2 усл. / 2 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 19:00</div>
+        <div class="info-sub">Турмалиновская улица, 32, Ворошиловский район, Ростов-на-Дону, 344038</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Detailing perfect car161">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint">Clean Technical Paint Studio</span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Detailing perfect car161">
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="./sites/rnd-detailing-perfect-car161/index.html" target="_blank" rel="noopener noreferrer">Открыть демо</a>
+        <button class="btn btn-ghost" type="button" data-copy="https://supercat20103akk-source.github.io/russia-demos-2/sites/rnd-detailing-perfect-car161/index.html" title="Скопировать ссылку на демо">Ссылка</button>
+        <a class="btn btn-ghost" href="https://2gis.ru/rostov/firm/70000001093616559" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="rnd-medok" data-idx="04" data-name="Медок" data-city="Ростов-на-Дону" data-niche="Доставка цветов" data-phone="+7 995 291-43-29" data-source="https://2gis.ru/rostov/firm/70000001114011496" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/rnd-medok/index.html" data-call-status="none" data-search="медок доставка цветов ростов-на-дону соколова проспект, 52а, кировский район, ростов-на-дону, 344022 +7 995 291-43-29 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">04</span>
+          <span class="city-tag">Ростов-на-Дону</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Медок</h3>
+        <p class="niche">Доставка цветов</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79952914329">+7 995 291-43-29</a>
+          <button class="mini-btn" type="button" data-copy="+7 995 291-43-29" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/medok_flowers" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://vk.ru/club238228427" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (6)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 21:00</div>
+        <div class="info-sub">Соколова проспект, 52а, Кировский район, Ростов-на-Дону, 344022</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Медок">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Медок">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/rostov/firm/70000001114011496" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="rnd-shveynaya-lavka" data-idx="05" data-name="Швейная лавка" data-city="Ростов-на-Дону" data-niche="Ателье" data-phone="+7 863 311-35-43" data-source="https://2gis.ru/rostov/firm/3378229001757171" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/rnd-shveynaya-lavka/index.html" data-call-status="none" data-search="швейная лавка ателье ростов-на-дону михаила нагибина проспект, 32/2, 1 этаж, трц горизонт, ворошиловский район, ростов-на-дону, 344068 +7 863 311-35-43 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">05</span>
+          <span class="city-tag">Ростов-на-Дону</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Швейная лавка</h3>
+        <p class="niche">Ателье</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+78633113543">+7 863 311-35-43</a>
+          <button class="mini-btn" type="button" data-copy="+7 863 311-35-43" title="Скопировать телефон">Коп.</button>
+        </div>
+        
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.2 (32)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 22:00</div>
+        <div class="info-sub">Михаила Нагибина проспект, 32/2, 1 этаж, ТРЦ Горизонт, Ворошиловский район, Ростов-на-Дону, 344068</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Швейная лавка">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Швейная лавка">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/rostov/firm/3378229001757171" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-done" data-slug="vrn-kofe-briosh" data-idx="06" data-name="Кофе.Бриошь" data-city="Воронеж" data-niche="Кофейня" data-phone="+7 (473) 335-51-63" data-source="https://2gis.ru/voronezh/firm/70000001118238706" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vrn-kofe-briosh/index.html" data-call-status="none" data-search="кофе.бриошь кофейня воронеж улица кирова, 9, 1 этаж +7 (473) 335-51-63 warm artisanal roastery &amp; matcher">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">06</span>
+          <span class="city-tag">Воронеж</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Кофе.Бриошь</h3>
+        <p class="niche">Кофейня</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+74733355163">+7 (473) 335-51-63</a>
+          <button class="mini-btn" type="button" data-copy="+7 (473) 335-51-63" title="Скопировать телефон">Коп.</button>
+        </div>
+        
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.4 (12)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">12 усл. / 12 с ценой</span>
+        </div>
+        <div class="info-sub">Сегодня c 07:50 до 21:00</div>
+        <div class="info-sub">Улица Кирова, 9, 1 этаж</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Кофе.Бриошь">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint">Warm Artisanal Roastery &amp; Matcher</span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Кофе.Бриошь">
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="./sites/vrn-kofe-briosh/index.html" target="_blank" rel="noopener noreferrer">Открыть демо</a>
+        <button class="btn btn-ghost" type="button" data-copy="https://supercat20103akk-source.github.io/russia-demos-2/sites/vrn-kofe-briosh/index.html" title="Скопировать ссылку на демо">Ссылка</button>
+        <a class="btn btn-ghost" href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="vrn-mensight" data-idx="07" data-name="Mensight" data-city="Воронеж" data-niche="Барбершоп" data-phone="+7 (995) 620-55-00" data-source="https://2gis.ru/voronezh/firm/70000001102631458" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vrn-mensight/index.html" data-call-status="none" data-search="mensight барбершоп воронеж кольцовская улица, 47, 1 этаж +7 (995) 620-55-00 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">07</span>
+          <span class="city-tag">Воронеж</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Mensight</h3>
+        <p class="niche">Барбершоп</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79956205500">+7 (995) 620-55-00</a>
+          <button class="mini-btn" type="button" data-copy="+7 (995) 620-55-00" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://n2053311.yclients.ru/" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (49)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">8 усл. / 8 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 22:00 по предварительной записи</div>
+        <div class="info-sub">Кольцовская улица, 47, 1 этаж</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Mensight">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Mensight">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/voronezh/firm/70000001102631458" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="vrn-avtoservis-u-igorya" data-idx="08" data-name="Автосервис у Игоря" data-city="Воронеж" data-niche="Автосервис" data-phone="+7 (980) 345-90-00" data-source="https://2gis.ru/voronezh/firm/70000001077786276" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vrn-avtoservis-u-igorya/index.html" data-call-status="none" data-search="автосервис у игоря автосервис воронеж улица 9 января, 260 +7 (980) 345-90-00 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">08</span>
+          <span class="city-tag">Воронеж</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Автосервис у Игоря</h3>
+        <p class="niche">Автосервис</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79803459000">+7 (980) 345-90-00</a>
+          <button class="mini-btn" type="button" data-copy="+7 (980) 345-90-00" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79803459000" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79803459000" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (51)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">12 усл. / 12 с ценой</span>
+        </div>
+        <div class="info-sub">Сегодня c 09:00 до 18:00</div>
+        <div class="info-sub">Улица 9 Января, 260</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Автосервис у Игоря">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Автосервис у Игоря">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/voronezh/firm/70000001077786276" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="vrn-magnolia" data-idx="09" data-name="Магнолия" data-city="Воронеж" data-niche="Цветочный магазин" data-phone="+7 (951) 862-52-14" data-source="https://2gis.ru/voronezh/firm/70000001078621158" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vrn-magnolia/index.html" data-call-status="none" data-search="магнолия цветочный магазин воронеж проспект труда, 25б, 1 этаж +7 (951) 862-52-14 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">09</span>
+          <span class="city-tag">Воронеж</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Магнолия</h3>
+        <p class="niche">Цветочный магазин</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79518625214">+7 (951) 862-52-14</a>
+          <button class="mini-btn" type="button" data-copy="+7 (951) 862-52-14" title="Скопировать телефон">Коп.</button>
+        </div>
+        
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.6 (14)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Круглосуточно</div>
+        <div class="info-sub">Проспект Труда, 25Б, 1 этаж</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Магнолия">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Магнолия">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/voronezh/firm/70000001078621158" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-done" data-slug="vrn-vualya" data-idx="10" data-name="Вуаля!" data-city="Воронеж" data-niche="Ателье" data-phone="+7 (903) 025-63-53" data-source="https://2gis.ru/voronezh/firm/70000001020994190" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vrn-vualya/index.html" data-call-status="none" data-search="вуаля! ателье воронеж улица 20-летия октября, 90, 3 этаж +7 (903) 025-63-53 editorial tailoring &amp; 2d garment blueprint">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">10</span>
+          <span class="city-tag">Воронеж</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Вуаля!</h3>
+        <p class="niche">Ателье</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79030256353">+7 (903) 025-63-53</a>
+          <button class="mini-btn" type="button" data-copy="+7 (903) 025-63-53" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://wa.me/79030256353" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.6 (35)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 21:00</div>
+        <div class="info-sub">Улица 20-летия Октября, 90, 3 этаж</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Вуаля!">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint">Editorial Tailoring &amp; 2D Garment Blueprint</span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Вуаля!">
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="./sites/vrn-vualya/index.html" target="_blank" rel="noopener noreferrer">Открыть демо</a>
+        <button class="btn btn-ghost" type="button" data-copy="https://supercat20103akk-source.github.io/russia-demos-2/sites/vrn-vualya/index.html" title="Скопировать ссылку на демо">Ссылка</button>
+        <a class="btn btn-ghost" href="https://2gis.ru/voronezh/firm/70000001020994190" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="ufa-teplo" data-idx="11" data-name="Тепло" data-city="Уфа" data-niche="Кофейня" data-phone="+7 996 103-90-95" data-source="https://2gis.ru/ufa/firm/70000001118655819" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/ufa-teplo/index.html" data-call-status="none" data-search="тепло кофейня уфа улица карла маркса, 20 +7 996 103-90-95 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">11</span>
+          <span class="city-tag">Уфа</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Тепло</h3>
+        <p class="niche">Кофейня</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79961039095">+7 996 103-90-95</a>
+          <button class="mini-btn" type="button" data-copy="+7 996 103-90-95" title="Скопировать телефон">Коп.</button>
+        </div>
+        
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (29)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 08:00 до 22:00</div>
+        <div class="info-sub">Улица Карла Маркса, 20</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Тепло">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Тепло">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/ufa/firm/70000001118655819" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="ufa-nameste" data-idx="12" data-name="НаМесте" data-city="Уфа" data-niche="Барбершоп" data-phone="+7 917 047-22-00" data-source="https://2gis.ru/ufa/firm/70000001100413309" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/ufa-nameste/index.html" data-call-status="none" data-search="наместе барбершоп уфа улица рудольфа нуреева, 1, 1 этаж +7 917 047-22-00 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">12</span>
+          <span class="city-tag">Уфа</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>НаМесте</h3>
+        <p class="niche">Барбершоп</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79170472200">+7 917 047-22-00</a>
+          <button class="mini-btn" type="button" data-copy="+7 917 047-22-00" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/barbershop_NaMeste" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79170472200" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/barbershopnameste" target="_blank" rel="noopener noreferrer">VK</a><a class="pill" href="https://n1387078.yclients.com/" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (190)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">15 усл. / 15 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 11:00 до 21:00</div>
+        <div class="info-sub">Улица Рудольфа Нуреева, 1, 1 этаж</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: НаМесте">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для НаМесте">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/ufa/firm/70000001100413309" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="ufa-cvetochnyj-bazar" data-idx="13" data-name="Цветочный базар" data-city="Уфа" data-niche="Доставка цветов" data-phone="+7 917 774-19-13" data-source="https://2gis.ru/ufa/firm/70000001043053436" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/ufa-cvetochnyj-bazar/index.html" data-call-status="none" data-search="цветочный базар доставка цветов уфа улица минигали губайдуллина, 14/1, 9-10 место +7 917 774-19-13 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">13</span>
+          <span class="city-tag">Уфа</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Цветочный базар</h3>
+        <p class="niche">Доставка цветов</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79177741913">+7 917 774-19-13</a>
+          <button class="mini-btn" type="button" data-copy="+7 917 774-19-13" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://wa.me/79177741913" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.3 (94)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">12 усл. / 12 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 07:00 до 24:00</div>
+        <div class="info-sub">Улица Минигали Губайдуллина, 14/1, 9-10 место</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Цветочный базар">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Цветочный базар">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/ufa/firm/70000001043053436" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="ufa-m500" data-idx="14" data-name="М500" data-city="Уфа" data-niche="Автосервис" data-phone="+7 987 245-94-76" data-source="https://2gis.ru/ufa/firm/70000001104916529" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/ufa-m500/index.html" data-call-status="none" data-search="м500 автосервис уфа бульвар тухвата янаби, 34/1б +7 987 245-94-76 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">14</span>
+          <span class="city-tag">Уфа</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>М500</h3>
+        <p class="niche">Автосервис</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79872459476">+7 987 245-94-76</a>
+          <button class="mini-btn" type="button" data-copy="+7 987 245-94-76" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79872459476" target="_blank" rel="noopener noreferrer">TG</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.7 (26)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">11 усл. / 11 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 20:00</div>
+        <div class="info-sub">Бульвар Тухвата Янаби, 34/1Б</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: М500">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для М500">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/ufa/firm/70000001104916529" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="ufa-dress-kod" data-idx="15" data-name="Дресс код" data-city="Уфа" data-niche="Ателье" data-phone="+7 987 149-90-49" data-source="https://2gis.ru/ufa/firm/70000001006983820" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/ufa-dress-kod/index.html" data-call-status="none" data-search="дресс код ателье уфа улица чернышевского, 75, 1 этаж +7 987 149-90-49 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">15</span>
+          <span class="city-tag">Уфа</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Дресс код</h3>
+        <p class="niche">Ателье</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79871499049">+7 987 149-90-49</a>
+          <button class="mini-btn" type="button" data-copy="+7 987 149-90-49" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79871499049" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79871499049" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.8 (34)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">2 усл. / 0 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 11:00 до 20:00</div>
+        <div class="info-sub">Улица Чернышевского, 75, 1 этаж</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Дресс код">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Дресс код">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/ufa/firm/70000001006983820" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="prm-svoe-mesto" data-idx="16" data-name="Своё место" data-city="Пермь" data-niche="Кофейня" data-phone="+7 922 300-03-58" data-source="https://2gis.ru/perm/firm/70000001093609459" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/prm-svoe-mesto/index.html" data-call-status="none" data-search="своё место кофейня пермь сибирская улица, 29, 1 этаж, ленинский район, пермь, 614000 +7 922 300-03-58 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">16</span>
+          <span class="city-tag">Пермь</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Своё место</h3>
+        <p class="niche">Кофейня</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79223000358">+7 922 300-03-58</a>
+          <button class="mini-btn" type="button" data-copy="+7 922 300-03-58" title="Скопировать телефон">Коп.</button>
+        </div>
+        
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (15)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Сегодня c 09:00 до 20:30</div>
+        <div class="info-sub">Сибирская улица, 29, 1 этаж, Ленинский район, Пермь, 614000</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Своё место">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Своё место">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/perm/firm/70000001093609459" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="prm-rokstar" data-idx="17" data-name="Рокстар" data-city="Пермь" data-niche="Барбершоп" data-phone="+7 908 264-15-19" data-source="https://2gis.ru/perm/firm/70000001104181035" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/prm-rokstar/index.html" data-call-status="none" data-search="рокстар барбершоп пермь улица максима горького, 54, 1 этаж, свердловский район, пермь, 614000 +7 908 264-15-19 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">17</span>
+          <span class="city-tag">Пермь</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Рокстар</h3>
+        <p class="niche">Барбершоп</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79082641519">+7 908 264-15-19</a>
+          <button class="mini-btn" type="button" data-copy="+7 908 264-15-19" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/rock_star59" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://vk.ru/club232452666" target="_blank" rel="noopener noreferrer">VK</a><a class="pill" href="https://dikidi.net/1905130" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (25)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">1 усл. / 1 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 21:00</div>
+        <div class="info-sub">Улица Максима Горького, 54, 1 этаж, Свердловский район, Пермь, 614000</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Рокстар">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Рокстар">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/perm/firm/70000001104181035" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-done" data-slug="prm-amg-detailing" data-idx="18" data-name="Amg_premium_detailing" data-city="Пермь" data-niche="Студия по оклейке пленками и детейлингу" data-phone="+7 906 889-00-78" data-source="https://2gis.ru/perm/firm/70000001074991615" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/prm-amg-detailing/index.html" data-call-status="none" data-search="amg_premium_detailing студия по оклейке пленками и детейлингу пермь улица козьмы минина, 2, 1 этаж, свердловский район, пермь, 614025 +7 906 889-00-78 hardware dark studio &amp; 2d body configurator">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">18</span>
+          <span class="city-tag">Пермь</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Amg_premium_detailing</h3>
+        <p class="niche">Студия по оклейке пленками и детейлингу</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79068890078">+7 906 889-00-78</a>
+          <button class="mini-btn" type="button" data-copy="+7 906 889-00-78" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79504574858" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79504574858" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/amg_carwash" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (79)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">1 усл. / 1 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 22:00</div>
+        <div class="info-sub">Улица Козьмы Минина, 2, 1 этаж, Свердловский район, Пермь, 614025</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Amg_premium_detailing">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint">Hardware Dark Studio &amp; 2D Body Configurator</span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Amg_premium_detailing">
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="./sites/prm-amg-detailing/index.html" target="_blank" rel="noopener noreferrer">Открыть демо</a>
+        <button class="btn btn-ghost" type="button" data-copy="https://supercat20103akk-source.github.io/russia-demos-2/sites/prm-amg-detailing/index.html" title="Скопировать ссылку на демо">Ссылка</button>
+        <a class="btn btn-ghost" href="https://2gis.ru/perm/firm/70000001074991615" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="prm-horoshiy-cvetochnyy" data-idx="19" data-name="Хороший цветочный" data-city="Пермь" data-niche="Салон-магазин цветов" data-phone="+7 342 234-40-04" data-source="https://2gis.ru/perm/firm/70000001091418886" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/prm-horoshiy-cvetochnyy/index.html" data-call-status="none" data-search="хороший цветочный салон-магазин цветов пермь улица максима горького, 21, цокольный этаж, ленинский район, пермь, 614000 +7 342 234-40-04 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">19</span>
+          <span class="city-tag">Пермь</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Хороший цветочный</h3>
+        <p class="niche">Салон-магазин цветов</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+73422344004">+7 342 234-40-04</a>
+          <button class="mini-btn" type="button" data-copy="+7 342 234-40-04" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79526414329" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://vk.ru/horoshiy_cvetochnyy" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.5 (88)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">3 усл. / 3 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 22:00</div>
+        <div class="info-sub">Улица Максима Горького, 21, цокольный этаж, Ленинский район, Пермь, 614000</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Хороший цветочный">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Хороший цветочный">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/perm/firm/70000001091418886" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="prm-gen-grumera" data-idx="20" data-name="Ген Грумера" data-city="Пермь" data-niche="Груминг-салон" data-phone="+7 995 476-82-88" data-source="https://2gis.ru/perm/firm/70000001104454390" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/prm-gen-grumera/index.html" data-call-status="none" data-search="ген грумера груминг-салон пермь улица желябова, 16, 1 этаж, парковый м-н, дзержинский район, пермь, 614017 +7 995 476-82-88 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">20</span>
+          <span class="city-tag">Пермь</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Ген Грумера</h3>
+        <p class="niche">Груминг-салон</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79954768288">+7 995 476-82-88</a>
+          <button class="mini-btn" type="button" data-copy="+7 995 476-82-88" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79954768288" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79824388288" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/groomingen" target="_blank" rel="noopener noreferrer">VK</a><a class="pill" href="https://n2787175.yclients.ru/" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (9)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">8 усл. / 8 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 21:00, по предварительной записи</div>
+        <div class="info-sub">Улица Желябова, 16, 1 этаж, Парковый м-н, Дзержинский район, Пермь, 614017</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Ген Грумера">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Ген Грумера">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/perm/firm/70000001104454390" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="chlb-shmulberk" data-idx="21" data-name="Шмульберк" data-city="Челябинск" data-niche="Кофейни" data-phone="+7 900 023-51-35" data-source="https://2gis.ru/chelyabinsk/firm/70000001103102956" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/chlb-shmulberk/index.html" data-call-status="none" data-search="шмульберк кофейни челябинск тимирязева улица, 29, советский район, челябинск, 454091 +7 900 023-51-35 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">21</span>
+          <span class="city-tag">Челябинск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Шмульберк</h3>
+        <p class="niche">Кофейни</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79000235135">+7 900 023-51-35</a>
+          <button class="mini-btn" type="button" data-copy="+7 900 023-51-35" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://vk.ru/shmulberk" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (321)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">9 усл. / 9 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 08:00 до 22:00</div>
+        <div class="info-sub">Тимирязева улица, 29, Советский район, Челябинск, 454091</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Шмульберк">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Шмульберк">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/chelyabinsk/firm/70000001103102956" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="chlb-black-papa" data-idx="22" data-name="Black papa" data-city="Челябинск" data-niche="Барбершоп" data-phone="+7 900 088-88-13" data-source="https://2gis.ru/chelyabinsk/firm/70000001030537891" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/chlb-black-papa/index.html" data-call-status="none" data-search="black papa барбершоп челябинск улица энгельса, 36, 1 этаж, центральный район, челябинск, 454080 +7 900 088-88-13 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">22</span>
+          <span class="city-tag">Челябинск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Black papa</h3>
+        <p class="niche">Барбершоп</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79000888813">+7 900 088-88-13</a>
+          <button class="mini-btn" type="button" data-copy="+7 900 088-88-13" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79000888813" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79000888813" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/blackpapa_ru" target="_blank" rel="noopener noreferrer">VK</a><a class="pill" href="https://n97890.yclients.com/company/110726/personal/menu" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (597)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">8 усл. / 8 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 21:00</div>
+        <div class="info-sub">Улица Энгельса, 36, 1 этаж, Центральный район, Челябинск, 454080</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Black papa">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Black papa">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/chelyabinsk/firm/70000001030537891" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="chlb-ds-detailing" data-idx="23" data-name="DS Detailing" data-city="Челябинск" data-niche="Детейлинг" data-phone="+7 905 833-33-54" data-source="https://2gis.ru/chelyabinsk/firm/70000001064809844" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/chlb-ds-detailing/index.html" data-call-status="none" data-search="ds detailing детейлинг челябинск улица братьев кашириных, 44, калининский район, челябинск, 454106 +7 905 833-33-54 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">23</span>
+          <span class="city-tag">Челябинск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>DS Detailing</h3>
+        <p class="niche">Детейлинг</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79058333354">+7 905 833-33-54</a>
+          <button class="mini-btn" type="button" data-copy="+7 905 833-33-54" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/detailing_ds" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79058333354" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/detailingstudiochel" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (95)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Сегодня c 10:00 до 20:00, по предварительной записи</div>
+        <div class="info-sub">Улица Братьев Кашириных, 44, Калининский район, Челябинск, 454106</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: DS Detailing">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для DS Detailing">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/chelyabinsk/firm/70000001064809844" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="chlb-bez-posrednikov" data-idx="24" data-name="Без посредников" data-city="Челябинск" data-niche="Доставка цветов" data-phone="+7 908 587-01-11" data-source="https://2gis.ru/chelyabinsk/firm/70000001076931103" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/chlb-bez-posrednikov/index.html" data-call-status="none" data-search="без посредников доставка цветов челябинск марченко, 27/1, 1 этаж, тракторозаводский район, челябинск, 454085 +7 908 587-01-11 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">24</span>
+          <span class="city-tag">Челябинск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Без посредников</h3>
+        <p class="niche">Доставка цветов</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79085870111">+7 908 587-01-11</a>
+          <button class="mini-btn" type="button" data-copy="+7 908 587-01-11" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/bezposrendikov74" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79085870111" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/bez_posrednikov74" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.8 (220)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">9 усл. / 9 с ценой</span>
+        </div>
+        <div class="info-sub">Круглосуточно</div>
+        <div class="info-sub">Марченко, 27/1, 1 этаж, Тракторозаводский район, Челябинск, 454085</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Без посредников">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Без посредников">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/chelyabinsk/firm/70000001076931103" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="chlb-es-grumer" data-idx="25" data-name="E. S. грумер" data-city="Челябинск" data-niche="Кабинет груминга" data-phone="+7 950 734-99-78" data-source="https://2gis.ru/chelyabinsk/firm/70000001062383852" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/chlb-es-grumer/index.html" data-call-status="none" data-search="e. s. грумер кабинет груминга челябинск улица пушкина, 59, цокольный этаж, центральный район, челябинск, 454091 +7 950 734-99-78 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">25</span>
+          <span class="city-tag">Челябинск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>E. S. грумер</h3>
+        <p class="niche">Кабинет груминга</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79507349978">+7 950 734-99-78</a>
+          <button class="mini-btn" type="button" data-copy="+7 950 734-99-78" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://vk.ru/elena_smerchinskaya" target="_blank" rel="noopener noreferrer">VK</a><a class="pill" href="https://dikidi.ru/757495" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (89)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">8 усл. / 8 с ценой</span>
+        </div>
+        <div class="info-sub">Сегодня c 10:00 до 20:00, по предварительной записи</div>
+        <div class="info-sub">Улица Пушкина, 59, цокольный этаж, Центральный район, Челябинск, 454091</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: E. S. грумер">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для E. S. грумер">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/chelyabinsk/firm/70000001062383852" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="tmn-galore" data-idx="26" data-name="Galore" data-city="Тюмень" data-niche="Кофейня" data-phone="+7 995 492-90-60" data-source="https://2gis.ru/tyumen/firm/70000001095592624" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/tmn-galore/index.html" data-call-status="none" data-search="galore кофейня тюмень улица михаила сперанского, 43, 1 этаж +7 995 492-90-60 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">26</span>
+          <span class="city-tag">Тюмень</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Galore</h3>
+        <p class="niche">Кофейня</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79954929060">+7 995 492-90-60</a>
+          <button class="mini-btn" type="button" data-copy="+7 995 492-90-60" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://vk.ru/galoretme" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (231)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">8 усл. / 8 с ценой</span>
+        </div>
+        <div class="info-sub">Пн — Пт 08:00–21:00, Сб — Вс 10:00–21:00</div>
+        <div class="info-sub">Улица Михаила Сперанского, 43, 1 этаж</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Galore">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Galore">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/tyumen/firm/70000001095592624" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="tmn-samshit" data-idx="27" data-name="Ателье Самшит" data-city="Тюмень" data-niche="Швейное ателье" data-phone="+7 922 479-44-23" data-source="https://2gis.ru/tyumen/firm/70000001081174166" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/tmn-samshit/index.html" data-call-status="none" data-search="ателье самшит швейное ателье тюмень улица александра логунова, 11/6 +7 922 479-44-23 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">27</span>
+          <span class="city-tag">Тюмень</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Ателье Самшит</h3>
+        <p class="niche">Швейное ателье</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79224794423">+7 922 479-44-23</a>
+          <button class="mini-btn" type="button" data-copy="+7 922 479-44-23" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/samshitatelier" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79224794423" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/id864649871" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (49)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">9 усл. / 9 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 20:00</div>
+        <div class="info-sub">Улица Александра Логунова, 11/6</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Ателье Самшит">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Ателье Самшит">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/tyumen/firm/70000001081174166" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="tmn-avto-pit-stop" data-idx="28" data-name="Авто Пит-Стоп" data-city="Тюмень" data-niche="Автосервис и шиномонтаж" data-phone="+7 992 303-90-22" data-source="https://2gis.ru/tyumen/firm/1830115629783847" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/tmn-avto-pit-stop/index.html" data-call-status="none" data-search="авто пит-стоп автосервис и шиномонтаж тюмень клары цеткин, 31, 1 этаж +7 992 303-90-22 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">28</span>
+          <span class="city-tag">Тюмень</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Авто Пит-Стоп</h3>
+        <p class="niche">Автосервис и шиномонтаж</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79923039022">+7 992 303-90-22</a>
+          <button class="mini-btn" type="button" data-copy="+7 992 303-90-22" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79088700084" target="_blank" rel="noopener noreferrer">TG</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.5 (256)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">9 усл. / 9 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 21:00; стол заказов: пн-пт 09:00–18:00, сб 09:00–15:00</div>
+        <div class="info-sub">Клары Цеткин, 31, 1 этаж</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Авто Пит-Стоп">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Авто Пит-Стоп">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/tyumen/firm/1830115629783847" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="tmn-barhat" data-idx="29" data-name="Бархат" data-city="Тюмень" data-niche="Цветочный магазин" data-phone="+7 922 484-14-54" data-source="https://2gis.ru/tyumen/firm/70000001091601246" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/tmn-barhat/index.html" data-call-status="none" data-search="бархат цветочный магазин тюмень улица газовиков, 40 +7 922 484-14-54 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">29</span>
+          <span class="city-tag">Тюмень</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Бархат</h3>
+        <p class="niche">Цветочный магазин</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79224841454">+7 922 484-14-54</a>
+          <button class="mini-btn" type="button" data-copy="+7 922 484-14-54" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/tmnbarhat" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79224841454" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/tmnbarhat" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (36)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 21:00</div>
+        <div class="info-sub">Улица Газовиков, 40</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Бархат">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Бархат">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/tyumen/firm/70000001091601246" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="tmn-aristogroom" data-idx="30" data-name="Аристогрум" data-city="Тюмень" data-niche="Груминг-салон" data-phone="+7 999 559-61-00" data-source="https://2gis.ru/tyumen/firm/70000001114007213" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/tmn-aristogroom/index.html" data-call-status="none" data-search="аристогрум груминг-салон тюмень улица пермякова, 74 к3, 1 этаж +7 999 559-61-00 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">30</span>
+          <span class="city-tag">Тюмень</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Аристогрум</h3>
+        <p class="niche">Груминг-салон</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79995596100">+7 999 559-61-00</a>
+          <button class="mini-btn" type="button" data-copy="+7 999 559-61-00" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://wa.me/79995596100" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/aristogroom" target="_blank" rel="noopener noreferrer">VK</a><a class="pill" href="https://n2137389.yclients.ru/" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (83)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">9 усл. / 9 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 20:00, по предварительной записи</div>
+        <div class="info-sub">Улица Пермякова, 74 к3, 1 этаж</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Аристогрум">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Аристогрум">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/tyumen/firm/70000001114007213" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="krsk-lyudi-lyubyat" data-idx="31" data-name="Люди Любят" data-city="Красноярск" data-niche="Пекарня" data-phone="+7 913 590-77-74" data-source="https://2gis.ru/krasnoyarsk/firm/70000001119893519" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/krsk-lyudi-lyubyat/index.html" data-call-status="none" data-search="люди любят пекарня красноярск проспект мира, 85 +7 913 590-77-74 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">31</span>
+          <span class="city-tag">Красноярск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Люди Любят</h3>
+        <p class="niche">Пекарня</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79135907774">+7 913 590-77-74</a>
+          <button class="mini-btn" type="button" data-copy="+7 913 590-77-74" title="Скопировать телефон">Коп.</button>
+        </div>
+        
+        <div class="info-meta">
+          <span class="tabular">Без рейтинга</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Сегодня с 10:00 до 22:00</div>
+        <div class="info-sub">Проспект Мира, 85</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Люди Любят">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Люди Любят">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/krasnoyarsk/firm/70000001119893519" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="krsk-muzhskaya-territoriya" data-idx="32" data-name="Мужская Территория" data-city="Красноярск" data-niche="Барбершоп" data-phone="+7 902 977-79-00" data-source="https://2gis.ru/krasnoyarsk/firm/70000001114103433" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/krsk-muzhskaya-territoriya/index.html" data-call-status="none" data-search="мужская территория барбершоп красноярск свободный проспект, 64г +7 902 977-79-00 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">32</span>
+          <span class="city-tag">Красноярск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Мужская Территория</h3>
+        <p class="niche">Барбершоп</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79029777900">+7 902 977-79-00</a>
+          <button class="mini-btn" type="button" data-copy="+7 902 977-79-00" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/mensterritoria" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79029777900" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/mensterritoria" target="_blank" rel="noopener noreferrer">VK</a><a class="pill" href="http://n2212314.yclients.ru" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (7)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">6 усл. / 6 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 11:00 до 21:00 (по предварительной записи)</div>
+        <div class="info-sub">Свободный проспект, 64г</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Мужская Территория">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Мужская Территория">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/krasnoyarsk/firm/70000001114103433" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="krsk-vetka-sakury" data-idx="33" data-name="Ветка сакуры" data-city="Красноярск" data-niche="Салон флористики и фитодизайна" data-phone="+7 908 212-94-56" data-source="https://2gis.ru/krasnoyarsk/firm/985690699900238" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/krsk-vetka-sakury/index.html" data-call-status="none" data-search="ветка сакуры салон флористики и фитодизайна красноярск октябрьская улица, 4/1 +7 908 212-94-56 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">33</span>
+          <span class="city-tag">Красноярск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Ветка сакуры</h3>
+        <p class="niche">Салон флористики и фитодизайна</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79082129456">+7 908 212-94-56</a>
+          <button class="mini-btn" type="button" data-copy="+7 908 212-94-56" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79082129456" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79082129456" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/vetkasakury" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 3.8 (35)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">6 усл. / 6 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 22:00</div>
+        <div class="info-sub">Октябрьская улица, 4/1</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Ветка сакуры">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Ветка сакуры">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/krasnoyarsk/firm/985690699900238" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="krsk-u-yudinoy" data-idx="34" data-name="у Юдиной" data-city="Красноярск" data-niche="Ателье" data-phone="+7 902 911-03-53" data-source="https://2gis.ru/krasnoyarsk/firm/70000001094363225" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/krsk-u-yudinoy/index.html" data-call-status="none" data-search="у юдиной ателье красноярск улица дмитрия мартынова, 18 +7 902 911-03-53 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">34</span>
+          <span class="city-tag">Красноярск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>у Юдиной</h3>
+        <p class="niche">Ателье</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79029110353">+7 902 911-03-53</a>
+          <button class="mini-btn" type="button" data-copy="+7 902 911-03-53" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79029110353" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79029110353" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (59)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Сегодня с 09:30 до 20:30</div>
+        <div class="info-sub">Улица Дмитрия Мартынова, 18</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: у Юдиной">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для у Юдиной">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/krasnoyarsk/firm/70000001094363225" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="krsk-autobox" data-idx="35" data-name="Автобокс" data-city="Красноярск" data-niche="Автотехцентр и шиномонтаж" data-phone="+7 929 308-35-85" data-source="https://2gis.ru/krasnoyarsk/firm/70000001019623752" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/krsk-autobox/index.html" data-call-status="none" data-search="автобокс автотехцентр и шиномонтаж красноярск парашютная улица, 15а ст7 +7 929 308-35-85 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">35</span>
+          <span class="city-tag">Красноярск</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Автобокс</h3>
+        <p class="niche">Автотехцентр и шиномонтаж</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79293083585">+7 929 308-35-85</a>
+          <button class="mini-btn" type="button" data-copy="+7 929 308-35-85" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79832951864" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79832951864" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (292)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">7 усл. / 7 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 21:00 (по предварительной записи)</div>
+        <div class="info-sub">Парашютная улица, 15а ст7</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Автобокс">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Автобокс">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/krasnoyarsk/firm/70000001019623752" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="vlg-sou-sou-kofe" data-idx="36" data-name="Соу соу кофе" data-city="Волгоград" data-niche="Кофейня-кондитерская" data-phone="+7 927 511-70-04" data-source="https://2gis.ru/volgograd/firm/70000001029896540" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vlg-sou-sou-kofe/index.html" data-call-status="none" data-search="соу соу кофе кофейня-кондитерская волгоград улица мира, 26, центральный район, волгоград, 400066 +7 927 511-70-04 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">36</span>
+          <span class="city-tag">Волгоград</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Соу соу кофе</h3>
+        <p class="niche">Кофейня-кондитерская</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79275117004">+7 927 511-70-04</a>
+          <button class="mini-btn" type="button" data-copy="+7 927 511-70-04" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/sosocoffee" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79275117004" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.8 (167)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">6 усл. / 6 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 07:30 до 22:00</div>
+        <div class="info-sub">Улица Мира, 26, Центральный район, Волгоград, 400066</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Соу соу кофе">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Соу соу кофе">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/volgograd/firm/70000001029896540" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="vlg-ren-service" data-idx="37" data-name="Ren-service" data-city="Волгоград" data-niche="Автосервис" data-phone="+7 904 402-23-33" data-source="https://2gis.ru/volgograd/firm/70000001037048809" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vlg-ren-service/index.html" data-call-status="none" data-search="ren-service автосервис волгоград улица чапаева, 28, 1 этаж, дзержинский район, волгоград, 400012 +7 904 402-23-33 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">37</span>
+          <span class="city-tag">Волгоград</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Ren-service</h3>
+        <p class="niche">Автосервис</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79044022333">+7 904 402-23-33</a>
+          <button class="mini-btn" type="button" data-copy="+7 904 402-23-33" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/ren_service" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79044022333" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/ren_service" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.7 (39)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">14 усл. / 14 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 20:00</div>
+        <div class="info-sub">Улица Чапаева, 28, 1 этаж, Дзержинский район, Волгоград, 400012</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Ren-service">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Ren-service">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/volgograd/firm/70000001037048809" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="vlg-beri-dari" data-idx="38" data-name="Бери-Дари" data-city="Волгоград" data-niche="Цветочный магазин" data-phone="+7 988 964-79-16" data-source="https://2gis.ru/volgograd/firm/70000001088229156" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vlg-beri-dari/index.html" data-call-status="none" data-search="бери-дари цветочный магазин волгоград улица 64-й армии, 131г/2, развилка м-н, кировский район, волгоград, 400079 +7 988 964-79-16 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">38</span>
+          <span class="city-tag">Волгоград</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Бери-Дари</h3>
+        <p class="niche">Цветочный магазин</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79889647916">+7 988 964-79-16</a>
+          <button class="mini-btn" type="button" data-copy="+7 988 964-79-16" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79889647916" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79889647916" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (6)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 08:00 до 21:00</div>
+        <div class="info-sub">Улица 64-й Армии, 131г/2, Развилка м-н, Кировский район, Волгоград, 400079</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Бери-Дари">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Бери-Дари">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/volgograd/firm/70000001088229156" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="vlg-meri-mi" data-idx="39" data-name="Мэри Ми" data-city="Волгоград" data-niche="Барбершоп" data-phone="+7 961 679-45-71" data-source="https://2gis.ru/volgograd/firm/70000001117295396" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vlg-meri-mi/index.html" data-call-status="none" data-search="мэри ми барбершоп волгоград улица тракторостроителей, 27, тракторозаводский район, волгоград, 400017 +7 961 679-45-71 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">39</span>
+          <span class="city-tag">Волгоград</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Мэри Ми</h3>
+        <p class="niche">Барбершоп</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79616794571">+7 961 679-45-71</a>
+          <button class="mini-btn" type="button" data-copy="+7 961 679-45-71" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79616794571" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://dikidi.ru/2129293" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (33)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">14 усл. / 14 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 20:00 по предварительной записи</div>
+        <div class="info-sub">Улица Тракторостроителей, 27, Тракторозаводский район, Волгоград, 400017</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Мэри Ми">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Мэри Ми">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/volgograd/firm/70000001117295396" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="vlg-tata-solod" data-idx="40" data-name="Tata Solod" data-city="Волгоград" data-niche="Ателье" data-phone="+7 902 655-60-75" data-source="https://2gis.ru/volgograd/firm/70000001060996940" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/vlg-tata-solod/index.html" data-call-status="none" data-search="tata solod ателье волгоград рабоче-крестьянская улица, 30, 302 офис; 3 этаж, ворошиловский район, волгоград, 400074 +7 902 655-60-75 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">40</span>
+          <span class="city-tag">Волгоград</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Tata Solod</h3>
+        <p class="niche">Ателье</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79026556075">+7 902 655-60-75</a>
+          <button class="mini-btn" type="button" data-copy="+7 902 655-60-75" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://vk.ru/club212168269" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (3)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Сегодня c 08:00 до 17:00 по предварительному звонку</div>
+        <div class="info-sub">Рабоче-Крестьянская улица, 30, 302 офис; 3 этаж, Ворошиловский район, Волгоград, 400074</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Tata Solod">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Tata Solod">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/volgograd/firm/70000001060996940" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="sch-dvor-58" data-idx="41" data-name="Двор 58" data-city="Сочи" data-niche="Кофейня / Какао-бар" data-phone="+7 968 020-44-18" data-source="https://2gis.ru/sochi/firm/70000001112718835" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/sch-dvor-58/index.html" data-call-status="none" data-search="двор 58 кофейня / какао-бар сочи улица воровского, 58, 1 этаж, центральный м-н, центральный район, сочи, краснодарский край, 354000 +7 968 020-44-18 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">41</span>
+          <span class="city-tag">Сочи</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Двор 58</h3>
+        <p class="niche">Кофейня / Какао-бар</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79680204418">+7 968 020-44-18</a>
+          <button class="mini-btn" type="button" data-copy="+7 968 020-44-18" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/dvor58cacao" target="_blank" rel="noopener noreferrer">TG</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.7 (25)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 20:00</div>
+        <div class="info-sub">Улица Воровского, 58, 1 этаж, Центральный м-н, Центральный район, Сочи, Краснодарский край, 354000</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Двор 58">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Двор 58">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/sochi/firm/70000001112718835" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="sch-gortopavto" data-idx="42" data-name="Гортопавто" data-city="Сочи" data-niche="Автосервис" data-phone="+7 966 777-58-50" data-source="https://2gis.ru/sochi/firm/70000001075156158" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/sch-gortopavto/index.html" data-call-status="none" data-search="гортопавто автосервис сочи виноградный переулок, 8/1, донская м-н, центральный район, сочи, краснодарский край, 354068 +7 966 777-58-50 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">42</span>
+          <span class="city-tag">Сочи</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Гортопавто</h3>
+        <p class="niche">Автосервис</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79667775850">+7 966 777-58-50</a>
+          <button class="mini-btn" type="button" data-copy="+7 966 777-58-50" title="Скопировать телефон">Коп.</button>
+        </div>
+        
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (12)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">30 усл. / 30 с ценой</span>
+        </div>
+        <div class="info-sub">Сегодня c 09:00 до 18:00</div>
+        <div class="info-sub">Виноградный переулок, 8/1, Донская м-н, Центральный район, Сочи, Краснодарский край, 354068</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Гортопавто">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Гортопавто">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/sochi/firm/70000001075156158" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="sch-pink-flo" data-idx="43" data-name="Pink_flo" data-city="Сочи" data-niche="Цветочный магазин" data-phone="" data-source="https://2gis.ru/sochi/firm/70000001049977392" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/sch-pink-flo/index.html" data-call-status="none" data-search="pink_flo цветочный магазин сочи улица роз, 48, 1 этаж, центральный м-н, центральный район, сочи, краснодарский край, 354000  ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">43</span>
+          <span class="city-tag">Сочи</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Pink_flo</h3>
+        <p class="niche">Цветочный магазин</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:">—</a>
+          
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/cvety_pink_flo" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79881450589" target="_blank" rel="noopener noreferrer">WA</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (70)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 20:00</div>
+        <div class="info-sub">Улица Роз, 48, 1 этаж, Центральный м-н, Центральный район, Сочи, Краснодарский край, 354000</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Pink_flo">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Pink_flo">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/sochi/firm/70000001049977392" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="sch-plohie-parni" data-idx="44" data-name="Плохие Парни" data-city="Сочи" data-niche="Барбершоп" data-phone="+7 902 801-53-59" data-source="https://2gis.ru/sochi/firm/70000001119398614" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/sch-plohie-parni/index.html" data-call-status="none" data-search="плохие парни барбершоп сочи тоц мир, навагинская улица, 7, центральный м-н, центральный район, сочи, краснодарский край, 354000 +7 902 801-53-59 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">44</span>
+          <span class="city-tag">Сочи</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Плохие Парни</h3>
+        <p class="niche">Барбершоп</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79028015359">+7 902 801-53-59</a>
+          <button class="mini-btn" type="button" data-copy="+7 902 801-53-59" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/ploxiee_parni" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79028015359" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://n2838755.yclients.ru/" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 5 (15)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">10 усл. / 10 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 21:00</div>
+        <div class="info-sub">ТОЦ Мир, Навагинская улица, 7, Центральный м-н, Центральный район, Сочи, Краснодарский край, 354000</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Плохие Парни">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Плохие Парни">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/sochi/firm/70000001119398614" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="sch-stilnyy-hvostik" data-idx="45" data-name="Стильный Хвостик" data-city="Сочи" data-niche="Груминг / Зоосалон" data-phone="+7 988 282-51-55" data-source="https://2gis.ru/sochi/firm/70000001007029971" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/sch-stilnyy-hvostik/index.html" data-call-status="none" data-search="стильный хвостик груминг / зоосалон сочи транспортная улица, 5, 305 офис; 3 этаж, заречный м-н, центральный район, сочи, краснодарский край, 354000 +7 988 282-51-55 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">45</span>
+          <span class="city-tag">Сочи</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Стильный Хвостик</h3>
+        <p class="niche">Груминг / Зоосалон</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79882825155">+7 988 282-51-55</a>
+          <button class="mini-btn" type="button" data-copy="+7 988 282-51-55" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79882825155" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79882825155" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/zoosalon.sochi" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.4 (106)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 18:00 по предварительной записи</div>
+        <div class="info-sub">Транспортная улица, 5, 305 офис; 3 этаж, Заречный м-н, Центральный район, Сочи, Краснодарский край, 354000</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Стильный Хвостик">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Стильный Хвостик">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/sochi/firm/70000001007029971" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="yar-savoiardi" data-idx="46" data-name="SAVOIARDI" data-city="Ярославль" data-niche="Семейное кафе / Кофейня" data-phone="+7 (4852) 60-95-00" data-source="https://2gis.ru/yaroslavl/firm/70000001048219559" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/yar-savoiardi/index.html" data-call-status="none" data-search="savoiardi семейное кафе / кофейня ярославль большая фёдоровская улица, 75, красноперекопский район, ярославль, 150001 +7 (4852) 60-95-00 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">46</span>
+          <span class="city-tag">Ярославль</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>SAVOIARDI</h3>
+        <p class="niche">Семейное кафе / Кофейня</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+74852609500">+7 (4852) 60-95-00</a>
+          <button class="mini-btn" type="button" data-copy="+7 (4852) 60-95-00" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://vk.ru/savoiardi_cafe" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.8 (167)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 23:00</div>
+        <div class="info-sub">Большая Фёдоровская улица, 75, Красноперекопский район, Ярославль, 150001</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: SAVOIARDI">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для SAVOIARDI">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/yaroslavl/firm/70000001048219559" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="yar-gosti" data-idx="47" data-name="GOSTI" data-city="Ярославль" data-niche="Барбершоп" data-phone="+7-901-271-02-71" data-source="https://2gis.ru/yaroslavl/firm/70000001043379417" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/yar-gosti/index.html" data-call-status="none" data-search="gosti барбершоп ярославль депутатская улица, 6/1а, 2 этаж, кировский район, ярославль, 150000 +7-901-271-02-71 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">47</span>
+          <span class="city-tag">Ярославль</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>GOSTI</h3>
+        <p class="niche">Барбершоп</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79012710271">+7-901-271-02-71</a>
+          <button class="mini-btn" type="button" data-copy="+7-901-271-02-71" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://vk.ru/gosti.yaroslavl" target="_blank" rel="noopener noreferrer">VK</a><a class="pill" href="https://n265435.yclients.com/company/258488/personal/menu?o=" target="_blank" rel="noopener noreferrer">Запись</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.8 (97)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">11 усл. / 11 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 10:00 до 20:00</div>
+        <div class="info-sub">Депутатская улица, 6/1а, 2 этаж, Кировский район, Ярославль, 150000</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: GOSTI">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для GOSTI">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/yaroslavl/firm/70000001043379417" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="yar-detailing-center" data-idx="48" data-name="Детейлинг-центр" data-city="Ярославль" data-niche="Детейлинг" data-phone="+7-980-932-67-35" data-source="https://2gis.ru/yaroslavl/firm/70000001071842377" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/yar-detailing-center/index.html" data-call-status="none" data-search="детейлинг-центр детейлинг ярославль промышленная улица, 12/1, дзержинский район, ярославль, 150044 +7-980-932-67-35 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">48</span>
+          <span class="city-tag">Ярославль</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Детейлинг-центр</h3>
+        <p class="niche">Детейлинг</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+79809326735">+7-980-932-67-35</a>
+          <button class="mini-btn" type="button" data-copy="+7-980-932-67-35" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79657263309" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://vk.ru/detailing_center76" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (64)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">9 усл. / 9 с ценой</span>
+        </div>
+        <div class="info-sub">Пн — Сб: 09:00–18:00; Воскресенье: Выходной</div>
+        <div class="info-sub">Промышленная улица, 12/1, Дзержинский район, Ярославль, 150044</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Детейлинг-центр">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Детейлинг-центр">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/yaroslavl/firm/70000001071842377" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="yar-cvety-pod-arkoy" data-idx="49" data-name="Цветы под аркой" data-city="Ярославль" data-niche="Салон цветов" data-phone="+7 (4852) 51-51-51" data-source="https://2gis.ru/yaroslavl/firm/70000001035563743" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/yar-cvety-pod-arkoy/index.html" data-call-status="none" data-search="цветы под аркой салон цветов ярославль ленинградский проспект, 47, 4б м-н, дзержинский район, ярославль, 150052 +7 (4852) 51-51-51 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">49</span>
+          <span class="city-tag">Ярославль</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Цветы под аркой</h3>
+        <p class="niche">Салон цветов</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+74852515151">+7 (4852) 51-51-51</a>
+          <button class="mini-btn" type="button" data-copy="+7 (4852) 51-51-51" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://wa.me/79201006006" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/cvetypodarkoy" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.9 (123)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">без прайса</span>
+        </div>
+        <div class="info-sub">Круглосуточно</div>
+        <div class="info-sub">Ленинградский проспект, 47, 4Б м-н, Дзержинский район, Ярославль, 150052</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Цветы под аркой">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Цветы под аркой">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/yaroslavl/firm/70000001035563743" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+<article class="card is-pending" data-slug="yar-seryi-kot" data-idx="50" data-name="Серый кот" data-city="Ярославль" data-niche="Ветеринарная клиника" data-phone="+7 (4852) 68-15-52" data-source="https://2gis.ru/yaroslavl/firm/70000001031473079" data-demo-url="https://supercat20103akk-source.github.io/russia-demos-2/sites/yar-seryi-kot/index.html" data-call-status="none" data-search="серый кот ветеринарная клиника ярославль улица добрынина, 25, 4 офис, пятёрка м-н, ленинский район, ярославль, 150047 +7 (4852) 68-15-52 ">
+      <div class="card-top">
+        <div class="card-id-wrap">
+          <span class="idx tabular">50</span>
+          <span class="city-tag">Ярославль</span>
+        </div>
+        <span class="call-badge" data-badge>Не звонили</span>
+      </div>
+
+      <div class="card-head">
+        <h3>Серый кот</h3>
+        <p class="niche">Ветеринарная клиника</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row phone-row">
+          <a class="phone-link tabular" href="tel:+74852681552">+7 (4852) 68-15-52</a>
+          <button class="mini-btn" type="button" data-copy="+7 (4852) 68-15-52" title="Скопировать телефон">Коп.</button>
+        </div>
+        <div class="pills"><a class="pill" href="https://t.me/+79301141552" target="_blank" rel="noopener noreferrer">TG</a><a class="pill" href="https://wa.me/79301141552" target="_blank" rel="noopener noreferrer">WA</a><a class="pill" href="https://vk.ru/zoomacter" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <div class="info-meta">
+          <span class="tabular">Рейтинг 4.3 (34)</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span class="tabular">11 усл. / 9 с ценой</span>
+        </div>
+        <div class="info-sub">Ежедневно с 09:00 до 19:00 по предварительной записи</div>
+        <div class="info-sub">Улица Добрынина, 25, 4 офис, Пятёрка м-н, Ленинский район, Ярославль, 150047</div>
+      </div>
+
+      <div class="crm-panel">
+        <div class="crm-top">
+          <label class="call-check">
+            <input type="checkbox" class="cb-called" aria-label="Позвонили: Серый кот">
+            <span>Позвонили</span>
+          </label>
+          <span class="style-hint"></span>
+        </div>
+        <div class="status-group" role="group" aria-label="Статус звонка">
+          <button type="button" class="st-btn st-sent" data-set-status="sent"><span class="st-dot"></span>Отправили</button>
+          <button type="button" class="st-btn st-rejected" data-set-status="rejected"><span class="st-dot"></span>Не продали</button>
+          <button type="button" class="st-btn st-sold" data-set-status="sold"><span class="st-dot"></span>Продали</button>
+        </div>
+        <input type="text" class="note-input" placeholder="Заметка по звонку..." maxlength="240" aria-label="Заметка для Серый кот">
+      </div>
+
+      <div class="actions">
+        <span class="btn btn-disabled">Скоро</span>
+        
+        <a class="btn btn-ghost" href="https://2gis.ru/yaroslavl/firm/70000001031473079" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+    </article>
+      <div class="empty hidden" id="empty">По текущим фильтрам ничего не найдено.</div>
+    </section>
   </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'russia_demos_2_crm_v1';
+    const LABELS = { none: 'Не звонили', sent: 'Отправили', rejected: 'Не продали', sold: 'Продали' };
+    const cards = [...document.querySelectorAll('.card')];
+    const q = document.getElementById('q');
+    const city = document.getElementById('city');
+    const callFilter = document.getElementById('callFilter');
+    const shownLabel = document.getElementById('shown-label');
+    const emptyEl = document.getElementById('empty');
+    const toastEl = document.getElementById('toast');
+    const statBtns = [...document.querySelectorAll('[data-quick-filter]')];
+    let toastTimer;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function getEntry(slug) {
+      const e = state[slug];
+      if (!e || typeof e !== 'object') return { status: 'none', note: '', updatedAt: '' };
+      const st = ['none', 'sent', 'rejected', 'sold'].includes(e.status) ? e.status : 'none';
+      return { status: st, note: typeof e.note === 'string' ? e.note : '', updatedAt: e.updatedAt || '' };
+    }
+
+    function setEntry(slug, patch) {
+      const cur = getEntry(slug);
+      const next = { ...cur, ...patch, updatedAt: new Date().toISOString() };
+      if (next.status === 'none' && !next.note.trim()) {
+        delete state[slug];
+      } else {
+        state[slug] = next;
+      }
+      saveState();
+    }
+
+    function applyCard(el) {
+      const entry = getEntry(el.dataset.slug);
+      el.dataset.callStatus = entry.status;
+      el.querySelector('[data-badge]').textContent = LABELS[entry.status];
+      el.querySelector('.cb-called').checked = entry.status !== 'none';
+      const noteEl = el.querySelector('.note-input');
+      if (document.activeElement !== noteEl && noteEl.value !== entry.note) noteEl.value = entry.note;
+    }
+
+    function updateStats() {
+      const counts = { none: 0, sent: 0, rejected: 0, sold: 0 };
+      cards.forEach((el) => { counts[el.dataset.callStatus] = (counts[el.dataset.callStatus] || 0) + 1; });
+      const total = cards.length;
+      document.getElementById('cnt-total').textContent = total;
+      document.getElementById('cnt-none').textContent = counts.none;
+      document.getElementById('cnt-sent').textContent = counts.sent;
+      document.getElementById('cnt-rejected').textContent = counts.rejected;
+      document.getElementById('cnt-sold').textContent = counts.sold;
+      document.getElementById('prog-sold').style.width = ((counts.sold / total) * 100).toFixed(2) + '%';
+      document.getElementById('prog-sent').style.width = ((counts.sent / total) * 100).toFixed(2) + '%';
+      document.getElementById('prog-rejected').style.width = ((counts.rejected / total) * 100).toFixed(2) + '%';
+      statBtns.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.quickFilter === callFilter.value));
+    }
+
+    function filter() {
+      const term = q.value.trim().toLowerCase();
+      const c = city.value;
+      const cf = callFilter.value;
+      let shown = 0;
+      cards.forEach((el) => {
+        const st = el.dataset.callStatus;
+        const noteText = (el.querySelector('.note-input').value || '').toLowerCase();
+        const okTerm = !term || el.dataset.search.includes(term) || noteText.includes(term);
+        const okCity = !c || el.dataset.city === c;
+        const okCall = !cf || (cf === 'called' ? st !== 'none' : st === cf);
+        const show = okTerm && okCity && okCall;
+        el.classList.toggle('hidden', !show);
+        if (show) shown++;
+      });
+      emptyEl.classList.toggle('hidden', shown > 0);
+      shownLabel.textContent = 'Показано: ' + shown + ' из ' + cards.length + ' · Отметки сохраняются в этом браузере (для переноса — Экспорт/Импорт).';
+      updateStats();
+    }
+
+    cards.forEach((el) => {
+      const slug = el.dataset.slug;
+      applyCard(el);
+
+      el.querySelector('.cb-called').addEventListener('change', (ev) => {
+        const nextStatus = ev.target.checked ? 'sent' : 'none';
+        setEntry(slug, { status: nextStatus });
+        applyCard(el);
+        filter();
+      });
+
+      el.querySelectorAll('[data-set-status]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.setStatus;
+          const cur = getEntry(slug).status;
+          const next = cur === target ? 'none' : target;
+          setEntry(slug, { status: next });
+          applyCard(el);
+          filter();
+        });
+      });
+
+      let noteTimer;
+      el.querySelector('.note-input').addEventListener('input', (ev) => {
+        clearTimeout(noteTimer);
+        const val = ev.target.value;
+        noteTimer = setTimeout(() => { setEntry(slug, { note: val }); }, 180);
+      });
+
+      el.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('Скопировано: ' + (text.length > 36 ? text.slice(0, 36) + '...' : text));
+          } catch {
+            prompt('Скопируйте значение:', text);
+          }
+        });
+      });
+    });
+
+    statBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        callFilter.value = btn.dataset.quickFilter;
+        filter();
+      });
+    });
+
+    q.addEventListener('input', filter);
+    city.addEventListener('change', filter);
+    callFilter.addEventListener('change', filter);
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const escCsv = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const rows = [['№', 'Город', 'Название', 'Ниша', 'Телефон', 'Статус звонка', 'Заметка', 'Демо-сайт', '2ГИС'].map(escCsv).join(';')];
+      cards.forEach((el) => {
+        const e = getEntry(el.dataset.slug);
+        rows.push([
+          el.dataset.idx, el.dataset.city, el.dataset.name, el.dataset.niche, el.dataset.phone,
+          LABELS[e.status], e.note, el.dataset.demoUrl, el.dataset.source
+        ].map(escCsv).join(';'));
+      });
+      downloadFile('russia-50-2-calls.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+      showToast('CSV со статусами скачан');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      downloadFile('russia-50-2-status.json', JSON.stringify(state, null, 2), 'application/json;charset=utf-8');
+      showToast('Бэкап JSON скачан');
+    });
+
+    const importFile = document.getElementById('import-file');
+    document.getElementById('btn-import-json').addEventListener('click', () => importFile.click());
+    importFile.addEventListener('change', async (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad format');
+        state = data;
+        saveState();
+        cards.forEach(applyCard);
+        filter();
+        showToast('Отметки импортированы');
+      } catch {
+        showToast('Ошибка: неверный JSON файл');
+      } finally {
+        importFile.value = '';
+      }
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (!confirm('Сбросить все отметки и заметки в этом браузере?')) return;
+      state = {};
+      saveState();
+      cards.forEach(applyCard);
+      filter();
+      showToast('Все отметки сброшены');
+    });
+
+    filter();
+  </script>
 </body>
 </html>
