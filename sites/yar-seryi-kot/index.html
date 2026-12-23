@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Серый кот — Ветеринарная клиника в Ярославле</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="disclaimer-bar">
+    <div class="container disclaimer-bar__inner">
+      <span class="disclaimer-bar__dot" aria-hidden="true"></span>
+      <p>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Серый кот — наверх">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Серый кот</span>
+          <span class="brand__sub">Ветеринарная клиника · Ярославль</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навигация по странице">
+        <a href="#services">Прайс-лист</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <span class="live-pill live-pill--header" id="header-live-status" aria-live="polite">
+          <span class="live-pill__dot" aria-hidden="true"></span>
+          <span class="live-pill__text">09:00–19:00 МСК</span>
+        </span>
+        <a class="btn btn--teal btn--sm mono" href="tel:+74852681552">+7 (4852) 68-15-52</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__pattern" aria-hidden="true"></div>
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <div class="eyebrow">
+            <span class="eyebrow__badge mono">2ГИС · 4.3</span>
+            <span class="eyebrow__place">Ветеринарная клиника · Пятёрка м-н, Ярославль</span>
+          </div>
+
+          <h1 class="hero__title">Серый кот</h1>
+
+          <p class="hero__lead">
+            Ветеринарная клиника в Ленинском районе Ярославля: терапевтические приёмы, приём профильных специалистов и плановая хирургия по предварительной записи.
+          </p>
+
+          <div class="hero__meta-strip">
+            <div class="live-status-box" id="hero-live-status" aria-live="polite">
+              <span class="live-status-box__dot" aria-hidden="true"></span>
+              <span class="live-status-box__label" id="live-status-text">Ежедневно с 09:00 до 19:00</span>
+              <span class="live-status-box__clock mono" id="live-status-clock"></span>
+            </div>
+
+            <div class="hero__location">
+              <svg class="icon icon--teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>Улица Добрынина, 25, 4 офис, Пятёрка м-н, Ленинский район · Ориентир: Добрынина (350 м)</span>
+            </div>
+          </div>
+
+          <div class="hero__cta">
+            <a class="btn btn--teal" href="#services">
+              <span>Выбрать услуги</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn--slate" href="tel:+74852681552">Позвонить</a>
+            <a class="btn btn--outline" href="https://wa.me/79301141552" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn--outline" href="https://t.me/+79301141552" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="btn btn--outline" href="https://vk.ru/zoomacter" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Карточка клиники">
+          <div class="hero-card__header">
+            <span class="hero-card__kicker mono">КЛИНИКА · ЯРОСЛАВЛЬ</span>
+            <a class="hero-card__rating mono" href="https://2gis.ru/yaroslavl/firm/70000001031473079" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon--amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z" />
+              </svg>
+              <span>4.3 · 34 оценки</span>
+            </a>
+          </div>
+
+          <dl class="hero-card__specs">
+            <div class="spec-row">
+              <dt>Прайс-лист</dt>
+              <dd class="mono">11 позиций в прайсе</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Режим работы</dt>
+              <dd>Ежедневно с 09:00 до 19:00 по предварительной записи</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Ориентир</dt>
+              <dd>Добрынина (350 м)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Телефон</dt>
+              <dd class="spec-row__inline">
+                <a class="mono link-clean" href="tel:+74852681552">+7 (4852) 68-15-52</a>
+                <button
+                  type="button"
+                  class="copy-chip"
+                  data-copy="+7 (4852) 68-15-52"
+                  data-toast="Телефон скопирован"
+                  aria-label="Скопировать номер телефона">
+                  Копировать
+                </button>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="hero-card__footer">
+            <button
+              type="button"
+              class="btn btn--soft btn--full"
+              data-copy="Улица Добрынина, 25, 4 офис, Пятёрка м-н, Ленинский район, Ярославль, 150047"
+              data-toast="Адрес скопирован">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Скопировать адрес клиники</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-catalog" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono">КАТАЛОГ УСЛУГ И ТОВАРОВ</span>
+            <h2 class="section-title">Услуги и стоимость</h2>
+            <p class="section-subtitle">
+              Отметьте нужные позиции, чтобы подготовить список для предварительной записи по телефону или в мессенджерах.
+            </p>
+          </div>
+
+          <div class="catalog-controls">
+            <label class="search-box" for="service-search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="service-search"
+                type="search"
+                placeholder="Поиск по 11 позициям..."
+                autocomplete="off"
+                aria-label="Поиск по услугам">
+              <button type="button" class="search-box__clear" id="search-clear" hidden aria-label="Очистить поиск">
+                Сброс
+              </button>
+            </label>
+            <div class="catalog-count mono" id="catalog-count">Показано: 11 из 11</div>
+          </div>
+        </div>
+
+        <div class="services-grid" id="services-grid" role="list">
+          <!-- Rendered by app.js from verified clinic dataset -->
+        </div>
+
+        <div class="empty-state" id="services-empty" hidden>
+          <p class="empty-state__title">По вашему запросу ничего не найдено</p>
+          <p class="empty-state__text">Измените запрос или сбросьте фильтр, чтобы увидеть весь прайс-лист.</p>
+          <button type="button" class="btn btn--teal" id="reset-search-btn">Показать все 11 позиций</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-reviews" id="reviews">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <span class="section-kicker section-kicker--light mono">ОТЗЫВЫ ПОСЕТИТЕЛЕЙ · 2ГИС</span>
+            <h2 class="section-title section-title--light">Что отмечают владельцы питомцев</h2>
+            <p class="section-subtitle section-subtitle--light">
+              Пересказ реальных отзывов с карточки клиники в 2ГИС без выдуманных имён. Рейтинг <span class="mono">4.3</span> по <span class="mono">34</span> оценкам.
+            </p>
+          </div>
+          <a class="btn btn--outline-light" href="https://2gis.ru/yaroslavl/firm/70000001031473079" target="_blank" rel="noopener noreferrer">
+            <span>Открыть 2ГИС</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__index mono">01</span>
+              <h3 class="review-card__topic">Диагностика и лечение</h3>
+            </div>
+            <p class="review-card__text">
+              Владельцы животных благодарят врачей за быструю постановку диагноза, подробные объяснения схемы лечения и внимательное отношение на приёме.
+            </p>
+            <a class="review-card__source mono" href="https://2gis.ru/yaroslavl/firm/70000001031473079" target="_blank" rel="noopener noreferrer">
+              Источник: 2ГИС
+            </a>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__index mono">02</span>
+              <h3 class="review-card__topic">Помощь в сложных случаях</h3>
+            </div>
+            <p class="review-card__text">
+              Отмечают готовность специалистов задержаться после окончания рабочего дня ради тяжёлого пациента и бережную работу даже с тревожными питомцами.
+            </p>
+            <a class="review-card__source mono" href="https://2gis.ru/yaroslavl/firm/70000001031473079" target="_blank" rel="noopener noreferrer">
+              Источник: 2ГИС
+            </a>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__index mono">03</span>
+              <h3 class="review-card__topic">Хирургия и отношение</h3>
+            </div>
+            <p class="review-card__text">
+              Хвалят чистоту в клинике, вежливость персонала и успешное проведение плановых операций, включая кастрацию без осложнений.
+            </p>
+            <a class="review-card__source mono" href="https://2gis.ru/yaroslavl/firm/70000001031473079" target="_blank" rel="noopener noreferrer">
+              Источник: 2ГИС
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-contacts" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono">КОНТАКТЫ И ОПЛАТА</span>
+            <h2 class="section-title">Адрес и предварительная запись</h2>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-panel">
+            <div class="contact-block">
+              <span class="contact-label mono">АДРЕС КЛИНИКИ</span>
+              <p class="contact-value">Улица Добрынина, 25, 4 офис, Пятёрка м-н, Ленинский район, Ярославль, 150047</p>
+              <p class="contact-note">Ориентир: Добрынина (350 м)</p>
+              <div class="contact-actions">
+                <button
+                  type="button"
+                  class="btn btn--soft btn--sm"
+                  data-copy="Улица Добрынина, 25, 4 офис, Пятёрка м-н, Ленинский район, Ярославль, 150047"
+                  data-toast="Адрес скопирован">
+                  Скопировать адрес
+                </button>
+                <a class="btn btn--outline btn--sm" href="https://2gis.ru/yaroslavl/firm/70000001031473079" target="_blank" rel="noopener noreferrer">
+                  Карта 2ГИС
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-label mono">ГРАФИК РАБОТЫ</span>
+              <p class="contact-value">Ежедневно с 09:00 до 19:00 по предварительной записи</p>
+              <p class="contact-live mono" id="contact-live-status">Время работы: 09:00–19:00 (МСК)</p>
+            </div>
+          </div>
+
+          <div class="contact-panel">
+            <div class="contact-block">
+              <span class="contact-label mono">ТЕЛЕФОН И МЕССЕНДЖЕРЫ</span>
+              <div class="phone-row">
+                <a class="contact-phone mono" href="tel:+74852681552">+7 (4852) 68-15-52</a>
+                <button
+                  type="button"
+                  class="copy-chip"
+                  data-copy="+7 (4852) 68-15-52"
+                  data-toast="Телефон скопирован">
+                  Копировать
+                </button>
+              </div>
+              <div class="contact-actions">
+                <a class="btn btn--teal btn--sm" href="tel:+74852681552">Позвонить</a>
+                <a class="btn btn--outline btn--sm" href="https://wa.me/79301141552" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="btn btn--outline btn--sm" href="https://t.me/+79301141552" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a class="btn btn--outline btn--sm" href="https://vk.ru/zoomacter" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+              </div>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-label mono">СПОСОБЫ ОПЛАТЫ</span>
+              <ul class="payment-list" aria-label="Способы оплаты">
+                <li>Оплата картой</li>
+                <li>Наличный расчёт</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__info">
+        <span class="brand__name">Серый кот</span>
+        <span class="site-footer__meta">Ярославль · Улица Добрынина, 25, 4 офис</span>
+      </div>
+      <p class="site-footer__disclaimer">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a class="site-footer__source mono" href="https://2gis.ru/yaroslavl/firm/70000001031473079" target="_blank" rel="noopener noreferrer">
+        Данные: 2ГИС
+      </a>
+    </div>
+  </footer>
+
+  <!-- Sticky Multi-Select Bar: Подготовить запись -->
+  <div class="request-bar" id="request-bar" hidden aria-live="polite">
+    <div class="container request-bar__inner">
+      <div class="request-bar__summary">
+        <div class="request-bar__headline">
+          <span class="request-bar__title">Подготовить запись</span>
+          <span class="request-bar__badge mono" id="request-count">0 позиций</span>
+          <span class="request-bar__total mono" id="request-total">0 ₽</span>
+        </div>
+        <p class="request-bar__list" id="request-preview">Выберите позиции из прайса</p>
+      </div>
+
+      <div class="request-bar__actions">
+        <button type="button" class="btn btn--soft btn--sm" id="copy-request-btn">
+          Скопировать список
+        </button>
+        <a
+          class="btn btn--teal btn--sm"
+          id="whatsapp-request-link"
+          href="https://wa.me/79301141552"
+          target="_blank"
+          rel="noopener noreferrer">
+          WhatsApp
+        </a>
+        <a
+          class="btn btn--slate btn--sm"
+          id="telegram-request-link"
+          href="https://t.me/+79301141552"
+          target="_blank"
+          rel="noopener noreferrer">
+          Telegram
+        </a>
+        <a
+          class="btn btn--outline btn--sm"
+          id="vk-request-link"
+          href="https://vk.ru/zoomacter"
+          target="_blank"
+          rel="noopener noreferrer">
+          ВКонтакте
+        </a>
+        <a
+          class="btn btn--outline btn--sm"
+          id="phone-request-link"
+          href="tel:+74852681552">
+          Позвонить
+        </a>
+        <button type="button" class="btn btn--ghost btn--sm" id="clear-request-btn" aria-label="Сбросить выбранные позиции">
+          Сбросить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
