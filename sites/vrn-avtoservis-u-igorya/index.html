@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Автосервис у Игоря — Воронеж, Улица 9 Января, 260</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Демо-плашка -->
+  <div class="demo-banner" role="note">
+    <div class="container demo-banner__inner">
+      <span class="demo-banner__dot" aria-hidden="true"></span>
+      <span>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</span>
+    </div>
+  </div>
+
+  <!-- Навигация -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Автосервис у Игоря — наверх">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Автосервис у Игоря</span>
+          <span class="brand__sub">Воронеж · 9 Января, 260</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--amber btn--sm" href="tel:+79803459000">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+7 (980) 345-90-00</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Тёмный гаражный Hero -->
+    <section class="hero">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="container hero__layout">
+        <div class="hero__content reveal">
+          <div class="hero__eyebrow">
+            <span class="eyebrow-tag">Автосервис · Воронеж</span>
+            <span class="eyebrow-rating">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>4.9 · 51 оценка</span>
+            </span>
+          </div>
+
+          <h1 class="hero__title">Автосервис у Игоря</h1>
+
+          <p class="hero__lead">
+            Диагностика, ремонт двигателей, коробок передач и ходовой части в Воронеже.
+          </p>
+
+          <div class="hero__address-row">
+            <div class="address-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Улица 9 Января, 260</span>
+            </div>
+            <button
+              type="button"
+              class="btn-copy"
+              data-copy="Воронеж, Улица 9 Января, 260"
+              data-toast="Адрес скопирован"
+              aria-label="Скопировать адрес"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Копировать</span>
+            </button>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--amber btn--lg" href="tel:+79803459000">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Позвонить</span>
+            </a>
+
+            <a class="btn btn--steel btn--lg" href="#services">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+              <span>Рассчитать визит</span>
+            </a>
+
+            <a class="btn btn--ghost btn--lg" href="https://wa.me/79803459000" target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp</span>
+            </a>
+
+            <a class="btn btn--ghost btn--lg" href="https://t.me/+79803459000" target="_blank" rel="noopener noreferrer">
+              <span>Telegram</span>
+            </a>
+          </div>
+
+          <!-- 7 тегов похвалы -->
+          <div class="praise-block">
+            <span class="praise-block__label">За что отмечают клиенты в 2ГИС</span>
+            <ul class="praise-list" aria-label="Отметки клиентов">
+              <li class="praise-chip">Отличный сервис</li>
+              <li class="praise-chip">Адекватные цены</li>
+              <li class="praise-chip">Сделали качественно</li>
+              <li class="praise-chip">Сделали быстро</li>
+              <li class="praise-chip">Быстро и качественно</li>
+              <li class="praise-chip">Отличный автосервис</li>
+              <li class="praise-chip">Квалифицированный персонал</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Спецификация мастерской (реальные данные) -->
+        <aside class="spec-panel reveal" aria-label="Параметры автосервиса">
+          <div class="spec-panel__header">
+            <span class="spec-panel__badge">СПРАВКА 2ГИС</span>
+            <svg class="spec-panel__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+
+          <dl class="spec-grid">
+            <div class="spec-cell">
+              <dt>Рейтинг</dt>
+              <dd class="mono-num">4.9 · 51 оценка</dd>
+            </div>
+            <div class="spec-cell">
+              <dt>Прайс-лист</dt>
+              <dd class="mono-num">12 услуг</dd>
+            </div>
+            <div class="spec-cell spec-cell--wide">
+              <dt>Режим работы</dt>
+              <dd>Сегодня c 09:00 до 18:00</dd>
+            </div>
+            <div class="spec-cell spec-cell--wide">
+              <dt>Ориентир</dt>
+              <dd>Остановка Колледж (450 м)</dd>
+            </div>
+            <div class="spec-cell spec-cell--wide">
+              <dt>Оплата</dt>
+              <dd>Оплата картой, наличный расчёт, оплата через банк, перевод с карты</dd>
+            </div>
+          </dl>
+
+          <div class="spec-panel__footer">
+            <a class="spec-source-link" href="https://2gis.ru/voronezh/firm/70000001077786276" target="_blank" rel="noopener noreferrer">
+              <span>Профиль в 2ГИС</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Светлая бетонная секция: каталог услуг + калькулятор визита -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Прайс-лист и чек-лист</span>
+            <h2 class="section-title">Услуги и расчёт визита</h2>
+          </div>
+          <p class="section-note">
+            Отметьте нужные работы, чтобы сразу посчитать ориентировочную сумму визита и связаться с мастером.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar reveal">
+          <div class="filter-tabs" role="tablist" aria-label="Категории услуг">
+            <button type="button" class="filter-tab is-active" data-category="all" role="tab" aria-selected="true">
+              Все (12)
+            </button>
+            <button type="button" class="filter-tab" data-category="diagnostics" role="tab" aria-selected="false">
+              Диагностика
+            </button>
+            <button type="button" class="filter-tab" data-category="powertrain" role="tab" aria-selected="false">
+              Двигатель и КПП
+            </button>
+            <button type="button" class="filter-tab" data-category="body" role="tab" aria-selected="false">
+              Кузов и прочее
+            </button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-box__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              id="service-search"
+              class="search-box__input"
+              type="search"
+              placeholder="Поиск услуги..."
+              aria-label="Поиск по услугам"
+            >
+            <button id="search-clear" class="search-box__clear" type="button" hidden aria-label="Очистить поиск">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="checklist-meta reveal">
+          <span>Режим «Рассчитать визит»: нажмите на карточку для добавления в расчёт</span>
+          <button id="reset-selection" class="btn-link" type="button" hidden>Сбросить выбранное</button>
+        </div>
+
+        <div id="services-grid" class="services-grid">
+          <article class="service-card reveal" data-category="diagnostics" data-name="Диагностика ходовой" data-price="500" data-price-label="500 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Диагностика ходовой">
+              <span class="service-card__top">
+                <span class="service-card__cat">Диагностика</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Диагностика ходовой</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">500 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="diagnostics" data-name="Компьютерная диагностика" data-price="1000" data-price-label="1 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Компьютерная диагностика">
+              <span class="service-card__top">
+                <span class="service-card__cat">Диагностика</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Компьютерная диагностика</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">1 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="diagnostics" data-name="Диагностика эндоскопом" data-price="1000" data-price-label="1 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Диагностика эндоскопом">
+              <span class="service-card__top">
+                <span class="service-card__cat">Диагностика</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Диагностика эндоскопом</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">1 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="body" data-name="Изготовление медных тормозных трубок" data-price="500" data-price-label="от 500 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Изготовление медных тормозных трубок">
+              <span class="service-card__top">
+                <span class="service-card__cat">Кузов и прочее</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Изготовление медных тормозных трубок</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">от 500 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="body" data-name="Заправка автокондиционеров" data-price="2000" data-price-label="от 2 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Заправка автокондиционеров">
+              <span class="service-card__top">
+                <span class="service-card__cat">Кузов и прочее</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Заправка автокондиционеров</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">от 2 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="diagnostics" data-name="Услуги автодиагноста" data-price="1000" data-price-label="от 1 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Услуги автодиагноста">
+              <span class="service-card__top">
+                <span class="service-card__cat">Диагностика</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Услуги автодиагноста</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">от 1 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="powertrain" data-name="Ремонт дизельных двигателей" data-price="1000" data-price-label="от 1 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Ремонт дизельных двигателей">
+              <span class="service-card__top">
+                <span class="service-card__cat">Двигатель и КПП</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Ремонт дизельных двигателей</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">от 1 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="body" data-name="Малярные работы" data-price="5000" data-price-label="от 5 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Малярные работы">
+              <span class="service-card__top">
+                <span class="service-card__cat">Кузов и прочее</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Малярные работы</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">от 5 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="powertrain" data-name="Капитальный ремонт двигателей" data-price="10000" data-price-label="от 10 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Капитальный ремонт двигателей">
+              <span class="service-card__top">
+                <span class="service-card__cat">Двигатель и КПП</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Капитальный ремонт двигателей</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">от 10 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="powertrain" data-name="Ремонт МКПП" data-price="15000" data-price-label="от 15 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Ремонт МКПП">
+              <span class="service-card__top">
+                <span class="service-card__cat">Двигатель и КПП</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Ремонт МКПП</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">от 15 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="powertrain" data-name="Ремонт АКПП" data-price="30000" data-price-label="от 30 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Ремонт АКПП">
+              <span class="service-card__top">
+                <span class="service-card__cat">Двигатель и КПП</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Ремонт АКПП</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">от 30 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+
+          <article class="service-card reveal" data-category="powertrain" data-name="Ремонт вариатора" data-price="30000" data-price-label="от 30 000 ₽">
+            <label class="service-card__label">
+              <input class="service-card__checkbox" type="checkbox" value="Ремонт вариатора">
+              <span class="service-card__top">
+                <span class="service-card__cat">Двигатель и КПП</span>
+                <span class="service-card__check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </span>
+              <h3 class="service-card__name">Ремонт вариатора</h3>
+              <span class="service-card__bottom">
+                <span class="service-card__price mono-num">от 30 000 ₽</span>
+                <span class="service-card__cta">В расчёт</span>
+              </span>
+            </label>
+          </article>
+        </div>
+
+        <div id="services-empty" class="services-empty" hidden>
+          <p>По вашему запросу услуги не найдены.</p>
+          <button id="reset-filters" class="btn btn--steel btn--sm" type="button">Показать все 12 услуг</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция отзывов -->
+    <section id="reviews" class="reviews-section">
+      <div class="container">
+        <div class="section-head section-head--dark reveal">
+          <div>
+            <span class="section-kicker section-kicker--amber">Отзывы клиентов · 2ГИС</span>
+            <h2 class="section-title section-title--light">Опыт автовладельцев</h2>
+          </div>
+          <div class="reviews-summary">
+            <span class="reviews-summary__score mono-num">4.9 · 51 оценка</span>
+            <a class="reviews-summary__link" href="https://2gis.ru/voronezh/firm/70000001077786276" target="_blank" rel="noopener noreferrer">
+              Источник: 2ГИС
+            </a>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-card__head">
+              <span class="review-card__topic">Замена масла и диагностика</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <p class="review-card__text">
+              Автовладелец обращался для замены масла и диагностики подвески: работу выполнили быстро и качественно, без навязывания лишних услуг, по адекватным ценам.
+            </p>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-card__head">
+              <span class="review-card__topic">Капитальный ремонт двигателя</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <p class="review-card__text">
+              Клиент отметил качественный капитальный ремонт двигателя на автомобиле Skoda Octavia после появления масляного дыма, что помогло избежать покупки новой машины.
+            </p>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-card__head">
+              <span class="review-card__topic">Шиномонтаж и тормоза</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <p class="review-card__text">
+              Посетители благодарят мастеров за бережный шиномонтаж без повреждения дисков и устранение биения тормозов после замены передних дисков.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="contacts-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Воронеж</span>
+            <h2 class="section-title">Контакты и режим работы</h2>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card reveal">
+            <span class="contact-card__label">Адрес</span>
+            <p class="contact-card__value">Улица 9 Января, 260</p>
+            <p class="contact-card__meta">Остановка Колледж (450 м)</p>
+            <div class="contact-card__actions">
+              <button
+                type="button"
+                class="btn btn--outline-dark btn--sm"
+                data-copy="Воронеж, Улица 9 Января, 260"
+                data-toast="Адрес скопирован"
+              >
+                Скопировать адрес
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-card reveal">
+            <span class="contact-card__label">Телефон и мессенджеры</span>
+            <p class="contact-card__value mono-num">
+              <a href="tel:+79803459000">+7 (980) 345-90-00</a>
+            </p>
+            <p class="contact-card__meta">Сегодня c 09:00 до 18:00</p>
+            <div class="contact-card__actions">
+              <a class="btn btn--amber btn--sm" href="tel:+79803459000">Позвонить</a>
+              <button
+                type="button"
+                class="btn btn--outline-dark btn--sm"
+                data-copy="+79803459000"
+                data-toast="Телефон скопирован"
+              >
+                Копировать номер
+              </button>
+              <a class="btn btn--outline-dark btn--sm" href="https://wa.me/79803459000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="btn btn--outline-dark btn--sm" href="https://t.me/+79803459000" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+          </div>
+
+          <div class="contact-card reveal">
+            <span class="contact-card__label">Способы оплаты и источник</span>
+            <p class="contact-card__value contact-card__value--sm">
+              Оплата картой, наличный расчёт, оплата через банк, перевод с карты
+            </p>
+            <p class="contact-card__meta">
+              Данные взяты из открытой карточки организации в 2ГИС.
+            </p>
+            <div class="contact-card__actions">
+              <a class="btn btn--outline-dark btn--sm" href="https://2gis.ru/voronezh/firm/70000001077786276" target="_blank" rel="noopener noreferrer">
+                Открыть в 2ГИС
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__info">
+        <strong>Автосервис у Игоря</strong>
+        <span>Воронеж, Улица 9 Января, 260 · Сегодня c 09:00 до 18:00</span>
+      </div>
+      <div class="site-footer__links">
+        <a href="tel:+79803459000">+7 (980) 345-90-00</a>
+        <a href="https://wa.me/79803459000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://t.me/+79803459000" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://2gis.ru/voronezh/firm/70000001077786276" target="_blank" rel="noopener noreferrer">2ГИС</a>
+      </div>
+      <p class="site-footer__disclaimer">
+        Демо-концепт, не официальный сайт. Удалим по первой просьбе.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Sticky bottom bar калькулятора визита -->
+  <div id="visit-bar" class="visit-bar" hidden aria-live="polite">
+    <div class="container visit-bar__inner">
+      <div class="visit-bar__summary">
+        <span class="visit-bar__label">Выбрано услуг: <strong id="visit-count" class="mono-num">0</strong></span>
+        <span class="visit-bar__total">Итого: <strong id="visit-total" class="mono-num">от 0 ₽</strong></span>
+      </div>
+      <div class="visit-bar__actions">
+        <button id="visit-copy" class="btn btn--steel btn--sm" type="button">
+          Скопировать список
+        </button>
+        <a class="btn btn--amber btn--sm" href="tel:+79803459000">Позвонить</a>
+        <a class="btn btn--ghost btn--sm" href="https://wa.me/79803459000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn--ghost btn--sm" href="https://t.me/+79803459000" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast уведомление -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

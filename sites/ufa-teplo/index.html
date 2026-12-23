@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Тепло — кофейня в Уфе</title>
+  <meta name="description" content="Кофейня «Тепло» в Уфе: Улица Карла Маркса, 20, Александровский пассаж. Ежедневно с 08:00 до 22:00. Демо-концепт по данным 2ГИС.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Уведомление о демо-концепте">
+    <div class="container demo-bar__inner">
+      <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a class="demo-bar__link" href="https://2gis.ru/ufa/firm/70000001118655819" target="_blank" rel="noopener noreferrer">
+        <span>Карточка в 2ГИС</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Тепло — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="#F2ECE2" stroke="#E0D6C8" stroke-width="1.4"/>
+            <path d="M11 16.5H23V20.5C23 23.8137 20.3137 26.5 17 26.5C13.6863 26.5 11 23.8137 11 20.5V16.5Z" stroke="#2B211A" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M23 18H24.6C25.9255 18 27 19.0745 27 20.4C27 21.7255 25.9255 22.8 24.6 22.8H23" stroke="#2B211A" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M14.2 12.8C14.2 11.4 15.6 10.8 15.6 9.3" stroke="#B85A3A" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M19.2 12.8C19.2 11.4 20.6 10.8 20.6 9.3" stroke="#B85A3A" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Тепло</span>
+          <span class="brand-sub">Кофейня · Уфа</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#praise">За что хвалят</a>
+        <a href="#scenarios">Сценарий визита</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79961039095" class="btn btn-primary btn-sm tabular header-call">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>+7 996 103-90-95</span>
+        </a>
+
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#praise">За что хвалят</a>
+        <a href="#scenarios">Сценарий визита</a>
+        <a href="#reviews">Отзывы гостей</a>
+        <a href="#contacts">Контакты и оплата</a>
+        <a href="tel:+79961039095" class="btn btn-primary btn-full tabular">+7 996 103-90-95</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + REAL-DATA BENTO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-row">
+            <span class="live-pill" id="liveStatusPill" aria-live="polite">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="liveStatusText">Ежедневно с 08:00 до 22:00</span>
+            </span>
+            <span class="location-pill">Уфа · Александровский пассаж</span>
+          </div>
+
+          <h1 class="hero-title">
+            Кофейня <em>«Тепло»</em> на Карла Маркса
+          </h1>
+
+          <p class="hero-lead">
+            Уютная кофейня в Александровском пассаже с мягким зонированным светом, удобными креслами, завтраками и авторским кофе — каждый день с утра и до вечера.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="tel:+79961039095" class="btn btn-primary tabular">
+              Позвонить +7 996 103-90-95
+            </a>
+            <a href="#scenarios" class="btn btn-outline">Выбрать сценарий визита</a>
+            <button type="button" class="btn btn-ghost copy-btn" data-copy="Уфа, Улица Карла Маркса, 20" data-toast="Адрес скопирован в буфер">
+              Скопировать адрес
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-bento reveal" aria-label="Ключевые факты о кофейне">
+          <div class="bento-card bento-card--rating">
+            <div class="bento-eyebrow">Рейтинг в 2ГИС</div>
+            <div class="bento-rating-row">
+              <span class="bento-big tabular">4.9</span>
+              <div class="bento-stars" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="bento-caption tabular">4.9 · 29 оценок гостей</p>
+            <svg class="bento-ornament" width="84" height="84" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+              <circle cx="42" cy="42" r="34" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 5"/>
+              <path d="M27 39H51V46C51 52.6274 45.6274 58 39 58C32.3726 58 27 52.6274 27 46V39Z" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.6"/>
+              <path d="M51 42H54C56.7614 42 59 44.2386 59 47C59 49.7614 56.7614 52 54 52H51" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.6"/>
+            </svg>
+          </div>
+
+          <div class="bento-card bento-card--hours">
+            <div class="bento-eyebrow">Режим работы</div>
+            <div class="bento-value tabular">Ежедневно с 08:00 до 22:00</div>
+            <p class="bento-caption" id="ufaTimeNote">Время в Уфе (UTC+5)</p>
+          </div>
+
+          <div class="bento-card bento-card--place">
+            <div class="bento-eyebrow">Локация</div>
+            <div class="bento-value">Александровский пассаж</div>
+            <p class="bento-caption">Улица Карла Маркса, 20 · Уфа</p>
+          </div>
+
+          <div class="bento-card bento-card--highlights">
+            <div class="bento-eyebrow">Из отзывов гостей</div>
+            <p class="bento-quote">
+              Японский омлет, блинчики, сырники, раф «Вишнёвая панакота», розетки под столами и мягкий зонированный свет.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7 PRAISE TAGS STRIP -->
+    <section class="praise-section" id="praise">
+      <div class="container">
+        <div class="praise-wrap reveal">
+          <div class="praise-header">
+            <span class="section-kicker">Акценты из 2ГИС</span>
+            <h2 class="praise-title">Что гости отмечают чаще всего</h2>
+          </div>
+          <ul class="praise-strip" aria-label="Темы похвалы из отзывов">
+            <li class="praise-tag">Кофе</li>
+            <li class="praise-tag">Персонал</li>
+            <li class="praise-tag">Сервис</li>
+            <li class="praise-tag">Чай</li>
+            <li class="praise-tag">Завтрак</li>
+            <li class="praise-tag">Еда</li>
+            <li class="praise-tag">Подача</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SCENARIO SWITCHER -->
+    <section class="section scenarios-section" id="scenarios">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Сценарий визита</span>
+            <h2 class="section-title">Как провести время в «Тепле»</h2>
+          </div>
+          <p class="section-subtitle">
+            Выберите подходящий формат по реальным отзывам гостей — без выдуманного прайса, только точные ориентиры по залу, адресу и оплате.
+          </p>
+        </div>
+
+        <div class="scenario-shell reveal">
+          <div class="scenario-tabs" role="tablist" aria-label="Сценарий визита">
+            <button
+              type="button"
+              class="scenario-tab is-active"
+              role="tab"
+              id="tab-breakfast"
+              aria-selected="true"
+              aria-controls="scenarioPanel"
+              data-scenario="breakfast"
+            >
+              <span class="tab-index tabular">01</span>
+              <span class="tab-label">Завтрак и кофе</span>
+            </button>
+            <button
+              type="button"
+              class="scenario-tab"
+              role="tab"
+              id="tab-work"
+              aria-selected="false"
+              aria-controls="scenarioPanel"
+              data-scenario="work"
+            >
+              <span class="tab-index tabular">02</span>
+              <span class="tab-label">Поработать за столом</span>
+            </button>
+            <button
+              type="button"
+              class="scenario-tab"
+              role="tab"
+              id="tab-friends"
+              aria-selected="false"
+              aria-controls="scenarioPanel"
+              data-scenario="friends"
+            >
+              <span class="tab-index tabular">03</span>
+              <span class="tab-label">Встреча с друзьями</span>
+            </button>
+          </div>
+
+          <div class="scenario-panel" id="scenarioPanel" role="tabpanel" aria-labelledby="tab-breakfast">
+            <div class="scenario-main">
+              <span class="scenario-badge" id="scenarioBadge">Утренний и дневной формат</span>
+              <h3 class="scenario-heading" id="scenarioHeading">Завтрак и авторский кофе с красивой подачей</h3>
+              <p class="scenario-desc" id="scenarioDesc">
+                По отзывам гостей, здесь выбирают японский омлет, блинчики, сырники и раф «Вишнёвая панакота», отмечая вкусную еду и красивую подачу блюд.
+              </p>
+
+              <ul class="scenario-facts" id="scenarioFacts">
+                <li>Японский омлет, блинчики и сырники на завтрак</li>
+                <li>Раф «Вишнёвая панакота», кофе и чай</li>
+                <li>Красивая подача и внимательное обслуживание</li>
+              </ul>
+
+              <p class="scenario-note">
+                Актуальные цены и наличие позиций уточняйте на месте или по телефону кофейни.
+              </p>
+            </div>
+
+            <div class="scenario-meta-card">
+              <div class="meta-block">
+                <span class="meta-label">Адрес и ориентир</span>
+                <strong class="meta-value">Улица Карла Маркса, 20</strong>
+                <span class="meta-sub">Александровский пассаж · Уфа</span>
+              </div>
+
+              <div class="meta-block">
+                <span class="meta-label">График</span>
+                <strong class="meta-value tabular">Ежедневно с 08:00 до 22:00</strong>
+                <span class="meta-sub tabular" id="scenarioLiveHint">Открыто ежедневно без выходных</span>
+              </div>
+
+              <div class="meta-block">
+                <span class="meta-label">Способы оплаты</span>
+                <p class="meta-payment">
+                  Оплата картой, Наличный расчёт, Оплата через банк, Оплата эл.кошельком, Оплата по QR-коду
+                </p>
+              </div>
+
+              <div class="meta-actions">
+                <a href="tel:+79961039095" class="btn btn-primary btn-full tabular">
+                  Позвонить +7 996 103-90-95
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-full copy-btn"
+                  data-copy="Улица Карла Маркса, 20, Александровский пассаж, Уфа"
+                  data-toast="Адрес скопирован"
+                >
+                  Скопировать адрес
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 VERBATIM REVIEWS -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Отзывы из 2ГИС</span>
+            <h2 class="section-title">Впечатления гостей</h2>
+          </div>
+          <a class="text-link tabular" href="https://2gis.ru/ufa/firm/70000001118655819" target="_blank" rel="noopener noreferrer">
+            <span>Смотреть 29 оценок (4.9) в 2ГИС</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-topic">Завтраки и кофе</span>
+              <span class="review-source">2ГИС</span>
+            </div>
+            <p class="review-text">
+              Гости отмечают классный интерьер, внимательное обслуживание, вкусные завтраки (японский омлет, блинчики, сырники) и раф «Вишнёвая панакота».
+            </p>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-topic">Атмосфера и детали</span>
+              <span class="review-source">2ГИС</span>
+            </div>
+            <p class="review-text">
+              Посетителям нравится уютная атмосфера с мягким зонированным светом, удобными креслами, розетками под столами и красивой подачей блюд.
+            </p>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-topic">Сервис</span>
+              <span class="review-source">2ГИС</span>
+            </div>
+            <p class="review-text">
+              Гости положительно оценивают клиентоориентированность персонала — при небольшой задержке горячего блюда угостили чаем с десертом.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section contacts-section" id="contacts">
+      <div class="container">
+        <div class="contacts-layout reveal">
+          <div class="contacts-lead-card">
+            <span class="section-kicker section-kicker--light">Как найти и связаться</span>
+            <h2 class="contacts-title">Ждём вас в «Тепле»</h2>
+            <p class="contacts-desc">
+              Уфа, Улица Карла Маркса, 20 — ориентир «Александровский пассаж». Уточнить детали по столикам и меню можно по телефону.
+            </p>
+
+            <div class="contacts-cta">
+              <a href="tel:+79961039095" class="btn btn-terracotta tabular">
+                Позвонить +7 996 103-90-95
+              </a>
+              <button
+                type="button"
+                class="btn btn-ghost-light copy-btn tabular"
+                data-copy="+7 996 103-90-95"
+                data-toast="Телефон скопирован"
+              >
+                Скопировать номер
+              </button>
+            </div>
+          </div>
+
+          <div class="contacts-details">
+            <div class="detail-card">
+              <span class="detail-label">Адрес</span>
+              <strong class="detail-value">Улица Карла Маркса, 20</strong>
+              <span class="detail-sub">Александровский пассаж · г. Уфа</span>
+              <button
+                type="button"
+                class="inline-copy copy-btn"
+                data-copy="Уфа, Улица Карла Маркса, 20"
+                data-toast="Адрес скопирован"
+              >
+                Скопировать адрес
+              </button>
+            </div>
+
+            <div class="detail-card">
+              <span class="detail-label">Режим работы</span>
+              <strong class="detail-value tabular">Ежедневно с 08:00 до 22:00</strong>
+              <span class="detail-sub" id="contactsLiveState">Без выходных · время Уфы (UTC+5)</span>
+            </div>
+
+            <div class="detail-card">
+              <span class="detail-label">Телефон</span>
+              <a href="tel:+79961039095" class="detail-link tabular">+7 996 103-90-95</a>
+              <span class="detail-sub">Прямой звонок в кофейню</span>
+            </div>
+
+            <div class="detail-card detail-card--wide">
+              <span class="detail-label">Способы оплаты</span>
+              <p class="detail-payment">
+                Оплата картой, Наличный расчёт, Оплата через банк, Оплата эл.кошельком, Оплата по QR-коду
+              </p>
+              <a class="text-link detail-source" href="https://2gis.ru/ufa/firm/70000001118655819" target="_blank" rel="noopener noreferrer">
+                <span>Открыть страницу кофейни в 2ГИС</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Кофейня «Тепло»</strong>
+        <span>Уфа, Улица Карла Маркса, 20 (Александровский пассаж)</span>
+      </div>
+      <div class="footer-meta">
+        <span>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</span>
+        <a href="https://2gis.ru/ufa/firm/70000001118655819" target="_blank" rel="noopener noreferrer">Источник данных: 2ГИС</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
