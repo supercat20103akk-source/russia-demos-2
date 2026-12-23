@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Гортопавто — Автосервис, Сочи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    <div class="container demo-banner__inner">
+      <span class="demo-banner__dot" aria-hidden="true"></span>
+      <span>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Гортопавто — наверх">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M4 17h16"/>
+            <path d="M6 17l2.2-6.5h7.6L18 17"/>
+            <path d="M9 10.5L10.5 6h3L15 10.5"/>
+            <circle cx="8" cy="17" r="1.5"/>
+            <circle cx="16" cy="17" r="1.5"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Гортопавто</span>
+          <span class="brand__sub">Автосервис · Сочи</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навигация по разделам">
+        <a href="#services">Услуги</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--crimson btn--sm" href="tel:+79667775850">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span class="mono-num">+7 966 777-58-50</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <div class="hero__badges">
+            <span class="niche-badge">Автосервис · Сочи · м-н Донская</span>
+            <span class="hours-pill">
+              <span class="hours-pill__dot" aria-hidden="true"></span>
+              <span>Сегодня c 09:00 до 18:00</span>
+            </span>
+          </div>
+
+          <h1 class="hero__title">Гортопавто</h1>
+
+          <p class="hero__lead">
+            Автосервис в Центральном районе Сочи. Компьютерная и слесарная диагностика, замена масел и ГРМ, автостёкла, полировка фар и кузова, детейлинг и шумоизоляция.
+          </p>
+
+          <div class="hero__location">
+            <div class="location-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Виноградный переулок, 8/1, Донская м-н, Центральный район, Сочи</span>
+            </div>
+            <button
+              type="button"
+              class="btn-copy"
+              data-copy="Виноградный переулок, 8/1, Донская м-н, Центральный район, Сочи, Краснодарский край, 354068"
+              data-toast="Адрес скопирован"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Копировать адрес</span>
+            </button>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--crimson btn--lg" href="tel:+79667775850">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Позвонить</span>
+            </a>
+            <a class="btn btn--graphite btn--lg" href="#services">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+              <span>Собрать заявку</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://2gis.ru/sochi/firm/70000001075156158" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              <span>Открыть в 2ГИС</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Сводка сервиса">
+          <div class="hero-card__top">
+            <div>
+              <span class="hero-card__eyebrow">Сводка из 2ГИС</span>
+              <h2 class="hero-card__heading">Карточка автосервиса</h2>
+            </div>
+            <span class="hero-card__score mono-num">5.0</span>
+          </div>
+
+          <div class="hero-card__facts">
+            <div class="fact-row">
+              <span class="fact-row__label">Рейтинг и оценки</span>
+              <span class="fact-row__value mono-num">5.0 · 12 оценок</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-row__label">Прайс-лист</span>
+              <span class="fact-row__value mono-num">30 услуг</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-row__label">Время работы</span>
+              <span class="fact-row__value">Сегодня c 09:00 до 18:00</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-row__label">Ориентир</span>
+              <span class="fact-row__value">Пер. Виноградный 8к1 (1 мин, 40 м)</span>
+            </div>
+          </div>
+
+          <div class="hero-card__praise">
+            <span class="hero-card__sublabel">За что хвалят клиенты</span>
+            <ul class="praise-tags" aria-label="Преимущества по отзывам">
+              <li>Отличный сервис</li>
+              <li>Сделали быстро</li>
+              <li>Быстро и качественно</li>
+              <li>Адекватные цены</li>
+            </ul>
+          </div>
+
+          <div class="hero-card__footer">
+            <span class="hero-card__sublabel">Способы оплаты</span>
+            <p class="hero-card__payment">Оплата картой, Наличный расчёт, Перевод с карты, Оплата по QR-коду</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--light" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Прайс-лист · Все 30 услуг</span>
+            <h2 class="section-title">Услуги и стоимость</h2>
+          </div>
+          <p class="section-desc">
+            Фильтруйте по направлению или ищите нужную работу. Отмечайте позиции, чтобы собрать заявку и сразу увидеть сумму <span class="mono-num">от X ₽</span>.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="category-tabs" role="tablist" aria-label="Категории услуг">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-category="all">Все (30)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="to">ТО и двигатель</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="diag">Диагностика</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="glass">Стёкла и фары</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="detailing">Детейлинг и кузов</button>
+          </div>
+
+          <div class="search-wrap">
+            <label class="sr-only" for="service-search">Поиск услуги</label>
+            <svg class="search-wrap__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              id="service-search"
+              class="search-input"
+              type="search"
+              placeholder="Поиск по 30 услугам (например: масло, ГРМ, стекло)..."
+              autocomplete="off"
+            >
+            <button type="button" id="search-clear" class="search-clear" hidden aria-label="Очистить поиск">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="services-counter" class="catalog-meta__count mono-num">Показано: 30 из 30</span>
+          <span class="catalog-meta__hint">Нажмите на карточку, чтобы добавить услугу в заявку</span>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <article class="service-card" data-id="1" data-category="to" data-name="Замена моторного масла" data-price="от 1 000 ₽" data-amount="1000">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Замена моторного масла</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="2" data-category="to" data-name="Замена масла в АКПП" data-price="от 1 500 ₽" data-amount="1500">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Замена масла в АКПП</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 500 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="3" data-category="to" data-name="Замена масла с покупкой масла и фильтра в автосервисе" data-price="от 4 500 ₽" data-amount="4500">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Замена масла с покупкой масла и фильтра в автосервисе</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 4 500 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="4" data-category="to" data-name="Замена тормозных колодок" data-price="от 1 000 ₽" data-amount="1000">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Замена тормозных колодок</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="5" data-category="to" data-name="Сварочные работы" data-price="от 1 000 ₽" data-amount="1000">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Сварочные работы</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="6" data-category="to" data-name="Замена ремня ГРМ" data-price="от 4 000 ₽" data-amount="4000">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Замена ремня ГРМ</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 4 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="7" data-category="to" data-name="Замена цепи ГРМ" data-price="от 6 000 ₽" data-amount="6000">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Замена цепи ГРМ</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 6 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="8" data-category="to" data-name="Снятие и установка ГБЦ" data-price="от 15 000 ₽" data-amount="15000">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Снятие и установка ГБЦ</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 15 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="9" data-category="to" data-name="Промывка форсунок (1 шт.)" data-price="от 500 ₽" data-amount="500">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Промывка форсунок (1 шт.)</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 500 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="10" data-category="to" data-name="Сход-развал" data-price="от 1 800 ₽" data-amount="1800">
+            <div class="service-card__top">
+              <span class="service-card__cat">ТО и двигатель</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Сход-развал</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 800 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="11" data-category="diag" data-name="Компьютерная диагностика" data-price="от 1 000 ₽" data-amount="1000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Диагностика</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Компьютерная диагностика</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="12" data-category="diag" data-name="Диагностика ходовой части" data-price="от 500 ₽" data-amount="500">
+            <div class="service-card__top">
+              <span class="service-card__cat">Диагностика</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Диагностика ходовой части</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 500 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="13" data-category="diag" data-name="Диагностика дымогенератором" data-price="от 1 000 ₽" data-amount="1000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Диагностика</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Диагностика дымогенератором</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="14" data-category="diag" data-name="Эндоскопия" data-price="от 1 000 ₽" data-amount="1000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Диагностика</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Эндоскопия</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="15" data-category="glass" data-name="Тонировка задней полусферы автомобиля (седан)" data-price="от 6 000 ₽" data-amount="6000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Стёкла и фары</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Тонировка задней полусферы автомобиля (седан)</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 6 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="16" data-category="glass" data-name="Замена лобового стекла" data-price="от 3 000 ₽" data-amount="3000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Стёкла и фары</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Замена лобового стекла</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 3 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="17" data-category="glass" data-name="Ремонт скола лобового стекла" data-price="от 1 000 ₽" data-amount="1000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Стёкла и фары</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Ремонт скола лобового стекла</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="18" data-category="glass" data-name="Ремонт трещины лобового стекла" data-price="от 1 000 ₽" data-amount="1000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Стёкла и фары</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Ремонт трещины лобового стекла</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 1 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="19" data-category="glass" data-name="Снятие и повторная установка стекла при протечке" data-price="от 4 000 ₽" data-amount="4000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Стёкла и фары</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Снятие и повторная установка стекла при протечке</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 4 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="20" data-category="glass" data-name="Автомобильные стёкла под заказ" data-price="от 5 000 ₽" data-amount="5000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Стёкла и фары</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Автомобильные стёкла под заказ</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 5 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="21" data-category="glass" data-name="Полировка фар с оклейкой защитной плёнкой" data-price="от 5 000 ₽" data-amount="5000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Стёкла и фары</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Полировка фар с оклейкой защитной плёнкой</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 5 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="22" data-category="glass" data-name="Разборка и сборка фар" data-price="от 5 000 ₽" data-amount="5000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Стёкла и фары</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Разборка и сборка фар</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 5 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="23" data-category="detailing" data-name="Обработка салона сухим туманом" data-price="от 500 ₽" data-amount="500">
+            <div class="service-card__top">
+              <span class="service-card__cat">Детейлинг и кузов</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Обработка салона сухим туманом</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 500 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="24" data-category="detailing" data-name="Химчистка салона" data-price="от 5 000 ₽" data-amount="5000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Детейлинг и кузов</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Химчистка салона</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 5 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="25" data-category="detailing" data-name="Полировка кузова" data-price="от 2 000 ₽" data-amount="2000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Детейлинг и кузов</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Полировка кузова</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 2 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="26" data-category="detailing" data-name="Изменение цвета автомобиля плёнкой" data-price="от 20 000 ₽" data-amount="20000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Детейлинг и кузов</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Изменение цвета автомобиля плёнкой</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 20 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="27" data-category="detailing" data-name="Установка подсветки потолка «Звёздное небо»" data-price="от 30 000 ₽" data-amount="30000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Детейлинг и кузов</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Установка подсветки потолка «Звёздное небо»</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 30 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="28" data-category="detailing" data-name="Шумоизоляция автомобиля" data-price="от 5 000 ₽" data-amount="5000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Детейлинг и кузов</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Шумоизоляция автомобиля</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 5 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="29" data-category="detailing" data-name="Установка автозвука" data-price="от 5 000 ₽" data-amount="5000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Детейлинг и кузов</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Установка автозвука</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 5 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-id="30" data-category="detailing" data-name="Удаление вмятин без покраски" data-price="от 2 000 ₽" data-amount="2000">
+            <div class="service-card__top">
+              <span class="service-card__cat">Детейлинг и кузов</span>
+              <span class="service-card__check" aria-hidden="true"></span>
+            </div>
+            <h3 class="service-card__title">Удаление вмятин без покраски</h3>
+            <div class="service-card__bottom">
+              <span class="service-card__price mono-num">от 2 000 ₽</span>
+              <button type="button" class="service-card__btn" aria-pressed="false">Выбрать</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-empty" id="services-empty" hidden>
+          <p>По вашему запросу услуги не найдены.</p>
+          <button type="button" class="btn btn--crimson btn--sm" id="reset-filters-btn">Показать все 30 услуг</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow section-eyebrow--crimson">Отзывы клиентов · 2ГИС</span>
+            <h2 class="section-title section-title--light">Оценка 5.0 по 12 отзывам</h2>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="https://2gis.ru/sochi/firm/70000001075156158" target="_blank" rel="noopener noreferrer">
+            <span>Источник: 2ГИС</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="praise-strip" aria-label="Ключевые отметки из отзывов">
+          <span class="praise-chip">Отличный сервис</span>
+          <span class="praise-chip">Сделали быстро</span>
+          <span class="praise-chip">Быстро и качественно</span>
+          <span class="praise-chip">Адекватные цены</span>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-card__index mono-num">01</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <h3 class="review-card__topic">Честная диагностика и цены</h3>
+            <p class="review-card__text">
+              Клиенты отмечают точную диагностику двигателя и ходовой с применением сканера и дымогенератора, прозрачные цены и отсутствие навязывания лишних работ.
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-card__index mono-num">02</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <h3 class="review-card__topic">Детейлинг и автостёкла</h3>
+            <p class="review-card__text">
+              Положительно оценивают полный детейлинг кузова и салона, а также аккуратный ремонт сколов лобового стекла без заметных следов.
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-card__index mono-num">03</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <h3 class="review-card__topic">Скорость обслуживания</h3>
+            <p class="review-card__text">
+              Хвалят приём по записи без очереди, оперативную замену масла и наличие магазина автозапчастей на месте.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Контакты и оплата</span>
+            <h2 class="section-title">Как добраться и связаться</h2>
+          </div>
+          <p class="section-desc">
+            Центральный район Сочи, микрорайон Донская. Запись и консультация по телефону.
+          </p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card contact-card--primary">
+            <span class="contact-card__label">Телефон для записи</span>
+            <a class="contact-card__phone mono-num" href="tel:+79667775850">+7 966 777-58-50</a>
+            <p class="contact-card__hours">Сегодня c 09:00 до 18:00</p>
+            <div class="contact-card__actions">
+              <a class="btn btn--crimson btn--md" href="tel:+79667775850">Позвонить</a>
+              <button
+                type="button"
+                class="btn btn--graphite btn--md"
+                data-copy="+7 966 777-58-50"
+                data-toast="Телефон скопирован"
+              >
+                Копировать номер
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__label">Адрес</span>
+            <p class="contact-card__value">
+              Виноградный переулок, 8/1, Донская м-н, Центральный район, Сочи, Краснодарский край, 354068
+            </p>
+            <div class="contact-card__sub">
+              <span class="contact-card__landmark">Ориентир: Пер. Виноградный 8к1 (1 мин, 40 м)</span>
+            </div>
+            <div class="contact-card__actions">
+              <button
+                type="button"
+                class="btn-copy btn-copy--light"
+                data-copy="Виноградный переулок, 8/1, Донская м-н, Центральный район, Сочи, Краснодарский край, 354068"
+                data-toast="Адрес скопирован"
+              >
+                Копировать адрес
+              </button>
+              <button
+                type="button"
+                class="btn-copy btn-copy--light"
+                data-copy="Пер. Виноградный 8к1 (1 мин, 40 м)"
+                data-toast="Ориентир скопирован"
+              >
+                Копировать ориентир
+              </button>
+              <a
+                class="btn-copy btn-copy--light"
+                href="https://2gis.ru/sochi/firm/70000001075156158"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Маршрут в 2ГИС
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__label">Способы оплаты</span>
+            <ul class="payment-list">
+              <li>Оплата картой</li>
+              <li>Наличный расчёт</li>
+              <li>Перевод с карты</li>
+              <li>Оплата по QR-коду</li>
+            </ul>
+            <div class="contact-card__source">
+              <span>Профиль организации:</span>
+              <a href="https://2gis.ru/sochi/firm/70000001075156158" target="_blank" rel="noopener noreferrer">2ГИС · Гортопавто</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="site-footer__title">Гортопавто</span>
+        <span class="site-footer__meta">Автосервис · Сочи · Виноградный переулок, 8/1</span>
+      </div>
+      <div class="site-footer__legal">
+        <span>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</span>
+        <a href="https://2gis.ru/sochi/firm/70000001075156158" target="_blank" rel="noopener noreferrer">Источник данных: 2ГИС</a>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="request-bar" id="request-bar" hidden aria-label="Собрать заявку">
+    <div class="container request-bar__inner">
+      <div class="request-bar__summary">
+        <div class="request-bar__title-row">
+          <span class="request-bar__badge">Собрать заявку</span>
+          <span class="request-bar__count mono-num" id="request-count">0 услуг</span>
+          <span class="request-bar__total mono-num" id="request-total">от 0 ₽</span>
+        </div>
+        <div class="request-bar__list" id="request-list" aria-live="polite"></div>
+      </div>
+
+      <div class="request-bar__actions">
+        <button type="button" class="btn btn--crimson btn--md" id="copy-request-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>Копировать список</span>
+        </button>
+        <a class="btn btn--graphite btn--md" href="tel:+79667775850">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Позвонить</span>
+        </a>
+        <button type="button" class="btn btn--ghost btn--md" id="clear-selection-btn">Очистить</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

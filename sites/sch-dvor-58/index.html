@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Двор 58 — кофейня и какао-бар в Сочи</title>
+  <meta name="description" content="Кофейня / Какао-бар «Двор 58» в Сочи: Улица Воровского, 58, 1 этаж, рядом с ж/д вокзалом Сочи. Какао, кофе, каши на завтрак, уютный двор в тени деревьев. Демо-концепт по данным 2ГИС.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Уведомление о демо-концепте">
+    <div class="container demo-bar__inner">
+      <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a class="demo-bar__link" href="https://2gis.ru/sochi/firm/70000001112718835" target="_blank" rel="noopener noreferrer">
+        <span>Карточка в 2ГИС</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Двор 58 — наверх">
+        <svg class="brand-mark" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="#FAF7F1" stroke="#E0D6C6" stroke-width="1.5"/>
+          <path d="M12 29V18.5C12 14.08 15.58 10.5 20 10.5C24.42 10.5 28 14.08 28 18.5V29" stroke="#2F503C" stroke-width="1.6"/>
+          <path d="M15.5 22.5H24.5L23.6 28.5H16.4L15.5 22.5Z" fill="#C6853F" fill-opacity="0.22" stroke="#332118" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M24.5 23.5H25.8C26.74 23.5 27.5 24.26 27.5 25.2C27.5 26.14 26.74 26.9 25.8 26.9H24.1" stroke="#332118" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M20 14.5C20 14.5 18 16.5 18 18.1C18 19.2 18.9 20 20 20C21.1 20 22 19.2 22 18.1C22 16.5 20 14.5 20 14.5Z" fill="#2F503C"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Двор 58</span>
+          <span class="brand-sub">Кофейня / Какао-бар · Сочи</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#praise">За что хвалят</a>
+        <a href="#scenarios">Сценарий визита</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://t.me/dvor58cacao" class="btn btn-cypress btn-sm header-tg" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 4L3 11.2L9.6 13.8L18 7.5L11.8 15.2L17.8 19.8L21 4Z" stroke-linejoin="round"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+        <a href="tel:+79680204418" class="btn btn-outline btn-sm header-tel tabular">+7 968 020-44-18</a>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#praise">За что хвалят гости</a>
+        <a href="#scenarios">Сценарий визита</a>
+        <a href="#reviews">Отзывы из 2ГИС</a>
+        <a href="#contacts">Адрес и контакты</a>
+        <div class="mobile-nav-ctas">
+          <a href="https://t.me/dvor58cacao" class="btn btn-cypress btn-full" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+          <a href="tel:+79680204418" class="btn btn-outline btn-full tabular">+7 968 020-44-18</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="live-pill" id="liveStatusPill" aria-live="polite">
+            <span class="live-dot" id="liveStatusDot" aria-hidden="true"></span>
+            <span id="liveStatusText" class="tabular">Сочи · Ежедневно с 10:00 до 20:00</span>
+          </div>
+
+          <h1 class="hero-title">
+            Двор 58 — какао-бар и кофейня <em>в тенистом дворе</em> Сочи
+          </h1>
+
+          <p class="hero-lead">
+            Улица Воровского, 58, 1 этаж — в 4 минутах ходьбы от ж/д вокзала Сочи. Большой выбор качественного какао с разными вкусами, кофе, каши на завтрак и тихий двор под деревьями.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://t.me/dvor58cacao" class="btn btn-cypress" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 4L3 11.2L9.6 13.8L18 7.5L11.8 15.2L17.8 19.8L21 4Z" stroke-linejoin="round"/>
+              </svg>
+              <span>Написать в Telegram</span>
+            </a>
+            <a href="tel:+79680204418" class="btn btn-outline tabular">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke-linejoin="round"/>
+              </svg>
+              <span>+7 968 020-44-18</span>
+            </a>
+            <a href="#scenarios" class="btn btn-ghost">Сценарий визита</a>
+          </div>
+
+          <p class="hero-payment-note">
+            Оплата картой, Наличный расчёт, Оплата по QR-коду
+          </p>
+        </div>
+
+        <aside class="hero-card" aria-label="Сводка о кофейне">
+          <div class="hero-card__top">
+            <span class="hero-card__kicker">Карточка места · 2ГИС</span>
+            <svg class="hero-card__emblem" width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M12 40V22C12 15.37 17.37 10 24 10C30.63 10 36 15.37 36 22V40" stroke="#2F503C" stroke-width="1.5"/>
+              <path d="M24 15C21.5 18 20.5 21 20.5 23.5C20.5 25.4 22.07 27 24 27C25.93 27 27.5 25.4 27.5 23.5C27.5 21 26.5 18 24 15Z" fill="#C6853F" fill-opacity="0.22" stroke="#C6853F" stroke-width="1.4"/>
+              <path d="M9 40H39" stroke="#332118" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M17 31H31" stroke="#E0D6C6" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="hero-card__facts">
+            <div class="hero-fact">
+              <span class="hero-fact__label">Рейтинг в 2ГИС</span>
+              <strong class="hero-fact__value hero-fact__value--rating tabular">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#C6853F" aria-hidden="true">
+                  <path d="M12 2.5L14.9 8.4L21.4 9.3L16.7 13.9L17.8 20.4L12 17.3L6.2 20.4L7.3 13.9L2.6 9.3L9.1 8.4L12 2.5Z"/>
+                </svg>
+                <span>4.7 · 25 оценок</span>
+              </strong>
+            </div>
+
+            <div class="hero-fact">
+              <span class="hero-fact__label">Режим работы</span>
+              <strong class="hero-fact__value tabular">Ежедневно с 10:00 до 20:00</strong>
+            </div>
+
+            <div class="hero-fact">
+              <span class="hero-fact__label">Ориентир</span>
+              <strong class="hero-fact__value">Ж/д вокзал Сочи (4 мин, 350 м)</strong>
+            </div>
+
+            <div class="hero-fact">
+              <span class="hero-fact__label">Адрес</span>
+              <span class="hero-fact__sub">Улица Воровского, 58, 1 этаж, Центральный район</span>
+            </div>
+          </div>
+
+          <div class="hero-card__footer">
+            <button type="button" class="copy-chip" data-copy="Улица Воровского, 58, 1 этаж, Центральный м-н, Центральный район, Сочи, Краснодарский край, 354000" data-copy-label="Адрес скопирован">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Скопировать адрес</span>
+            </button>
+            <a href="https://2gis.ru/sochi/firm/70000001112718835" class="hero-card__source" target="_blank" rel="noopener noreferrer">
+              Открыть в 2ГИС
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PRAISE TAGS -->
+    <section class="section section--bordered" id="praise">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Мнение гостей · 2ГИС</span>
+            <h2 class="section-title">Что чаще всего отмечают в «Двор 58»</h2>
+          </div>
+          <p class="section-desc">Пять ключевых поводов заглянуть на Воровского, 58 — по отзывам посетителей.</p>
+        </div>
+
+        <ul class="praise-grid" aria-label="Ключевые особенности кофейни">
+          <li class="praise-card">
+            <span class="praise-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M5 10h11v5a5.5 5.5 0 0 1-11 0v-5Z"/>
+                <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/>
+                <path d="M8.5 6.5c0-1.1.9-1.8 1.5-2.5M12.5 6.5c0-1.1.9-1.8 1.5-2.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="praise-card__body">
+              <h3 class="praise-card__title">Какао</h3>
+              <p class="praise-card__note">Большой выбор качественного какао с разными вкусами и аффогато с какао.</p>
+            </div>
+          </li>
+
+          <li class="praise-card">
+            <span class="praise-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M4 9h12v6a6 6 0 0 1-12 0V9Z"/>
+                <path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/>
+                <path d="M3 20h14" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="praise-card__body">
+              <h3 class="praise-card__title">Кофе</h3>
+              <p class="praise-card__note">Вкусный кофе от доброжелательных бариста и позиции без сахара.</p>
+            </div>
+          </li>
+
+          <li class="praise-card">
+            <span class="praise-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M4 12h16a8 8 0 0 1-16 0Z"/>
+                <path d="M7 19h10" stroke-linecap="round"/>
+                <path d="M9 8c.6-.8 1.5-1.2 1.5-2.2M13.5 8c.6-.8 1.5-1.2 1.5-2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="praise-card__body">
+              <h3 class="praise-card__title">Каши</h3>
+              <p class="praise-card__note">Вкусные каши, которые гости отдельно хвалят на утренний и дневной визит.</p>
+            </div>
+          </li>
+
+          <li class="praise-card">
+            <span class="praise-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M9 18V6l10-2v12"/>
+                <circle cx="6.5" cy="18" r="2.5"/>
+                <circle cx="16.5" cy="16" r="2.5"/>
+              </svg>
+            </span>
+            <div class="praise-card__body">
+              <h3 class="praise-card__title">Музыка</h3>
+              <p class="praise-card__note">Спокойная атмосфера двора в тени деревьев и кинопоказы на улице.</p>
+            </div>
+          </li>
+
+          <li class="praise-card">
+            <span class="praise-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="praise-card__body">
+              <h3 class="praise-card__title">Завтрак</h3>
+              <p class="praise-card__note">Сытные каши, чашка какао или кофе и интересные книги в зале.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SCENARIOS -->
+    <section class="section" id="scenarios">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Только реальные факты из отзывов</span>
+            <h2 class="section-title">Сценарий визита</h2>
+          </div>
+          <p class="section-desc">Переключите вкладку, чтобы посмотреть, как устроен визит в «Двор 58» — без выдуманного меню и без цен.</p>
+        </div>
+
+        <div class="scenario-shell">
+          <div class="scenario-tabs" role="tablist" aria-label="Сценарий визита в Двор 58">
+            <button type="button" class="scenario-tab is-active" role="tab" id="tab-cacao" aria-selected="true" aria-controls="panel-cacao" data-scenario="cacao">
+              <span class="scenario-tab__num tabular">01</span>
+              <span class="scenario-tab__label">Какао и завтраки</span>
+            </button>
+            <button type="button" class="scenario-tab" role="tab" id="tab-courtyard" aria-selected="false" aria-controls="panel-courtyard" data-scenario="courtyard" tabindex="-1">
+              <span class="scenario-tab__num tabular">02</span>
+              <span class="scenario-tab__label">Уютный двор и кино</span>
+            </button>
+            <button type="button" class="scenario-tab" role="tab" id="tab-nosugar" aria-selected="false" aria-controls="panel-nosugar" data-scenario="nosugar" tabindex="-1">
+              <span class="scenario-tab__num tabular">03</span>
+              <span class="scenario-tab__label">Позиции без сахара</span>
+            </button>
+          </div>
+
+          <div class="scenario-panels">
+            <!-- TAB 1 -->
+            <article class="scenario-panel is-active" id="panel-cacao" role="tabpanel" aria-labelledby="tab-cacao">
+              <div class="scenario-panel__main">
+                <span class="scenario-panel__tag">Сценарий 01 · Для утреннего старта</span>
+                <h3 class="scenario-panel__title">Какао с разными вкусами, кофе и каши на завтрак</h3>
+                <p class="scenario-panel__text">
+                  Гости выделяют большой выбор качественного какао с разными вкусами, вкусные каши на завтрак и аффогато с какао. Напитки готовят доброжелательные бариста.
+                </p>
+
+                <ul class="scenario-facts">
+                  <li>
+                    <span class="fact-dot" aria-hidden="true"></span>
+                    <span><strong>Какао-бар:</strong> большой выбор качественного какао с разными вкусами</span>
+                  </li>
+                  <li>
+                    <span class="fact-dot" aria-hidden="true"></span>
+                    <span><strong>Кофе и десертная подача:</strong> вкусный кофе и аффогато с какао</span>
+                  </li>
+                  <li>
+                    <span class="fact-dot" aria-hidden="true"></span>
+                    <span><strong>К завтраку:</strong> вкусные каши, которые гости хвалят в отзывах</span>
+                  </li>
+                </ul>
+              </div>
+
+              <aside class="scenario-panel__aside">
+                <div class="aside-box">
+                  <span class="aside-box__label">Ассортимент и стоимость</span>
+                  <p class="aside-box__value">Актуальный выбор вкусов и цены уточняйте на месте, по телефону или в Telegram</p>
+                  <div class="aside-box__actions">
+                    <a href="https://t.me/dvor58cacao" class="btn btn-cypress btn-sm" target="_blank" rel="noopener noreferrer">Спросить в Telegram</a>
+                    <a href="tel:+79680204418" class="btn btn-outline btn-sm tabular">+7 968 020-44-18</a>
+                  </div>
+                </div>
+                <p class="aside-note tabular">
+                  Официальный график в карточке 2ГИС: ежедневно с 10:00 до 20:00.
+                </p>
+              </aside>
+            </article>
+
+            <!-- TAB 2 -->
+            <article class="scenario-panel" id="panel-courtyard" role="tabpanel" aria-labelledby="tab-courtyard" hidden>
+              <div class="scenario-panel__main">
+                <span class="scenario-panel__tag">Сценарий 02 · Пауза рядом с вокзалом</span>
+                <h3 class="scenario-panel__title">Уютный двор в тени деревьев, книги и кино на улице</h3>
+                <p class="scenario-panel__text">
+                  Всего в 4 минутах от ж/д вокзала Сочи (350 м) находится уютный двор в тени деревьев. По отзывам гостей, здесь звучит музыка, в зале есть интересные книги, а на улице показывают фильмы.
+                </p>
+
+                <ul class="scenario-facts">
+                  <li>
+                    <span class="fact-dot" aria-hidden="true"></span>
+                    <span><strong>Пространство:</strong> уютный двор в тени деревьев на Улице Воровского, 58</span>
+                  </li>
+                  <li>
+                    <span class="fact-dot" aria-hidden="true"></span>
+                    <span><strong>Досуг:</strong> кинопоказы на улице, музыка и интересные книги в зале</span>
+                  </li>
+                  <li>
+                    <span class="fact-dot" aria-hidden="true"></span>
+                    <span><strong>Сервис:</strong> доброжелательные бариста и спокойная обстановка</span>
+                  </li>
+                </ul>
+              </div>
+
+              <aside class="scenario-panel__aside">
+                <div class="aside-box">
+                  <span class="aside-box__label">Расписание кинопоказов</span>
+                  <p class="aside-box__value">Уточняйте расписание ближайших показов напрямую в Telegram кофейни</p>
+                  <div class="aside-box__actions">
+                    <a href="https://t.me/dvor58cacao" class="btn btn-cypress btn-sm" target="_blank" rel="noopener noreferrer">@dvor58cacao</a>
+                    <button type="button" class="btn btn-outline btn-sm" data-copy="https://t.me/dvor58cacao" data-copy-label="Ссылка на Telegram скопирована">Скопировать ссылку</button>
+                  </div>
+                </div>
+                <p class="aside-note">
+                  Ориентир: 4 минуты пешком от ж/д вокзала Сочи (350 м).
+                </p>
+              </aside>
+            </article>
+
+            <!-- TAB 3 -->
+            <article class="scenario-panel" id="panel-nosugar" role="tabpanel" aria-labelledby="tab-nosugar" hidden>
+              <div class="scenario-panel__main">
+                <span class="scenario-panel__tag">Сценарий 03 · Осознанный выбор</span>
+                <h3 class="scenario-panel__title">Позиции без сахара и удобные способы оплаты</h3>
+                <p class="scenario-panel__text">
+                  Посетители отмечают наличие позиций без сахара — можно выбрать напиток под свой вкус и проконсультироваться с бариста на месте или заранее в мессенджере.
+                </p>
+
+                <ul class="scenario-facts">
+                  <li>
+                    <span class="fact-dot" aria-hidden="true"></span>
+                    <span><strong>Без сахара:</strong> наличие позиций без сахара отмечено в отзывах гостей</span>
+                  </li>
+                  <li>
+                    <span class="fact-dot" aria-hidden="true"></span>
+                    <span><strong>Подбор вкуса:</strong> доброжелательные бариста помогут сориентироваться</span>
+                  </li>
+                  <li>
+                    <span class="fact-dot" aria-hidden="true"></span>
+                    <span><strong>Оплата на месте:</strong> картой, наличными или по QR-коду</span>
+                  </li>
+                </ul>
+              </div>
+
+              <aside class="scenario-panel__aside">
+                <div class="aside-box">
+                  <span class="aside-box__label">Уточнить состав заранее</span>
+                  <p class="aside-box__value">Наличие конкретных позиций без сахара уточняйте по телефону или в Telegram</p>
+                  <div class="aside-box__actions">
+                    <a href="tel:+79680204418" class="btn btn-cypress btn-sm tabular">Позвонить</a>
+                    <a href="https://t.me/dvor58cacao" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Telegram</a>
+                  </div>
+                </div>
+                <p class="aside-note">
+                  Оплата картой, Наличный расчёт, Оплата по QR-коду.
+                </p>
+              </aside>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section section--tinted" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Рейтинг 4.7 · 25 оценок в 2ГИС</span>
+            <h2 class="section-title">Отзывы посетителей</h2>
+          </div>
+          <a href="https://2gis.ru/sochi/firm/70000001112718835" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+            <span>Читать в 2ГИС</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-card__topic">Какао и атмосфера</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <p class="review-card__text">
+              Хвалят большой выбор качественного какао с разными вкусами, вкусные каши на завтрак и уютный двор в тени деревьев, где на улице показывают фильмы.
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-card__topic">Кофе и обслуживание</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <p class="review-card__text">
+              Отмечают доброжелательных бариста, вкусный кофе и аффогато с какао, а также наличие позиций без сахара и интересных книг в зале.
+            </p>
+          </article>
+
+          <article class="review-card review-card--note">
+            <div class="review-card__head">
+              <span class="review-card__topic">График работы</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <p class="review-card__text">
+              В одном из отзывов отметили несовпадение утреннего времени открытия в выходной день, когда заведение оказалось закрыто в 8:30.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Как найти и связаться</span>
+            <h2 class="section-title">Контакты и адрес в Сочи</h2>
+          </div>
+          <p class="section-desc">Центральный район, 1 этаж — удобно зайти по пути с ж/д вокзала Сочи.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <span class="contact-card__label">Адрес и ориентир</span>
+            <p class="contact-card__main">
+              Улица Воровского, 58, 1 этаж, Центральный м-н, Центральный район, Сочи, Краснодарский край, 354000
+            </p>
+            <p class="contact-card__sub">Ж/д вокзал Сочи (4 мин, 350 м)</p>
+            <div class="contact-card__actions">
+              <button type="button" class="btn btn-outline btn-sm" data-copy="Улица Воровского, 58, 1 этаж, Центральный м-н, Центральный район, Сочи, Краснодарский край, 354000" data-copy-label="Адрес скопирован">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Копировать адрес</span>
+              </button>
+              <a href="https://2gis.ru/sochi/firm/70000001112718835" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__label">Телефон и Telegram</span>
+            <p class="contact-card__main tabular">
+              <a href="tel:+79680204418" class="contact-link">+7 968 020-44-18</a>
+            </p>
+            <p class="contact-card__sub">
+              Telegram: <a href="https://t.me/dvor58cacao" class="contact-link" target="_blank" rel="noopener noreferrer">@dvor58cacao</a>
+            </p>
+            <div class="contact-card__actions">
+              <a href="https://t.me/dvor58cacao" class="btn btn-cypress btn-sm" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+              <button type="button" class="btn btn-outline btn-sm" data-copy="+7 968 020-44-18" data-copy-label="Телефон скопирован">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Копировать номер</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__label">Время работы и оплата</span>
+            <p class="contact-card__main tabular">Ежедневно с 10:00 до 20:00</p>
+            <p class="contact-card__sub">Оплата картой, Наличный расчёт, Оплата по QR-коду</p>
+            <div class="contact-card__status tabular" id="contactsStatusLine">
+              Часовой пояс Сочи: Europe/Moscow
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Двор 58</strong>
+        <span>Кофейня / Какао-бар · Улица Воровского, 58, Сочи</span>
+      </div>
+      <div class="footer-meta">
+        <p>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+        <p>
+          Источник данных:
+          <a href="https://2gis.ru/sochi/firm/70000001112718835" target="_blank" rel="noopener noreferrer">2ГИС</a>
+          ·
+          <a href="tel:+79680204418" class="tabular">+7 968 020-44-18</a>
+          ·
+          <a href="https://t.me/dvor58cacao" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="copyToast" role="status" aria-live="polite" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span id="copyToastText">Скопировано</span>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
