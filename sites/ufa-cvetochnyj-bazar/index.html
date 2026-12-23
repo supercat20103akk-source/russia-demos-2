@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Цветочный базар — доставка цветов в Уфе</title>
+  <meta name="description" content="Цветочный базар в Уфе: Улица Минигали Губайдуллина, 14/1, 9-10 место. Ежедневно с 07:00 до 24:00. Каталог букетов и оформление заказа в WhatsApp. Демо-концепт по данным 2ГИС.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Уведомление о демо-концепте">
+    <div class="container demo-bar__inner">
+      <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a class="demo-bar__link" href="https://2gis.ru/ufa/firm/70000001043053436" target="_blank" rel="noopener noreferrer">
+        <span>Карточка в 2ГИС</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Цветочный базар — наверх">
+        <svg class="brand-mark" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="12" fill="#EEF3EF" stroke="#D7E0DA" stroke-width="1.2"/>
+          <path d="M20 31V14" stroke="#2D5F4B" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M20 15C16.5 14 14.5 11 15 8C18 8.5 19.8 11.2 20 15Z" fill="#D15B66" fill-opacity="0.18" stroke="#D15B66" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M20 15C23.5 14 25.5 11 25 8C22 8.5 20.2 11.2 20 15Z" fill="#D15B66" fill-opacity="0.18" stroke="#D15B66" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M20 23C16.2 22.8 13.5 20.4 13 17C16.5 17.2 19 19.4 20 23Z" stroke="#2D5F4B" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M20 26C23.8 25.8 26.5 23.4 27 20C23.5 20.2 21 22.4 20 26Z" stroke="#2D5F4B" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Цветочный базар</span>
+          <span class="brand-sub">Доставка цветов · Уфа</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#praise">Отметки</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79177741913" class="header-phone tabular">+7 917 774-19-13</a>
+        <button type="button" class="btn btn-cart" id="headerCartBtn" aria-label="Открыть корзину заказа">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7z" stroke-linejoin="round"/>
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" stroke-linecap="round"/>
+          </svg>
+          <span>Корзина</span>
+          <span class="cart-badge tabular" id="headerCartCount">0</span>
+        </button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="mobile-nav-drawer__inner">
+      <div class="mobile-nav-drawer__head">
+        <span class="drawer-kicker">Цветочный базар · Уфа</span>
+        <button type="button" class="icon-close" id="mobileNavClose" aria-label="Закрыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Мобильная навигация">
+        <a href="#catalog">Каталог (12 позиций)</a>
+        <a href="#praise">Отметки покупателей</a>
+        <a href="#reviews">Отзывы из 2ГИС</a>
+        <a href="#contacts">Адрес, оплата и мессенджеры</a>
+      </nav>
+      <div class="mobile-nav-drawer__foot">
+        <div class="live-status live-status--inline" data-live-status>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-label">Ежедневно с 07:00 до 24:00</span>
+        </div>
+        <a href="tel:+79177741913" class="mobile-phone tabular">+7 917 774-19-13</a>
+        <p class="mobile-address">Улица Минигали Губайдуллина, 14/1, 9-10 место</p>
+        <div class="mobile-drawer-cta">
+          <a href="https://wa.me/79177741913" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Написать в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta-row">
+            <span class="live-status" data-live-status>
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-label">Проверяем график (Уфа)...</span>
+            </span>
+            <span class="location-pill">Уфа · Губайдуллина, 14/1</span>
+          </div>
+
+          <h1 class="hero-title">
+            Доставка цветов <em>«Цветочный базар»</em> в Уфе
+          </h1>
+
+          <p class="hero-lead">
+            12 готовых позиций в каталоге — от букетов с ромашками и орхидеями до композиций в корзинке. Принимаем заказы ежедневно с 07:00 до 24:00 по адресу Улица Минигали Губайдуллина, 14/1, 9-10 место.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Выбрать букет</a>
+            <a href="https://wa.me/79177741913" target="_blank" rel="noopener noreferrer" class="btn btn-rose">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.45L4 20l1.1-4.1A8.5 8.5 0 1 1 21 11.5Z" stroke-linejoin="round"/>
+              </svg>
+              <span>Написать в WhatsApp</span>
+            </a>
+            <a href="tel:+79177741913" class="btn btn-outline tabular">+7 917 774-19-13</a>
+          </div>
+        </div>
+
+        <aside class="fact-card" aria-label="Справочная карточка по данным 2ГИС">
+          <div class="fact-card__ornament" aria-hidden="true">
+            <svg width="128" height="128" viewBox="0 0 128 128" fill="none">
+              <path d="M98 18C84 34 72 58 64 98" stroke="#2D5F4B" stroke-opacity="0.16" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M77 45C66 42 58 35 56 24C66 26 74 33 77 45Z" stroke="#2D5F4B" stroke-opacity="0.18" stroke-width="1.3"/>
+              <path d="M70 67C82 65 92 58 97 48C86 49 76 56 70 67Z" stroke="#D15B66" stroke-opacity="0.24" stroke-width="1.3"/>
+              <circle cx="99" cy="18" r="4" fill="#D15B66" fill-opacity="0.22"/>
+            </svg>
+          </div>
+
+          <div class="fact-card__head">
+            <span class="fact-card__kicker">Карточка по данным 2ГИС</span>
+            <span class="ufa-clock tabular" id="ufaClock">Уфа · --:--</span>
+          </div>
+
+          <div class="fact-metrics">
+            <div class="fact-metric">
+              <span class="fact-metric__val tabular">4.3 · 94 оценки</span>
+              <span class="fact-metric__label">Рейтинг в 2ГИС</span>
+            </div>
+            <div class="fact-metric">
+              <span class="fact-metric__val tabular">12 позиций в каталоге</span>
+              <span class="fact-metric__label">С актуальными ценами в ₽</span>
+            </div>
+            <div class="fact-metric fact-metric--wide">
+              <span class="fact-metric__val tabular">Ежедневно с 07:00 до 24:00</span>
+              <span class="fact-metric__label">Часы работы (время уфимское, Asia/Yekaterinburg)</span>
+            </div>
+          </div>
+
+          <dl class="fact-details">
+            <div class="fact-details__row">
+              <dt>Адрес</dt>
+              <dd>
+                <span>Улица Минигали Губайдуллина, 14/1, 9-10 место</span>
+                <button type="button" class="copy-chip" data-copy="Улица Минигали Губайдуллина, 14/1, 9-10 место" data-toast="Адрес скопирован">Копировать</button>
+              </dd>
+            </div>
+            <div class="fact-details__row">
+              <dt>Телефон</dt>
+              <dd>
+                <a href="tel:+79177741913" class="tabular">+7 917 774-19-13</a>
+                <button type="button" class="copy-chip" data-copy="+7 917 774-19-13" data-toast="Телефон скопирован">Копировать</button>
+              </dd>
+            </div>
+            <div class="fact-details__row">
+              <dt>Мессенджеры</dt>
+              <dd class="fact-links">
+                <a href="https://wa.me/79177741913" target="_blank" rel="noopener noreferrer">WhatsApp (основной)</a>
+                <a href="https://wa.me/79173625450" target="_blank" rel="noopener noreferrer">WhatsApp (доп.)</a>
+                <a href="https://max.ru/u/f9LHodD0cOLRE1lDG7mnOuYDCsbya2waTEFRt-s4sm-TvOcXKDU4uemnXHc" target="_blank" rel="noopener noreferrer">MAX</a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="praise-band" id="praise" aria-labelledby="praiseHeading">
+      <div class="container">
+        <div class="praise-band__inner">
+          <div class="praise-band__head">
+            <h2 class="praise-band__title" id="praiseHeading">Что отмечают покупатели</h2>
+            <span class="praise-band__source">7 тегов из отзывов в 2ГИС</span>
+          </div>
+          <ul class="praise-list" aria-label="Похвалы из 2ГИС">
+            <li class="praise-tag">Красивые букеты</li>
+            <li class="praise-tag">Большой выбор</li>
+            <li class="praise-tag">Свежие цветы</li>
+            <li class="praise-tag">Приятные цены</li>
+            <li class="praise-tag">Отличное место</li>
+            <li class="praise-tag">Профессиональные флористы</li>
+            <li class="praise-tag">Приемлемые цены</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalog" aria-labelledby="catalogHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Каталог позиций</span>
+            <h2 class="section-title" id="catalogHeading">Букеты и композиции — 12 позиций</h2>
+          </div>
+          <p class="section-note">Добавьте позиции кнопками + / −, чтобы собрать заказ и отправить его в WhatsApp.</p>
+        </div>
+
+        <div class="catalog-toolbar" role="region" aria-label="Поиск и сортировка каталога">
+          <div class="search-field">
+            <svg class="search-field__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <label for="catalogSearch" class="sr-only">Поиск букета по названию</label>
+            <input type="search" id="catalogSearch" placeholder="Поиск по названию букета..." autocomplete="off">
+            <button type="button" class="search-clear" id="searchClearBtn" aria-label="Очистить поиск" hidden>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="sort-field">
+              <label for="catalogSort" class="sort-field__label">Сортировка</label>
+              <select id="catalogSort">
+                <option value="default">По умолчанию</option>
+                <option value="asc">Сначала дешевле</option>
+                <option value="desc">Сначала дороже</option>
+              </select>
+            </div>
+
+            <button type="button" class="toolbar-cart-btn" id="toolbarCartBtn">
+              <span>Корзина заказа</span>
+              <span class="toolbar-cart-btn__sum tabular" id="toolbarCartSum">0 ₽</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalogCountText" class="tabular">Показано 12 из 12 позиций</span>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+
+        <div class="catalog-empty" id="catalogEmpty" hidden>
+          <p class="catalog-empty__title">По вашему запросу ничего не найдено</p>
+          <p class="catalog-empty__desc">Попробуйте другое название, например «роз», «букет» или «композиция».</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">Показать все 12 позиций</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="reviews" aria-labelledby="reviewsHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Обратная связь</span>
+            <h2 class="section-title" id="reviewsHeading">Отзывы покупателей из 2ГИС</h2>
+          </div>
+          <div class="reviews-summary">
+            <span class="reviews-score tabular">4.3 · 94 оценки</span>
+            <a href="https://2gis.ru/ufa/firm/70000001043053436" target="_blank" rel="noopener noreferrer" class="text-link">Источник: 2ГИС</a>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-topic">Выбор и цены</span>
+              <span class="review-source">2ГИС</span>
+            </div>
+            <p class="review-text">Покупатели отмечают большой ассортимент букетов и приемлемые цены, в том числе при покупке роз на праздники и выписку.</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-topic">Работа флористов</span>
+              <span class="review-source">2ГИС</span>
+            </div>
+            <p class="review-text">Некоторые клиенты хвалят отдельных флористов за помощь с подбором красивых букетов и оформление, а также за возможность привезти крупные розы под заказ.</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-topic">Качество цветов и сервис</span>
+              <span class="review-source">2ГИС</span>
+            </div>
+            <p class="review-text">В то же время часть покупателей жалуется на несвежие цветы, которые быстро вянут, и грубое общение на отдельных торговых точках базара.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts-section" id="contacts" aria-labelledby="contactsHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Связаться и приехать</span>
+            <h2 class="section-title" id="contactsHeading">Адрес, режим работы и оплата</h2>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <span class="contact-card__label">Адрес в Уфе</span>
+            <p class="contact-card__value">Улица Минигали Губайдуллина, 14/1, 9-10 место</p>
+            <div class="contact-card__actions">
+              <button type="button" class="copy-chip" data-copy="Улица Минигали Губайдуллина, 14/1, 9-10 место" data-toast="Адрес скопирован">Скопировать адрес</button>
+              <a href="https://2gis.ru/ufa/firm/70000001043053436" target="_blank" rel="noopener noreferrer" class="text-link">Открыть в 2ГИС</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__label">График работы</span>
+            <p class="contact-card__value tabular">Ежедневно с 07:00 до 24:00</p>
+            <div class="live-status live-status--card" data-live-status>
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-label">Ежедневно с 07:00 до 24:00</span>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__label">Телефон и мессенджеры</span>
+            <p class="contact-card__value">
+              <a href="tel:+79177741913" class="tabular">+7 917 774-19-13</a>
+            </p>
+            <div class="contact-card__actions">
+              <button type="button" class="copy-chip" data-copy="+7 917 774-19-13" data-toast="Телефон скопирован">Скопировать номер</button>
+            </div>
+            <div class="messenger-links">
+              <a href="https://wa.me/79177741913" target="_blank" rel="noopener noreferrer" class="messenger-pill messenger-pill--primary">WhatsApp · основной</a>
+              <a href="https://wa.me/79173625450" target="_blank" rel="noopener noreferrer" class="messenger-pill">WhatsApp · линия 2</a>
+              <a href="https://max.ru/u/f9LHodD0cOLRE1lDG7mnOuYDCsbya2waTEFRt-s4sm-TvOcXKDU4uemnXHc" target="_blank" rel="noopener noreferrer" class="messenger-pill">MAX</a>
+            </div>
+          </div>
+
+          <div class="contact-card contact-card--payment">
+            <span class="contact-card__label">Способы оплаты</span>
+            <ul class="payment-list">
+              <li>Оплата картой</li>
+              <li>Наличный расчёт</li>
+              <li>Оплата через банк</li>
+              <li>Перевод с карты</li>
+              <li>Оплата по QR-коду</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Цветочный базар · Уфа</p>
+        <p class="footer-disclaimer">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://2gis.ru/ufa/firm/70000001043053436" target="_blank" rel="noopener noreferrer">Данные в 2ГИС</a>
+        <a href="https://wa.me/79177741913" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://wa.me/79173625450" target="_blank" rel="noopener noreferrer">WhatsApp 2</a>
+        <a href="https://max.ru/u/f9LHodD0cOLRE1lDG7mnOuYDCsbya2waTEFRt-s4sm-TvOcXKDU4uemnXHc" target="_blank" rel="noopener noreferrer">MAX</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile bar when items are in cart -->
+  <div class="sticky-cart-bar" id="stickyCartBar" hidden>
+    <div class="container sticky-cart-bar__inner">
+      <div class="sticky-cart-bar__info">
+        <span class="sticky-cart-bar__count tabular" id="stickyCartCount">0 поз.</span>
+        <span class="sticky-cart-bar__total tabular" id="stickyCartTotal">0 ₽</span>
+      </div>
+      <button type="button" class="btn btn-rose btn-sm" id="stickyCartOpenBtn">Корзина заказа</button>
+    </div>
+  </div>
+
+  <!-- Slide-over Order Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="order-drawer" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="orderDrawerTitle" aria-hidden="true">
+    <div class="order-drawer__head">
+      <div>
+        <span class="order-drawer__kicker">Оформление по списку</span>
+        <h2 class="order-drawer__title" id="orderDrawerTitle">Корзина заказа</h2>
+      </div>
+      <button type="button" class="icon-close" id="drawerCloseBtn" aria-label="Закрыть корзину">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="order-drawer__body" id="drawerBody"></div>
+
+    <div class="order-drawer__foot" id="drawerFoot">
+      <div class="order-summary-rows">
+        <div class="order-summary-row">
+          <span>Позиций в заказе</span>
+          <span class="tabular" id="drawerItemCount">0</span>
+        </div>
+        <div class="order-summary-row order-summary-row--total">
+          <span>Итого</span>
+          <span class="tabular" id="drawerTotalPrice">0 ₽</span>
+        </div>
+      </div>
+
+      <a href="https://wa.me/79177741913" target="_blank" rel="noopener noreferrer" class="btn btn-rose btn-block" id="drawerWaBtn">
+        Заказать в WhatsApp
+      </a>
+
+      <div class="order-drawer__secondary">
+        <button type="button" class="btn btn-outline btn-sm" id="drawerCopyBtn">Скопировать заказ</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="drawerClearBtn">Очистить</button>
+      </div>
+
+      <div class="order-drawer__alt-links">
+        <span>Другие каналы связи:</span>
+        <a href="https://wa.me/79173625450" target="_blank" rel="noopener noreferrer">WhatsApp (доп.)</a>
+        <a href="https://max.ru/u/f9LHodD0cOLRE1lDG7mnOuYDCsbya2waTEFRt-s4sm-TvOcXKDU4uemnXHc" target="_blank" rel="noopener noreferrer">MAX</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
