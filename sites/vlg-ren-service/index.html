@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ren-service — Автосервис в Волгограде</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    <div class="container demo-banner__inner">
+      <span class="demo-banner__dot" aria-hidden="true"></span>
+      <span>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Ren-service — наверх страницы">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M5 17L12 5l7 12"/>
+            <path d="M8.5 17L12 11l3.5 6"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Ren-service</span>
+          <span class="brand__sub">Волгоград · Улица Чапаева, 28</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навигация по странице">
+        <a href="#services">Услуги</a>
+        <a href="#praise">Отметки</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--yellow btn--sm" href="tel:+79044022333">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span class="mono-num">+7 904 402-23-33</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <div class="hero__badges">
+            <span class="niche-badge">Автосервис · Волгоград</span>
+            <span class="status-pill" id="live-status" aria-live="polite">
+              <span class="status-pill__dot" aria-hidden="true"></span>
+              <span id="live-status-text">Ежедневно с 09:00 до 20:00</span>
+            </span>
+          </div>
+
+          <h1 class="hero__title">Ren-service</h1>
+
+          <p class="hero__lead">
+            Техническое обслуживание, компьютерная диагностика, ремонт ходовой части и двухфазная мойка кузова в Дзержинском районе Волгограда.
+          </p>
+
+          <div class="hero__location-row">
+            <div class="location-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Улица Чапаева, 28, 1 этаж, Дзержинский район</span>
+            </div>
+            <button
+              type="button"
+              class="btn-copy"
+              data-copy="Улица Чапаева, 28, 1 этаж, Дзержинский район, Волгоград, 400012"
+              data-toast="Адрес скопирован"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Копировать адрес</span>
+            </button>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--yellow btn--lg" href="tel:+79044022333">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Позвонить</span>
+            </a>
+            <a class="btn btn--navy-outline btn--lg" href="https://wa.me/79044022333" target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp</span>
+            </a>
+            <a class="btn btn--navy-outline btn--lg" href="https://t.me/ren_service" target="_blank" rel="noopener noreferrer">
+              <span>Telegram</span>
+            </a>
+            <a class="btn btn--navy-outline btn--lg" href="https://vk.ru/ren_service" target="_blank" rel="noopener noreferrer">
+              <span>VK</span>
+            </a>
+            <a class="btn btn--ghost-light btn--lg" href="#services">
+              <span>Собрать заявку</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Сводка сервиса">
+          <div class="hero-card__head">
+            <span class="hero-card__eyebrow">Паспорт сервиса · 2ГИС</span>
+            <a class="hero-card__ext" href="https://2gis.ru/volgograd/firm/70000001037048809" target="_blank" rel="noopener noreferrer">
+              Открыть 2ГИС
+            </a>
+          </div>
+
+          <div class="hero-card__rating-row">
+            <div class="hero-card__score mono-num">4.7</div>
+            <div class="hero-card__rating-meta">
+              <div class="hero-card__stars" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="hero-card__votes mono-num">4.7 · 39 оценок</span>
+            </div>
+          </div>
+
+          <dl class="hero-card__stats">
+            <div class="hero-card__stat">
+              <dt>Позиции в прайсе</dt>
+              <dd class="mono-num">14 услуг</dd>
+            </div>
+            <div class="hero-card__stat">
+              <dt>Режим работы</dt>
+              <dd>Ежедневно с 09:00 до 20:00</dd>
+            </div>
+            <div class="hero-card__stat">
+              <dt>Телефон</dt>
+              <dd>
+                <a class="mono-num hero-card__phone" href="tel:+79044022333">+7 904 402-23-33</a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="praise-band" id="praise" aria-labelledby="praise-title">
+      <div class="container">
+        <div class="praise-band__inner">
+          <div class="praise-band__label">
+            <h2 id="praise-title">Что отмечают клиенты в 2ГИС</h2>
+            <p>Сводка тегов по отзывам автовладельцев</p>
+          </div>
+          <ul class="praise-list">
+            <li class="praise-tag">Отличный сервис</li>
+            <li class="praise-tag">Быстро и качественно</li>
+            <li class="praise-tag">Сделали качественно</li>
+            <li class="praise-tag">Индивидуальный подход</li>
+            <li class="praise-tag">Сделали быстро</li>
+            <li class="praise-tag">Отзывчивый персонал</li>
+            <li class="praise-tag">Грамотный персонал</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Каталог и сбор заявки</span>
+            <h2 class="section-title" id="services-title">Услуги и цены</h2>
+            <p class="section-subtitle">Отмечайте нужные работы, чтобы собрать список и отправить заявку в WhatsApp, Telegram или VK.</p>
+          </div>
+          <div class="services-counter mono-num" id="services-counter">Показано: 14 из 14</div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="tabs" role="tablist" aria-label="Категории услуг">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="all">Все (14)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="to">ТО и масла</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="diag">Диагностика и ремонт</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="wash">Мойка</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-box__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              type="search"
+              id="service-search"
+              class="search-box__input"
+              placeholder="Найти услугу или цену..."
+              aria-label="Поиск по услугам"
+              autocomplete="off"
+            >
+            <button type="button" id="search-clear" class="search-box__clear" hidden aria-label="Очистить поиск">
+              Сбросить
+            </button>
+          </div>
+        </div>
+
+        <div class="services-grid" id="services-grid" role="list"></div>
+
+        <div class="services-empty" id="services-empty" hidden>
+          <p>По текущему фильтру услуги не найдены.</p>
+          <button type="button" class="btn btn--navy" id="reset-filters-btn">Показать все 14 услуг</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <span class="section-kicker section-kicker--yellow">Обратная связь · 2ГИС</span>
+            <h2 class="section-title section-title--light" id="reviews-title">Отзывы клиентов</h2>
+            <p class="section-subtitle section-subtitle--light">Пересказ реальных отзывов без указания имён авторов на основе карточки в 2ГИС.</p>
+          </div>
+          <a class="btn btn--navy-outline" href="https://2gis.ru/volgograd/firm/70000001037048809" target="_blank" rel="noopener noreferrer">
+            <span>2ГИС · 4.7 (39 оценок)</span>
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__topic">Цена и качество</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <p class="review-card__text">
+              Клиент отметил хорошее соотношение цены и качества, наличие мойки и зоны ожидания, а также полезные консультации по автомобилю.
+            </p>
+            <a class="review-card__link" href="https://2gis.ru/volgograd/firm/70000001037048809" target="_blank" rel="noopener noreferrer">
+              Источник: 2ГИС
+            </a>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__topic">Комплексный сервис</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <p class="review-card__text">
+              Автовладелец похвалил внимательный подход команды и то, что ремонт, детейлинг и мойка доступны в одном месте.
+            </p>
+            <a class="review-card__link" href="https://2gis.ru/volgograd/firm/70000001037048809" target="_blank" rel="noopener noreferrer">
+              Источник: 2ГИС
+            </a>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__topic">Антикоррозийная обработка</span>
+              <span class="review-card__source">2ГИС</span>
+            </div>
+            <p class="review-card__text">
+              Клиент сообщил, что антикоррозийную обработку выполнили в срок по заявленной цене и предоставили видеоотчёт.
+            </p>
+            <a class="review-card__link" href="https://2gis.ru/volgograd/firm/70000001037048809" target="_blank" rel="noopener noreferrer">
+              Источник: 2ГИС
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts-section" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Адрес и связь</span>
+            <h2 class="section-title" id="contacts-title">Контакты и способы оплаты</h2>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <span class="contact-card__label">Адрес сервиса</span>
+            <p class="contact-card__value">Улица Чапаева, 28, 1 этаж, Дзержинский район, Волгоград, 400012</p>
+            <div class="contact-card__actions">
+              <button
+                type="button"
+                class="btn btn--light-outline btn--sm"
+                data-copy="Улица Чапаева, 28, 1 этаж, Дзержинский район, Волгоград, 400012"
+                data-toast="Адрес скопирован"
+              >
+                Копировать адрес
+              </button>
+              <a class="btn btn--light-outline btn--sm" href="https://2gis.ru/volgograd/firm/70000001037048809" target="_blank" rel="noopener noreferrer">
+                Карточка в 2ГИС
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__label">График и телефон</span>
+            <p class="contact-card__value">Ежедневно с 09:00 до 20:00</p>
+            <p class="contact-card__phone">
+              <a class="mono-num" href="tel:+79044022333">+7 904 402-23-33</a>
+            </p>
+            <div class="contact-card__actions">
+              <a class="btn btn--navy btn--sm" href="tel:+79044022333">Позвонить</a>
+              <button
+                type="button"
+                class="btn btn--light-outline btn--sm"
+                data-copy="+7 904 402-23-33"
+                data-toast="Телефон скопирован"
+              >
+                Копировать номер
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-card contact-card--dark">
+            <span class="contact-card__label contact-card__label--yellow">Мессенджеры и оплата</span>
+            <div class="messenger-links">
+              <a class="btn btn--yellow btn--sm" href="https://wa.me/79044022333" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="btn btn--navy-outline btn--sm" href="https://t.me/ren_service" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a class="btn btn--navy-outline btn--sm" href="https://vk.ru/ren_service" target="_blank" rel="noopener noreferrer">VK</a>
+            </div>
+            <div class="payment-block">
+              <span class="payment-block__title">Способы оплаты</span>
+              <ul class="payment-tags">
+                <li>Оплата картой</li>
+                <li>Наличный расчёт</li>
+                <li>Оплата через банк</li>
+                <li>Перевод с карты</li>
+                <li>Оплата по QR-коду</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong class="site-footer__brand">Ren-service</strong>
+        <span class="site-footer__meta">Автосервис · Волгоград, Улица Чапаева, 28, 1 этаж</span>
+      </div>
+      <div class="site-footer__note">
+        Демо-концепт, не официальный сайт. Удалим по первой просьбе.
+      </div>
+    </div>
+  </footer>
+
+  <div class="request-bar" id="request-bar" hidden role="region" aria-label="Собранная заявка">
+    <div class="container request-bar__inner">
+      <div class="request-bar__summary">
+        <div class="request-bar__top">
+          <span class="request-bar__badge">Собрать заявку</span>
+          <span class="request-bar__count mono-num" id="request-count">0 услуг</span>
+          <span class="request-bar__total mono-num" id="request-total">0 ₽</span>
+        </div>
+        <div class="request-bar__list" id="request-list"></div>
+      </div>
+
+      <div class="request-bar__actions">
+        <a
+          class="btn btn--yellow btn--sm"
+          id="send-whatsapp-btn"
+          href="https://wa.me/79044022333"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+        <a
+          class="btn btn--navy-outline btn--sm"
+          id="send-telegram-btn"
+          href="https://t.me/ren_service"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Telegram
+        </a>
+        <a
+          class="btn btn--navy-outline btn--sm"
+          id="send-vk-btn"
+          href="https://vk.ru/ren_service"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VK
+        </a>
+        <button type="button" class="btn btn--navy-outline btn--sm" id="copy-request-btn">
+          Копировать
+        </button>
+        <button type="button" class="btn btn--ghost-light btn--sm" id="clear-selection-btn">
+          Очистить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
