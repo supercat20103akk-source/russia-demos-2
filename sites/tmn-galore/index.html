@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Galore — Кофейня в Тюмени</title>
+  <meta name="description" content="Кофейня Galore в Тюмени: улица Михаила Сперанского, 43, 1 этаж. Рейтинг 4.9 на основе 231 оценки, меню завтраков и блюд, график работы и контакты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Уведомление о демо-концепте">
+    <div class="container demo-bar__inner">
+      <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      <a class="demo-bar__link" href="https://2gis.ru/tyumen/firm/70000001095592624" target="_blank" rel="noopener noreferrer">
+        <span>Карточка в 2ГИС</span>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Galore — наверх">
+        <span class="brand-arch" aria-hidden="true">
+          <svg width="32" height="36" viewBox="0 0 32 36" fill="none">
+            <path d="M4 33V16C4 9.373 9.373 4 16 4C22.627 4 28 9.373 28 16V33" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 33V16.5C9 12.358 12.134 9 16 9C19.866 9 23 12.358 23 16.5V33" stroke="#3B5343" stroke-width="1.3"/>
+            <path d="M16 14V25M12.5 18.5C14 17.2 15.2 17.2 16 18.5C16.8 17.2 18 17.2 19.5 18.5" stroke="#2F5B7C" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-name">Galore</span>
+          <span class="brand-sub">Кофейня · Тюмень</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы страницы">
+        <a href="#praise">Атмосфера</a>
+        <a href="#menu">Меню</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="order-trigger" id="openOrderBtn" aria-label="Открыть лист заказа">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 4H18L19.5 20H4.5L6 4Z" stroke-linejoin="round"/>
+            <path d="M9 8V5.5C9 3.843 10.343 2.5 12 2.5C13.657 2.5 15 3.843 15 5.5V8" stroke-linecap="round"/>
+          </svg>
+          <span class="order-trigger__label">Лист заказа</span>
+          <span class="order-trigger__count tabular" id="headerOrderCount">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Открыть навигацию">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav__inner">
+        <a href="#praise">Что отмечают гости</a>
+        <a href="#menu">Меню (8 блюд)</a>
+        <a href="#reviews">Отзывы из 2ГИС</a>
+        <a href="#contacts">Адрес и график</a>
+        <a href="tel:+79954929060" class="btn btn-primary btn-full tabular">+7 995 492-90-60</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="olive-dot" aria-hidden="true"></span>
+            <span>Кофейня · Восточный округ, Видный м-н</span>
+          </p>
+
+          <h1 class="hero-title">Galore</h1>
+
+          <p class="hero-subtitle">
+            Улица Михаила Сперанского, 43, 1 этаж — рядом с остановкой «Николая Ростовцева» (3 мин, 300 м).
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Выбрать блюда</a>
+            <a href="tel:+79954929060" class="btn btn-secondary tabular">+7 995 492-90-60</a>
+            <a href="https://vk.ru/galoretme" target="_blank" rel="noopener noreferrer" class="btn btn-coastal">ВКонтакте</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Сводка о кофейне">
+          <div class="hero-card__arch" aria-hidden="true">
+            <svg viewBox="0 0 280 54" fill="none" preserveAspectRatio="none">
+              <path d="M12 53V44C12 21.909 69.308 4 140 4C210.692 4 268 21.909 268 44V53" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M40 53V46C40 28.327 84.772 14 140 14C195.228 14 240 28.327 240 46V53" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4"/>
+            </svg>
+          </div>
+
+          <div class="hero-card__body">
+            <div class="hero-card__top">
+              <span class="hero-card__kicker">Данные 2ГИС</span>
+              <span class="rating-pill tabular">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M10 1.8L12.53 6.93L18.2 7.75L14.1 11.75L15.07 17.4L10 14.73L4.93 17.4L5.9 11.75L1.8 7.75L7.47 6.93L10 1.8Z"/>
+                </svg>
+                <span>4.9 · 231 оценка</span>
+              </span>
+            </div>
+
+            <dl class="hero-facts">
+              <div class="hero-fact">
+                <dt>Позиций в каталоге</dt>
+                <dd class="tabular">8 блюд в меню</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Часы работы</dt>
+                <dd class="tabular">Пн — Пт 08:00–21:00, Сб — Вс 10:00–21:00</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Оплата</dt>
+                <dd>Оплата картой, Наличный расчёт, Оплата по QR-коду</dd>
+              </div>
+            </dl>
+
+            <div class="hero-card__links">
+              <button type="button" class="text-action" data-copy="Улица Михаила Сперанского, 43, 1 этаж" data-toast-label="Адрес скопирован">
+                <span>Скопировать адрес</span>
+              </button>
+              <a href="https://max.ru/u/f9LHodD0cOKc5KQboaSw42BwPkDmLnZ4Akldw0ZWPdn7iZc6l8jS3M8I_1Y" target="_blank" rel="noopener noreferrer" class="text-action text-action--blue">
+                <span>Написать в MAX</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="praise-section" id="praise" aria-labelledby="praiseHeading">
+      <div class="container">
+        <div class="section-head section-head--compact">
+          <div>
+            <p class="section-kicker">Акценты из оценок</p>
+            <h2 class="section-title" id="praiseHeading">Что гости отмечают чаще всего</h2>
+          </div>
+          <p class="section-note tabular">7 категорий в отзывах · рейтинг 4.9</p>
+        </div>
+
+        <ul class="praise-grid" aria-label="Отмеченные гостями стороны">
+          <li class="praise-pill">Кофе</li>
+          <li class="praise-pill">Персонал</li>
+          <li class="praise-pill">Десерты</li>
+          <li class="praise-pill">Еда</li>
+          <li class="praise-pill">Сервис</li>
+          <li class="praise-pill">Атмосфера</li>
+          <li class="praise-pill">Завтрак</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu" aria-labelledby="menuHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Опубликованные позиции</p>
+            <h2 class="section-title" id="menuHeading">Меню кофейни</h2>
+          </div>
+
+          <div class="menu-controls">
+            <label class="search-field" for="menuSearch">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20L16.5 16.5" stroke-linecap="round"/>
+              </svg>
+              <input id="menuSearch" type="search" placeholder="Поиск по меню: лосось, драники, поке..." autocomplete="off">
+              <button type="button" class="search-clear" id="clearSearchBtn" aria-label="Очистить поиск" hidden>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 4L12 12M12 4L4 12" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </label>
+          </div>
+        </div>
+
+        <div class="menu-status-bar">
+          <p class="menu-count tabular" id="menuCountLabel">Показано 8 из 8 блюд</p>
+          <button type="button" class="order-inline-summary tabular" id="inlineOrderSummary" hidden>
+            В листе заказа: <span id="inlineOrderTotal">0 ₽</span>
+          </button>
+        </div>
+
+        <div class="dish-grid" id="dishGrid" aria-live="polite"></div>
+
+        <div class="menu-empty" id="menuEmpty" hidden>
+          <p>По этому запросу в опубликованном меню позиций не найдено.</p>
+          <button type="button" class="btn btn-secondary" id="resetMenuBtn">Показать все 8 блюд</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews" aria-labelledby="reviewsHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Пересказ отзывов</p>
+            <h2 class="section-title" id="reviewsHeading">Впечатления гостей</h2>
+          </div>
+          <a class="source-chip" href="https://2gis.ru/tyumen/firm/70000001095592624" target="_blank" rel="noopener noreferrer">
+            <span class="tabular">Источник: 2ГИС · 4.9 (231)</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-card__num tabular">01</span>
+              <h3 class="review-card__topic">Кухня и напитки</h3>
+            </div>
+            <p class="review-card__text">
+              Посетители отмечают вкусную пасту с ростбифом, креветки и стрипсы, а также лимонад с киви и базиликом и манговый смузи.
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-card__num tabular">02</span>
+              <h3 class="review-card__topic">Интерьер и атмосфера</h3>
+            </div>
+            <p class="review-card__text">
+              Уютный интерьер в греческом стиле с подсвеченными арками и бюстами, красивая подача блюд и располагающая атмосфера для отдыха всей семьёй.
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__head">
+              <span class="review-card__num tabular">03</span>
+              <h3 class="review-card__topic">Персонал и сервис</h3>
+            </div>
+            <p class="review-card__text">
+              Гости хвалят приветливый, добрый и внимательный персонал и достойную кухню рядом с домом.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts-section" id="contacts" aria-labelledby="contactsHeading">
+      <div class="container">
+        <div class="contacts-panel">
+          <div class="contacts-intro">
+            <p class="section-kicker">Адрес и связь</p>
+            <h2 class="section-title" id="contactsHeading">Как найти кофейню Galore</h2>
+            <p class="contacts-lead">
+              Тюмень, Улица Михаила Сперанского, 43, 1 этаж — в Видном микрорайоне (Восточный округ).
+            </p>
+
+            <div class="contacts-cta">
+              <a href="tel:+79954929060" class="btn btn-primary tabular">Позвонить +7 995 492-90-60</a>
+              <button type="button" class="btn btn-secondary" data-copy="+7 995 492-90-60" data-toast-label="Телефон скопирован">
+                Скопировать номер
+              </button>
+            </div>
+          </div>
+
+          <dl class="contacts-list">
+            <div class="contact-row">
+              <dt>Адрес</dt>
+              <dd>
+                <span>Улица Михаила Сперанского, 43, 1 этаж</span>
+                <button type="button" class="copy-mini" data-copy="Улица Михаила Сперанского, 43, 1 этаж" data-toast-label="Адрес скопирован">
+                  Копировать
+                </button>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>Ориентир</dt>
+              <dd>Николая Ростовцева (3 мин, 300 м), Видный м-н, Восточный округ</dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>Часы работы</dt>
+              <dd class="tabular">Пн — Пт 08:00–21:00, Сб — Вс 10:00–21:00</dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>Способы оплаты</dt>
+              <dd>Оплата картой, Наличный расчёт, Оплата по QR-коду</dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>Площадки</dt>
+              <dd class="contact-links">
+                <a href="https://vk.ru/galoretme" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                <a href="https://max.ru/u/f9LHodD0cOKc5KQboaSw42BwPkDmLnZ4Akldw0ZWPdn7iZc6l8jS3M8I_1Y" target="_blank" rel="noopener noreferrer">MAX</a>
+                <a href="https://2gis.ru/tyumen/firm/70000001095592624" target="_blank" rel="noopener noreferrer">2ГИС</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Galore · Кофейня · Тюмень</p>
+        <p class="footer-disclaimer">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://vk.ru/galoretme" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        <a href="https://max.ru/u/f9LHodD0cOKc5KQboaSw42BwPkDmLnZ4Akldw0ZWPdn7iZc6l8jS3M8I_1Y" target="_blank" rel="noopener noreferrer">MAX</a>
+        <a href="https://2gis.ru/tyumen/firm/70000001095592624" target="_blank" rel="noopener noreferrer">Профиль 2ГИС</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating bottom quick bar on mobile when items added -->
+  <div class="floating-order-bar" id="floatingOrderBar" hidden>
+    <button type="button" class="floating-order-bar__btn" id="floatingOrderBtn">
+      <span>Лист заказа (<span class="tabular" id="floatingOrderCount">0</span>)</span>
+      <span class="tabular" id="floatingOrderTotal">0 ₽</span>
+    </button>
+  </div>
+
+  <!-- Slide-over "Лист заказа" drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="order-drawer" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="order-drawer__head">
+      <div>
+        <p class="section-kicker">Подборка блюд</p>
+        <h2 class="order-drawer__title" id="drawerTitle">Лист заказа</h2>
+      </div>
+      <button type="button" class="drawer-close" id="closeOrderBtn" aria-label="Закрыть лист заказа">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M4 4L14 14M14 4L4 14" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="order-drawer__body" id="drawerBody"></div>
+
+    <div class="order-drawer__foot">
+      <div class="drawer-total-row">
+        <span>Итого по выбранным позициям</span>
+        <strong class="drawer-total-val tabular" id="drawerTotal">0 ₽</strong>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="copyOrderBtn">Скопировать список</button>
+
+      <div class="drawer-channels">
+        <a href="https://vk.ru/galoretme" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">ВКонтакте</a>
+        <a href="https://max.ru/u/f9LHodD0cOKc5KQboaSw42BwPkDmLnZ4Akldw0ZWPdn7iZc6l8jS3M8I_1Y" target="_blank" rel="noopener noreferrer" class="btn btn-coastal">MAX</a>
+      </div>
+
+      <a href="tel:+79954929060" class="drawer-phone tabular">Позвонить: +7 995 492-90-60</a>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
