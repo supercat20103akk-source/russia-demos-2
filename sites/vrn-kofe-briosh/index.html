@@ -4,413 +4,472 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Кофе.Бриошь: кофейня в Воронеже</title>
+  <title>Кофе.Бриошь — кофейня в Воронеже</title>
   <meta name="description" content="Кофейня «Кофе.Бриошь» в Воронеже: улица Кирова, 9, 1 этаж. Кофе, авторские бриоши и завтраки. Демо-концепт по данным 2ГИС.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=PT+Sans+Narrow:wght@700&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="demo-bar" role="region" aria-label="Уведомление о демо-концепте">
-    <div class="container demo-bar__inner">
+    <div class="wrap demo-bar__inner">
       <p class="demo-bar__text">Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
-      <a class="demo-bar__link" href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">Источник: 2ГИС</a>
+      <a class="demo-bar__link" href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">
+        Источник: 2ГИС
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
     </div>
   </div>
 
-  <header class="site-header" id="top">
-    <div class="container site-header__inner">
-      <a class="brand" href="#top" aria-label="Кофе.Бриошь, наверх">
-        <span class="brand__name">Кофе.Бриошь</span>
-        <span class="brand__city">Воронеж</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Основная навигация">
+  <header class="float-nav-wrap" id="top">
+    <nav class="float-nav" aria-label="Основная навигация">
+      <a class="float-nav__brand" href="#top">Кофе.Бриошь</a>
+      <div class="float-nav__links">
         <a href="#menu">Меню</a>
-        <a href="#praise">Что хвалят</a>
+        <a href="#praise">Хвалят</a>
         <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
-      </nav>
-
-      <a class="header-phone tabular" href="tel:+74733355163">+7 (473) 335-51-63</a>
-    </div>
+      </div>
+      <a class="float-nav__cta tabular" href="tel:+74733355163">+7 (473) 335-51-63</a>
+    </nav>
   </header>
 
   <main>
-    <section class="hero" id="hero">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <h1 class="hero__title">Кофе.Бриошь</h1>
-          <p class="hero__lead">Кофейня на улице Кирова, 9 в Воронеже: кофе, авторские бриоши и завтраки с утра.</p>
+    <!-- FULL-BLEED ASYMMETRIC POSTER HERO -->
+    <section class="poster-hero" id="hero">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="orb orb--caramel"></div>
+        <div class="orb orb--berry"></div>
+        <div class="steam steam--1"></div>
+        <div class="steam steam--2"></div>
+        <div class="steam steam--3"></div>
+      </div>
 
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="tel:+74733355163">
-              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M3.6 2.8h2.6l1.3 3.1-1.6 1.2a10.2 10.2 0 0 0 5 5l1.2-1.6 3.1 1.3v2.6a1.4 1.4 0 0 1-1.5 1.4A13.1 13.1 0 0 1 2.2 4.3a1.4 1.4 0 0 1 1.4-1.5Z" stroke-linejoin="round"/>
+      <div class="wrap poster-hero__inner">
+        <div class="hero-top-row">
+          <span class="pill-tag">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M8 14s5-4.3 5-8a5 5 0 1 0-10 0c0 3.7 5 8 5 8Z"/>
+              <circle cx="8" cy="6" r="1.6"/>
+            </svg>
+            Воронеж, ул. Кирова, 9
+          </span>
+          <span class="pill-tag pill-tag--live tabular" id="hoursPill">
+            <span class="live-dot" aria-hidden="true"></span>
+            Сегодня c 07:50 до 21:00
+          </span>
+        </div>
+
+        <div class="hero-title-stage" data-parallax>
+          <h1 class="hero-wordmark">
+            <span class="line-mask"><span class="line-inner">Кофе.</span></span>
+            <span class="line-mask"><span class="line-inner line-inner--italic">Бриошь</span></span>
+          </h1>
+
+          <!-- Rotating seal SVG -->
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 160 160" width="152" height="152">
+              <defs>
+                <path id="sealPath" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/>
+              </defs>
+              <circle cx="80" cy="80" r="76" class="seal__ring"/>
+              <text class="seal__text">
+                <textPath href="#sealPath" startOffset="0%">ВОРОНЕЖ • КИРОВА 9 • 07:50–21:00 • 2ГИС 4.4 •</textPath>
+              </text>
+              <g class="seal__center">
+                <text x="80" y="79" text-anchor="middle" class="seal__score">4,4</text>
+                <text x="80" y="99" text-anchor="middle" class="seal__sub">12 отз.</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-bottom-grid">
+          <p class="hero-lead">
+            Уютная кофейня в 100 метрах от остановки «Кирова». Эспрессо-классика, матча, фирменные бриоши и сытные завтраки весь день.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--espresso btn--magnetic" href="#menu">
+              <span>Собрать заказ</span>
+              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M9 3.5v11M4.5 10l4.5 4.5L13.5 10" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              Позвонить
             </a>
-            <a class="btn btn--secondary" href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС</a>
-          </div>
-        </div>
-
-        <aside class="well hero-card" aria-label="Справочная карточка кофейни">
-          <div class="hero-card__head">
-            <span class="small-label">Карточка в 2ГИС</span>
-            <span class="hero-card__score tabular">4,4</span>
-          </div>
-
-          <dl class="almanac-list">
-            <div class="almanac-list__row">
-              <dt>Отзывы в 2ГИС</dt>
-              <dd class="tabular">12 отзывов</dd>
-            </div>
-            <div class="almanac-list__row">
-              <dt>Режим работы</dt>
-              <dd class="tabular">Сегодня c 07:50 до 21:00</dd>
-            </div>
-            <div class="almanac-list__row">
-              <dt>Адрес</dt>
-              <dd>Улица Кирова, 9, 1 этаж</dd>
-            </div>
-            <div class="almanac-list__row">
-              <dt>Ориентир</dt>
-              <dd>Остановка Кирова (100 м)</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section--menu" id="menu">
-      <div class="container">
-        <div class="section-head">
-          <h2>Меню из 2ГИС</h2>
-          <p class="section-sub">Выберите позиции, чтобы прикинуть сумму визита по опубликованному прайсу.</p>
-        </div>
-
-        <div class="menu-toolbar">
-          <div class="filter-tabs" role="tablist" aria-label="Категории меню">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-filter="all">Все (12)</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="coffee">Кофе и матча (7)</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="bakery">Выпечка (3)</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="breakfast">Завтраки (2)</button>
-          </div>
-        </div>
-
-        <ul class="menu-list" id="menuList">
-          <li class="menu-row" data-category="coffee" data-name="Эспрессо" data-price="220">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Эспрессо</h3>
-              <span class="small-label">Кофе и матча</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">220 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Эспрессо">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Эспрессо">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Эспрессо">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="coffee" data-name="Американо" data-price="220">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Американо</h3>
-              <span class="small-label">Кофе и матча</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">220 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Американо">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Американо">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Американо">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="coffee" data-name="Капучино" data-price="250">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Капучино</h3>
-              <span class="small-label">Кофе и матча</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">250 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Капучино">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Капучино">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Капучино">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="coffee" data-name="Флэт уайт" data-price="290">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Флэт уайт</h3>
-              <span class="small-label">Кофе и матча</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">290 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Флэт уайт">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Флэт уайт">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Флэт уайт">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="coffee" data-name="Латте" data-price="320">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Латте</h3>
-              <span class="small-label">Кофе и матча</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">320 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Латте">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Латте">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Латте">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="coffee" data-name="Раф" data-price="310">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Раф</h3>
-              <span class="small-label">Кофе и матча</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">310 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Раф">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Раф">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Раф">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="coffee" data-name="Матча латте" data-price="260">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Матча латте</h3>
-              <span class="small-label">Кофе и матча</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">260 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Матча латте">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Матча латте">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Матча латте">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="bakery" data-name="Бриошь яблоко - карамель" data-price="300">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Бриошь яблоко - карамель</h3>
-              <span class="small-label">Выпечка</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">300 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Бриошь яблоко - карамель">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Бриошь яблоко - карамель">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Бриошь яблоко - карамель">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="bakery" data-name="Бриошь пряная тыква" data-price="310">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Бриошь пряная тыква</h3>
-              <span class="small-label">Выпечка</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">310 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Бриошь пряная тыква">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Бриошь пряная тыква">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Бриошь пряная тыква">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="bakery" data-name="Синнабон карамель" data-price="360">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Синнабон карамель</h3>
-              <span class="small-label">Выпечка</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">360 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Синнабон карамель">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Синнабон карамель">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Синнабон карамель">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="breakfast" data-name="Большой завтрак" data-price="650">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Большой завтрак</h3>
-              <span class="small-label">Завтраки</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">650 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Большой завтрак">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Большой завтрак">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Большой завтрак">+</button>
-              </div>
-            </div>
-          </li>
-
-          <li class="menu-row" data-category="breakfast" data-name="Сырники в ванильном соусе с ягодами" data-price="490">
-            <div class="menu-row__info">
-              <h3 class="menu-row__name">Сырники в ванильном соусе с ягодами</h3>
-              <span class="small-label">Завтраки</span>
-            </div>
-            <div class="menu-row__right">
-              <span class="menu-row__price tabular">490 ₽</span>
-              <div class="stepper" role="group" aria-label="Количество: Сырники в ванильном соусе с ягодами">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Убрать Сырники в ванильном соусе с ягодами">−</button>
-                <span class="stepper__val tabular" data-qty>0</span>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Добавить Сырники в ванильном соусе с ягодами">+</button>
-              </div>
-            </div>
-          </li>
-        </ul>
-
-        <div class="well order-bar" aria-live="polite">
-          <div class="order-bar__info">
-            <span class="small-label">Ориентировочный расчёт по прайсу 2ГИС</span>
-            <p class="order-bar__sum tabular"><span id="orderCount">0</span> поз. на сумму <strong id="orderTotal">0 ₽</strong></p>
-          </div>
-          <div class="order-bar__actions">
-            <button type="button" class="btn btn--secondary" id="resetOrderBtn">Сбросить</button>
-            <a class="btn btn--primary" href="tel:+74733355163">Позвонить в кофейню</a>
+            <a class="btn btn--outline" href="tel:+74733355163">Позвонить</a>
+            <a class="btn btn--ghost" href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">2ГИС</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band band--ink" id="praise">
-      <div class="container">
-        <div class="section-head">
-          <h2>Что хвалят гости</h2>
-          <p class="section-sub">Категории из карточки 2ГИС и детали, которые упоминают в отзывах.</p>
+    <!-- KINETIC MARQUEE TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>Бриошь пряная тыква 310 ₽</span><span class="ticker__dot"></span>
+          <span>Капучино 250 ₽</span><span class="ticker__dot"></span>
+          <span>Большой завтрак 650 ₽</span><span class="ticker__dot"></span>
+          <span>Флэт уайт 290 ₽</span><span class="ticker__dot"></span>
+          <span>Сырники в ванильном соусе с ягодами 490 ₽</span><span class="ticker__dot"></span>
+          <span>Синнабон карамель 360 ₽</span><span class="ticker__dot"></span>
+          <span>Матча латте 260 ₽</span><span class="ticker__dot"></span>
+          <span>Бриошь яблоко - карамель 300 ₽</span><span class="ticker__dot"></span>
+        </div>
+        <div class="ticker__group">
+          <span>Бриошь пряная тыква 310 ₽</span><span class="ticker__dot"></span>
+          <span>Капучино 250 ₽</span><span class="ticker__dot"></span>
+          <span>Большой завтрак 650 ₽</span><span class="ticker__dot"></span>
+          <span>Флэт уайт 290 ₽</span><span class="ticker__dot"></span>
+          <span>Сырники в ванильном соусе с ягодами 490 ₽</span><span class="ticker__dot"></span>
+          <span>Синнабон карамель 360 ₽</span><span class="ticker__dot"></span>
+          <span>Матча латте 260 ₽</span><span class="ticker__dot"></span>
+          <span>Бриошь яблоко - карамель 300 ₽</span><span class="ticker__dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE BENTO MENU -->
+    <section class="section" id="menu">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <h2>Меню из 2ГИС</h2>
+            <p class="section-sub">Нажимайте «+», чтобы собрать ориентировочный чек визита прямо на странице.</p>
+          </div>
+
+          <div class="seg-tabs" id="menuTabs" role="tablist" aria-label="Категории меню">
+            <span class="seg-tabs__slider" id="tabSlider" aria-hidden="true"></span>
+            <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-filter="all">Все (12)</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-filter="coffee">Кофе (7)</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-filter="bakery">Выпечка (3)</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-filter="breakfast">Завтраки (2)</button>
+          </div>
         </div>
 
-        <ol class="praise-line">
-          <li class="praise-line__item">
-            <span class="praise-line__title">Выпечка</span>
-            <p class="praise-line__note">Тыквенная бриошь, бриошь с крем-чизом и клубникой, бриошь с абрикосом.</p>
-          </li>
-          <li class="praise-line__item">
-            <span class="praise-line__title">Кофе</span>
-            <p class="praise-line__note">Напитки из меню и внимательный рассказ бариста о фильтр-кофе.</p>
-          </li>
-          <li class="praise-line__item">
-            <span class="praise-line__title">Завтрак</span>
-            <p class="praise-line__note">В отзывах выделяют томатную овсянку с креветками.</p>
-          </li>
-          <li class="praise-line__item">
-            <span class="praise-line__title">Десерты</span>
-            <p class="praise-line__note">Гости отдельно отмечают вишнёвый пирог и баланс сахара в выпечке.</p>
-          </li>
-        </ol>
+        <div class="bento-menu" id="menuGrid">
+          <!-- Coffee (7) -->
+          <article class="dish dish--coffee reveal" data-category="coffee" data-name="Эспрессо" data-price="220">
+            <div class="dish__top">
+              <span class="dish__badge">Кофе и матча</span>
+              <span class="dish__price tabular">220 ₽</span>
+            </div>
+            <h3 class="dish__title">Эспрессо</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Эспрессо">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Эспрессо">+</button>
+            </div>
+          </article>
+
+          <article class="dish dish--coffee reveal" data-category="coffee" data-name="Американо" data-price="220">
+            <div class="dish__top">
+              <span class="dish__badge">Кофе и матча</span>
+              <span class="dish__price tabular">220 ₽</span>
+            </div>
+            <h3 class="dish__title">Американо</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Американо">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Американо">+</button>
+            </div>
+          </article>
+
+          <article class="dish dish--coffee dish--wide reveal" data-category="coffee" data-name="Капучино" data-price="250">
+            <div class="dish__top">
+              <span class="dish__badge">Кофе и матча</span>
+              <span class="dish__price tabular">250 ₽</span>
+            </div>
+            <h3 class="dish__title">Капучино</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Капучино">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Капучино">+</button>
+            </div>
+          </article>
+
+          <article class="dish dish--coffee reveal" data-category="coffee" data-name="Флэт уайт" data-price="290">
+            <div class="dish__top">
+              <span class="dish__badge">Кофе и матча</span>
+              <span class="dish__price tabular">290 ₽</span>
+            </div>
+            <h3 class="dish__title">Флэт уайт</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Флэт уайт">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Флэт уайт">+</button>
+            </div>
+          </article>
+
+          <article class="dish dish--coffee reveal" data-category="coffee" data-name="Латте" data-price="320">
+            <div class="dish__top">
+              <span class="dish__badge">Кофе и матча</span>
+              <span class="dish__price tabular">320 ₽</span>
+            </div>
+            <h3 class="dish__title">Латте</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Латте">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Латте">+</button>
+            </div>
+          </article>
+
+          <article class="dish dish--coffee reveal" data-category="coffee" data-name="Раф" data-price="310">
+            <div class="dish__top">
+              <span class="dish__badge">Кофе и матча</span>
+              <span class="dish__price tabular">310 ₽</span>
+            </div>
+            <h3 class="dish__title">Раф</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Раф">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Раф">+</button>
+            </div>
+          </article>
+
+          <article class="dish dish--matcha reveal" data-category="coffee" data-name="Матча латте" data-price="260">
+            <div class="dish__top">
+              <span class="dish__badge">Кофе и матча</span>
+              <span class="dish__price tabular">260 ₽</span>
+            </div>
+            <h3 class="dish__title">Матча латте</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Матча латте">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Матча латте">+</button>
+            </div>
+          </article>
+
+          <!-- Bakery (3) -->
+          <article class="dish dish--bakery dish--wide reveal" data-category="bakery" data-name="Бриошь яблоко - карамель" data-price="300">
+            <div class="dish__top">
+              <span class="dish__badge">Выпечка</span>
+              <span class="dish__price tabular">300 ₽</span>
+            </div>
+            <h3 class="dish__title">Бриошь яблоко - карамель</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Бриошь яблоко - карамель">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Бриошь яблоко - карамель">+</button>
+            </div>
+          </article>
+
+          <article class="dish dish--bakery reveal" data-category="bakery" data-name="Бриошь пряная тыква" data-price="310">
+            <div class="dish__top">
+              <span class="dish__badge">Выпечка</span>
+              <span class="dish__price tabular">310 ₽</span>
+            </div>
+            <h3 class="dish__title">Бриошь пряная тыква</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Бриошь пряная тыква">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Бриошь пряная тыква">+</button>
+            </div>
+          </article>
+
+          <article class="dish dish--bakery reveal" data-category="bakery" data-name="Синнабон карамель" data-price="360">
+            <div class="dish__top">
+              <span class="dish__badge">Выпечка</span>
+              <span class="dish__price tabular">360 ₽</span>
+            </div>
+            <h3 class="dish__title">Синнабон карамель</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Синнабон карамель">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Синнабон карамель">+</button>
+            </div>
+          </article>
+
+          <!-- Breakfast (2) -->
+          <article class="dish dish--breakfast dish--wide reveal" data-category="breakfast" data-name="Большой завтрак" data-price="650">
+            <div class="dish__top">
+              <span class="dish__badge">Завтраки</span>
+              <span class="dish__price tabular">650 ₽</span>
+            </div>
+            <h3 class="dish__title">Большой завтрак</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Большой завтрак">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Большой завтрак">+</button>
+            </div>
+          </article>
+
+          <article class="dish dish--breakfast dish--wide reveal" data-category="breakfast" data-name="Сырники в ванильном соусе с ягодами" data-price="490">
+            <div class="dish__top">
+              <span class="dish__badge">Завтраки</span>
+              <span class="dish__price tabular">490 ₽</span>
+            </div>
+            <h3 class="dish__title">Сырники в ванильном соусе с ягодами</h3>
+            <div class="dish__controls">
+              <button type="button" class="step-btn" data-step="-1" aria-label="Убрать Сырники в ванильном соусе с ягодами">−</button>
+              <span class="step-val tabular" data-qty>0</span>
+              <button type="button" class="step-btn step-btn--plus" data-step="1" aria-label="Добавить Сырники в ванильном соусе с ягодами">+</button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <h2>Отзывы из 2ГИС</h2>
-          <p class="section-sub">Краткий пересказ реальных отзывов без имён авторов.</p>
+    <!-- DARK ESPRESSO CURVED BAND WITH 3D TILT PRAISE CARDS -->
+    <section class="espresso-band" id="praise">
+      <div class="wrap">
+        <div class="section-head section-head--light reveal">
+          <div>
+            <h2>За что хвалят в 2ГИС</h2>
+            <p class="section-sub">Категории похвал из карточки и живые детали из отзывов гостей.</p>
+          </div>
         </div>
 
-        <div class="reviews-grid">
-          <article class="review-item">
+        <div class="tilt-grid">
+          <article class="tilt-card reveal" data-tilt>
+            <span class="tilt-card__num tabular">01</span>
             <h3>Выпечка</h3>
+            <p>Тыквенная бриошь, бриошь с крем-чизом и клубникой, бриошь с абрикосом.</p>
+          </article>
+
+          <article class="tilt-card reveal" data-tilt>
+            <span class="tilt-card__num tabular">02</span>
+            <h3>Кофе</h3>
+            <p>Классические напитки из меню и внимательный рассказ бариста о фильтр-кофе.</p>
+          </article>
+
+          <article class="tilt-card reveal" data-tilt>
+            <span class="tilt-card__num tabular">03</span>
+            <h3>Завтрак</h3>
+            <p>В отзывах отдельно выделяют томатную овсянку с креветками.</p>
+          </article>
+
+          <article class="tilt-card reveal" data-tilt>
+            <span class="tilt-card__num tabular">04</span>
+            <h3>Десерты</h3>
+            <p>Гости отмечают вишнёвый пирог и сбалансированную сладость выпечки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL SCROLL-SNAP REVIEWS DECK -->
+    <section class="section" id="reviews">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <h2>Отзывы гостей</h2>
+            <p class="section-sub">Честный пересказ реальных отзывов из 2ГИС без имён авторов.</p>
+          </div>
+          <div class="deck-nav">
+            <button type="button" class="deck-btn" id="revPrev" aria-label="Предыдущий отзыв">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.5 4.5L7 10l5.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="deck-btn" id="revNext" aria-label="Следующий отзыв">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="reviews-deck" id="reviewsDeck">
+          <article class="rev-card rev-card--cream reveal">
+            <span class="rev-card__topic">Выпечка</span>
             <p>Гостья похвалила тыквенную бриошь и бриошь с крем-чизом и клубникой за нежность и баланс сахара, а также отметила уютный интерьер и гостеприимных бариста.</p>
+            <span class="rev-card__src">2ГИС, пересказ отзыва</span>
           </article>
-          <article class="review-item">
-            <h3>Завтраки и кофе</h3>
+
+          <article class="rev-card rev-card--caramel reveal">
+            <span class="rev-card__topic">Завтраки и кофе</span>
             <p>Посетитель высоко оценил томатную овсянку с креветками, вишнёвый пирог и бриошь с абрикосом, а также вежливый персонал, рассказывающий о фильтр-кофе.</p>
+            <span class="rev-card__src">2ГИС, пересказ отзыва</span>
           </article>
-          <article class="review-item">
-            <h3>Ожидание и наличие</h3>
+
+          <article class="rev-card rev-card--berry reveal">
+            <span class="rev-card__topic">Ожидание и наличие</span>
             <p>Одна из посетительниц пожаловалась на пустую витрину с булочками в выходные и за полтора часа до закрытия, а также разочаровалась вкусом рафа Буэно и булки Нутелла.</p>
+            <span class="rev-card__src">2ГИС, пересказ отзыва</span>
           </article>
         </div>
 
-        <p class="source-note">
-          Все отзывы опубликованы в карточке кофейни:
-          <a href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">открыть в 2ГИС</a>.
+        <p class="source-line">
+          Первоисточник отзывов:
+          <a href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">карточка «Кофе.Бриошь» в 2ГИС</a>.
         </p>
       </div>
     </section>
 
-    <section class="section section--contacts" id="contacts">
-      <div class="container contacts-grid">
-        <div>
-          <div class="section-head">
-            <h2>Как зайти</h2>
-            <p class="section-sub">Актуальные контакты и способы оплаты из 2ГИС.</p>
-          </div>
+    <!-- WARM VISIT & CONTACTS -->
+    <section class="section section--visit" id="contacts">
+      <div class="wrap visit-grid">
+        <div class="visit-info reveal">
+          <h2>Как зайти</h2>
+          <p class="section-sub">Свежие контакты и способы оплаты по карточке 2ГИС.</p>
 
-          <dl class="contacts-list">
-            <div class="contacts-list__row">
+          <dl class="info-dl">
+            <div class="info-dl__row">
               <dt>Адрес</dt>
               <dd>Улица Кирова, 9, 1 этаж</dd>
             </div>
-            <div class="contacts-list__row">
+            <div class="info-dl__row">
               <dt>Ориентир</dt>
               <dd>Остановка Кирова (100 м)</dd>
             </div>
-            <div class="contacts-list__row">
+            <div class="info-dl__row">
               <dt>Режим работы</dt>
               <dd class="tabular">Сегодня c 07:50 до 21:00</dd>
             </div>
-            <div class="contacts-list__row">
-              <dt>Телефон</dt>
-              <dd><a class="tabular" href="tel:+74733355163">+7 (473) 335-51-63</a></dd>
-            </div>
-            <div class="contacts-list__row">
+            <div class="info-dl__row">
               <dt>Оплата</dt>
               <dd>Оплата картой, наличный расчёт, оплата по QR-коду</dd>
             </div>
           </dl>
         </div>
 
-        <div class="well visit-box">
-          <p class="small-label">Связь с кофейней</p>
-          <p class="visit-box__phone tabular">+7 (473) 335-51-63</p>
-          <p class="visit-box__note">Уточните наличие выпечки на витрине по телефону перед визитом.</p>
-
-          <div class="visit-box__actions">
-            <button type="button" class="btn btn--primary" data-copy="+7 (473) 335-51-63" data-label="Телефон скопирован">Скопировать телефон</button>
-            <button type="button" class="btn btn--secondary" data-copy="Улица Кирова, 9, 1 этаж, Воронеж" data-label="Адрес скопирован">Скопировать адрес</button>
+        <div class="visit-poster reveal">
+          <span class="visit-poster__label">Телефон кофейни</span>
+          <a class="visit-poster__phone tabular" href="tel:+74733355163">+7 (473) 335-51-63</a>
+          <p class="visit-poster__hint">Позвоните перед визитом, чтобы уточнить наличие выпечки на витрине.</p>
+          <div class="visit-poster__btns">
+            <button type="button" class="btn btn--cream" data-copy="+7 (473) 335-51-63" data-label="Телефон скопирован">Скопировать телефон</button>
+            <button type="button" class="btn btn--cream-ghost" data-copy="Улица Кирова, 9, 1 этаж, Воронеж" data-label="Адрес скопирован">Скопировать адрес</button>
           </div>
-          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          <a class="visit-poster__2gis" href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">Открыть на карте 2ГИС</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__brand">
-        <span class="site-footer__name">Кофе.Бриошь</span>
-        <p class="site-footer__meta">Воронеж, улица Кирова, 9, 1 этаж</p>
-      </div>
-      <div class="site-footer__note">
-        <p>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</p>
-        <a href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">Данные: карточка 2ГИС</a>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__mark">Кофе.Бриошь</div>
+      <div class="footer__meta">
+        <span>Воронеж, улица Кирова, 9, 1 этаж</span>
+        <span>Демо-концепт, не официальный сайт. Удалим по первой просьбе.</span>
+        <a href="https://2gis.ru/voronezh/firm/70000001118238706" target="_blank" rel="noopener noreferrer">Данные: 2ГИС</a>
       </div>
     </div>
   </footer>
 
+  <!-- SLIDE-UP ORDER TRAY -->
+  <aside class="order-tray" id="orderTray" aria-live="polite" aria-label="Собранный расчёт заказа">
+    <div class="order-tray__popover" id="orderPopover" hidden>
+      <div class="order-tray__pop-head">
+        <strong>Ориентировочный чек (2ГИС)</strong>
+        <button type="button" class="link-plain" id="closePopover">Скрыть</button>
+      </div>
+      <ul class="order-tray__list" id="orderList"></ul>
+    </div>
+    <div class="order-tray__bar">
+      <button type="button" class="order-tray__summary" id="togglePopover">
+        <span class="order-tray__count tabular" id="trayCount">0</span>
+        <span class="order-tray__text">поз. на сумму <strong class="tabular" id="trayTotal">0 ₽</strong></span>
+      </button>
+      <div class="order-tray__btns">
+        <button type="button" class="tray-reset" id="resetOrderBtn">Сброс</button>
+        <a class="tray-call" href="tel:+74733355163">Позвонить</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>
